@@ -1060,6 +1060,7 @@ h2.sec-title{
   background:linear-gradient(165deg,rgba(233,201,131,.07),rgba(10,5,9,.55));
 }
 .partner-wrap[hidden]{display:none}
+.order-form .partner-note{display:grid;gap:9px;margin:0 0 1px;font-weight:400;font-size:inherit;color:inherit;cursor:pointer}
 .partner-head{display:flex;align-items:center;gap:8px;margin-bottom:-1px}
 .partner-head b{font-size:12px;font-weight:800;color:var(--gold-bright);letter-spacing:-.01em}
 .partner-badge{
@@ -1859,13 +1860,15 @@ h2.sec-title{
       </div>
       <!-- 상대방(궁합 대상) 정보: 궁합 상품은 필수, 전생·현생 인연은 선택 -->
       <div class="partner-wrap" id="partnerWrap" hidden>
-        <label class="checkline partner-toggle" id="partnerToggleLine" for="ordPartnerOptIn" hidden>
-          <input id="ordPartnerOptIn" type="checkbox"/>상대방 정보도 함께 입력할게요 (선택)
+        <label class="partner-note" for="ordPartnerOptIn">
+          <span class="checkline partner-toggle" id="partnerToggleLine" hidden>
+            <input id="ordPartnerOptIn" type="checkbox"/>상대방 정보도 함께 입력할게요 (선택)
+          </span>
+          <span class="partner-head">
+            <b>상대방 정보 (궁합 대상)</b>
+            <span class="partner-badge" id="partnerBadge">필수</span>
+          </span>
         </label>
-        <div class="partner-head">
-          <b>상대방 정보 (궁합 대상)</b>
-          <span class="partner-badge" id="partnerBadge">필수</span>
-        </div>
         <div class="partner-fields" id="partnerFields" hidden>
           <div>
             <label for="ordPartnerName">상대방 이름 <span class="req">*</span></label>
