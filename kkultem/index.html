@@ -140,7 +140,7 @@
   }
   .thumb{
     position:relative;
-    padding:26px 22px 22px;
+    padding:52px 22px 22px;
     background:
       radial-gradient(340px 220px at 50% 0%, #eef3f9 0%, #e6edf5 60%, #dde5ef 100%);
     border-bottom:1px solid #eef2f7;
@@ -152,7 +152,7 @@
     box-shadow:0 14px 26px -16px rgba(15,23,42,.45), 0 0 0 1px rgba(15,23,42,.04);
   }
   .ribbon{
-    position:absolute;top:14px;left:14px;
+    position:absolute;top:16px;left:16px;
     display:inline-flex;align-items:center;gap:6px;
     padding:6px 11px;border-radius:999px;
     background:var(--yellow);color:var(--navy-900);
@@ -169,7 +169,6 @@
     background:#f1f5f9;color:#1e293b;border:1px solid #e2e8f0;
     white-space:nowrap;
   }
-  .pill.hot{background:var(--navy-900);color:var(--yellow);border-color:var(--navy-900)}
   .pill .star{color:#f59e0b;font-size:12px;line-height:1}
   .pill svg{width:13px;height:13px;flex:0 0 auto}
 
@@ -184,10 +183,6 @@
   .price .was{font-size:13px;font-weight:600;color:#94a3b8;text-decoration:line-through;text-decoration-thickness:1px}
   .price .now{font-size:29px;font-weight:900;letter-spacing:-.04em;color:var(--navy-900);line-height:1}
   .price .now em{font-style:normal;font-size:17px;font-weight:800;margin-left:1px}
-  .price .off{
-    align-self:center;padding:3px 8px;border-radius:7px;background:var(--yellow);color:var(--navy-900);
-    font-size:12px;font-weight:900;letter-spacing:-.02em;
-  }
 
   .points{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:9px}
   .points li{
@@ -280,7 +275,6 @@
 
       <div class="body">
         <ul class="pills">
-          <li class="pill hot">80% 특가</li>
           <li class="pill"><span class="star" aria-hidden="true">★</span>별점 4.5 <span style="color:#64748b">(리뷰 1.7만+)</span></li>
           <li class="pill">
             <svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 3h13v13H1z"/><path d="M14 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="1.8"/><circle cx="17.5" cy="18.5" r="1.8"/></svg>
@@ -295,7 +289,6 @@
         <p class="price">
           <span class="was">99,000원</span>
           <span class="now">19,800<em>원</em></span>
-          <span class="off">80%</span>
         </p>
 
         <ul class="points">
