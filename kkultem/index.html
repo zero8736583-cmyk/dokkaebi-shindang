@@ -140,24 +140,27 @@
   }
   .thumb{
     position:relative;
-    padding:52px 22px 22px;
+    padding:24px 22px 24px;
     background:
       radial-gradient(340px 220px at 50% 0%, #eef3f9 0%, #e6edf5 60%, #dde5ef 100%);
     border-bottom:1px solid #eef2f7;
   }
-  .thumb img{
-    width:100%;max-width:238px;height:auto;margin:0 auto;
-    aspect-ratio:1/1;object-fit:contain;
+  .shot{
+    position:relative;max-width:238px;margin:0 auto;
     background:#fff;border-radius:18px;
     box-shadow:0 14px 26px -16px rgba(15,23,42,.45), 0 0 0 1px rgba(15,23,42,.04);
   }
+  .shot img{
+    width:100%;height:auto;display:block;
+    aspect-ratio:1/1;object-fit:contain;border-radius:18px;
+  }
   .ribbon{
-    position:absolute;top:16px;left:16px;
+    position:absolute;top:-11px;left:-11px;
     display:inline-flex;align-items:center;gap:6px;
     padding:6px 11px;border-radius:999px;
     background:var(--yellow);color:var(--navy-900);
     font-size:12.5px;font-weight:800;letter-spacing:-.01em;
-    box-shadow:0 6px 16px -6px rgba(255,180,0,.85);
+    box-shadow:0 6px 16px -6px rgba(255,180,0,.85), 0 0 0 1.5px #fff;
   }
   .body{padding:18px 18px 20px}
 
@@ -269,8 +272,10 @@
 
     <article class="card">
       <div class="thumb">
-        <span class="ribbon">80% 특가</span>
-        <img src="philips_earbuds.jpg" width="230" height="230" alt="필립스 무선 ENC 노이즈캔슬링 블루투스 이어폰 TAT1109 화이트, 케이스와 이어폰 본체" loading="lazy" decoding="async">
+        <div class="shot">
+          <span class="ribbon">80% 특가</span>
+          <img src="philips_earbuds.jpg" width="230" height="230" alt="필립스 무선 ENC 노이즈캔슬링 블루투스 이어폰 TAT1109 화이트, 케이스와 이어폰 본체" loading="lazy" decoding="async">
+        </div>
       </div>
 
       <div class="body">
