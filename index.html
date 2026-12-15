@@ -1053,6 +1053,26 @@ h2.sec-title{
 }
 .order-refund a{display:inline-block;margin-top:3px;color:var(--gold-bright);font-weight:700;text-decoration:underline;text-underline-offset:2px}
 .order-refund a:hover{color:#fff6e3}
+/* 상대방(궁합 대상) 정보 블록 */
+.partner-wrap{
+  display:grid;gap:11px;padding:13px 13px 14px;
+  border:1px dashed rgba(233,201,131,.32);border-radius:11px;
+  background:linear-gradient(165deg,rgba(233,201,131,.07),rgba(10,5,9,.55));
+}
+.partner-wrap[hidden]{display:none}
+.partner-head{display:flex;align-items:center;gap:8px;margin-bottom:-1px}
+.partner-head b{font-size:12px;font-weight:800;color:var(--gold-bright);letter-spacing:-.01em}
+.partner-badge{
+  flex:0 0 auto;font-size:9.5px;font-weight:900;letter-spacing:.06em;
+  padding:2.5px 8px;border-radius:999px;line-height:1.5;
+  color:#2a1409;background:linear-gradient(135deg,#ffe9b6,#c99a4e);
+}
+.partner-badge.is-optional{color:#e4d1bb;background:rgba(233,201,131,.14);border:1px solid rgba(233,201,131,.28)}
+.partner-fields{display:grid;gap:11px}
+.partner-fields[hidden]{display:none}
+.order-form .partner-toggle{display:flex;align-items:center;gap:9px;margin-bottom:1px;font-size:12.5px;font-weight:400;color:#dcc9b8;letter-spacing:0;cursor:pointer}
+.order-form .partner-toggle[hidden]{display:none}
+.partner-wrap.is-optional .partner-fields .req{display:none}
 .order-done{display:none;margin-top:14px}
 .order-done.is-open{display:block;animation:riseIn .4s var(--ease) both}
 .done-box{
@@ -1836,6 +1856,40 @@ h2.sec-title{
         <label for="ordBirthTime">태어난 시간 <span class="opt" style="color:#9d8878;font-weight:400">(선택)</span></label>
         <input id="ordBirthTime" type="time" value="12:00"/>
         <label class="checkline" for="ordTimeUnknown" style="margin-top:7px;color:#dcc9b8"><input id="ordTimeUnknown" type="checkbox"/>태어난 시간을 모릅니다</label>
+      </div>
+      <!-- 상대방(궁합 대상) 정보: 궁합 상품은 필수, 전생·현생 인연은 선택 -->
+      <div class="partner-wrap" id="partnerWrap" hidden>
+        <label class="checkline partner-toggle" id="partnerToggleLine" for="ordPartnerOptIn" hidden>
+          <input id="ordPartnerOptIn" type="checkbox"/>상대방 정보도 함께 입력할게요 (선택)
+        </label>
+        <div class="partner-head">
+          <b>상대방 정보 (궁합 대상)</b>
+          <span class="partner-badge" id="partnerBadge">필수</span>
+        </div>
+        <div class="partner-fields" id="partnerFields" hidden>
+          <div>
+            <label for="ordPartnerName">상대방 이름 <span class="req">*</span></label>
+            <input id="ordPartnerName" placeholder="예: 홍길순" autocomplete="off"/>
+          </div>
+          <div class="row2">
+            <div>
+              <label for="ordPartnerBirthDate">상대방 생년월일 <span class="req">*</span></label>
+              <input id="ordPartnerBirthDate" type="date"/>
+            </div>
+            <div>
+              <label for="ordPartnerCalendar">양력 / 음력 <span class="req">*</span></label>
+              <select id="ordPartnerCalendar">
+                <option value="양력">양력</option>
+                <option value="음력">음력</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="ordPartnerBirthTime">상대방 태어난 시간 <span class="req">*</span></label>
+            <input id="ordPartnerBirthTime" type="time" value="12:00"/>
+            <label class="checkline" for="ordPartnerTimeUnknown" style="margin-top:7px;color:#dcc9b8"><input id="ordPartnerTimeUnknown" type="checkbox"/>태어난 시간을 모르겠어요</label>
+          </div>
+        </div>
       </div>
       <div>
         <label for="ordContact">리포트 받으실 연락처 (카톡 ID 또는 휴대폰) <span class="req">*</span></label>
@@ -2719,6 +2773,91 @@ function setModalOpen(open) {
   }
 }
 
+/* ---------------- 상대방(궁합 대상) 정보 ---------------- */
+const PARTNER_REQUIRED_PRODUCT = '궁합 · 애정운';
+const PARTNER_OPTIONAL_PRODUCT = '전생·현생 인연 종합풀이';
+let partnerMode = 'off'; /* off | required | optional */
+
+function resetPartnerFields() {
+  const name = $('#ordPartnerName');
+  const date = $('#ordPartnerBirthDate');
+  const cal = $('#ordPartnerCalendar');
+  const time = $('#ordPartnerBirthTime');
+  const unknown = $('#ordPartnerTimeUnknown');
+  const optIn = $('#ordPartnerOptIn');
+  if (name) name.value = '';
+  if (date) date.value = '';
+  if (cal) cal.value = '양력';
+  if (unknown) unknown.checked = false;
+  if (time) { time.value = '12:00'; time.disabled = false; }
+  if (optIn) optIn.checked = false;
+}
+
+function setPartnerMode(mode) {
+  partnerMode = mode;
+  const wrap = $('#partnerWrap');
+  const fields = $('#partnerFields');
+  const toggleLine = $('#partnerToggleLine');
+  const badge = $('#partnerBadge');
+  const optIn = $('#ordPartnerOptIn');
+  if (!wrap) return;
+  const visible = mode !== 'off';
+  wrap.hidden = !visible;
+  if (!visible) {
+    if (fields) fields.hidden = true;
+    return;
+  }
+  const expanded = mode === 'required' || !!(optIn && optIn.checked);
+  if (fields) fields.hidden = !expanded;
+  if (toggleLine) toggleLine.hidden = mode !== 'optional';
+  if (badge) {
+    badge.textContent = mode === 'required' ? '필수' : '선택';
+    badge.classList.toggle('is-optional', mode !== 'required');
+  }
+  wrap.classList.toggle('is-optional', mode !== 'required');
+}
+
+function partnerProductMode(productName) {
+  if (productName === PARTNER_REQUIRED_PRODUCT) return 'required';
+  if (productName === PARTNER_OPTIONAL_PRODUCT) return 'optional';
+  return 'off';
+}
+
+/* 현재 주문에서 상대방 정보를 실제로 받는 상태인지 */
+function isPartnerActive() {
+  const wrap = $('#partnerWrap');
+  if (!wrap || wrap.hidden || partnerMode === 'off') return false;
+  if (partnerMode === 'optional') {
+    const optIn = $('#ordPartnerOptIn');
+    return !!(optIn && optIn.checked);
+  }
+  return true;
+}
+
+const partnerOptInBox = $('#ordPartnerOptIn');
+if (partnerOptInBox) {
+  partnerOptInBox.addEventListener('change', () => {
+    const fields = $('#partnerFields');
+    if (!fields) return;
+    fields.hidden = !(partnerMode !== 'off' && (partnerMode === 'required' || partnerOptInBox.checked));
+    if (!fields.hidden) {
+      const first = $('#ordPartnerName');
+      if (first) setTimeout(() => first.focus({ preventScroll: true }), 40);
+    }
+  });
+}
+
+const partnerUnknownBox = $('#ordPartnerTimeUnknown');
+if (partnerUnknownBox) {
+  partnerUnknownBox.addEventListener('change', () => {
+    const t = $('#ordPartnerBirthTime');
+    if (!t) return;
+    t.disabled = partnerUnknownBox.checked;
+    if (partnerUnknownBox.checked) t.value = '';
+    else if (!t.value) t.value = '12:00';
+  });
+}
+
 function openOrderModal(productName, price, oldPrice) {
   const info = PRODUCTS[productName] || { price: Number(price) || 0, old: Number(oldPrice) || 0, bullets: [] };
   const finalPrice = Number(price) || info.price;
@@ -2772,6 +2911,10 @@ function openOrderModal(productName, price, oldPrice) {
     ordTime.value = ordUnknown.checked ? '' : (birthTimeInput.value || '12:00');
   }
   ordTime.disabled = ordUnknown.checked;
+
+  /* 상품에 따라 상대방(궁합 대상) 정보 입력칸을 보이거나 감춥니다. */
+  resetPartnerFields();
+  setPartnerMode(partnerProductMode(productName));
 
   orderDoneBox.classList.remove('is-open');
   orderDoneBox.innerHTML = '';
@@ -2833,14 +2976,35 @@ if (orderForm) {
       $('#ordBirthTime').focus();
       return;
     }
+
+    /* 상대방(궁합 대상) 정보 검사 */
+    const partnerOn = isPartnerActive();
+    let partnerName = '';
+    let partnerBirth = '';
+    if (partnerOn) {
+      partnerName = ($('#ordPartnerName').value || '').trim();
+      const pDate = $('#ordPartnerBirthDate').value;
+      const pCalendar = $('#ordPartnerCalendar').value;
+      const pUnknown = $('#ordPartnerTimeUnknown').checked;
+      const pTime = $('#ordPartnerBirthTime').value;
+      if (!partnerName) { showToast('상대방 이름을 입력해 주세요.'); $('#ordPartnerName').focus(); return; }
+      if (!pDate) { showToast('상대방 생년월일을 선택해 주세요.'); $('#ordPartnerBirthDate').focus(); return; }
+      if (!pUnknown && !pTime) {
+        showToast('상대방 태어난 시간을 입력하거나 ‘태어난 시간을 모르겠어요’를 선택해 주세요.');
+        $('#ordPartnerBirthTime').focus();
+        return;
+      }
+      partnerBirth = `${pDate} ${pCalendar} / ${pUnknown ? '시간 모름' : pTime}`;
+    }
     if (!ordContact) { showToast('리포트 받으실 연락처를 입력해 주세요.'); $('#ordContact').focus(); return; }
 
     const ordBirth = `${ordBirthDate} ${ordCalendar} / ${ordTimeUnknown ? '시간 모름' : ordBirthTime}`;
+    const partnerLines = partnerOn ? `\n- 상대방 이름: ${partnerName}\n- 상대방 생년월일시: ${partnerBirth}` : '';
     const summaryText =
 `[${SHOP_CONFIG.brandName} 운세 신청]
 - 상품: ${currentProduct.name} (${fmt(currentProduct.price)}원)
 - 이름: ${ordName}
-- 생년월일시: ${ordBirth}
+- 생년월일시: ${ordBirth}${partnerLines}
 - 연락처: ${ordContact}
 - 질문: ${ordQuestion}`;
 
