@@ -129,6 +129,15 @@
     box-shadow:0 0 0 3px rgba(195,154,74,.18);
   }
   .sec .count{margin-left:auto;font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:0}
+  .numguide{
+    margin:0 0 14px;padding:0 2px;
+    font-size:11.5px;line-height:1.6;color:var(--muted);word-break:keep-all;
+  }
+  .numguide b{
+    display:inline-block;padding:1px 5px;border-radius:5px;
+    background:linear-gradient(135deg,#FFE873 0%,#FFC81E 100%);
+    color:#141414;font-weight:900;letter-spacing:0;
+  }
 
   /* ---------- stay card ---------- */
   .card{
@@ -161,13 +170,27 @@
     background:linear-gradient(180deg,rgba(14,42,65,.18) 0%,rgba(14,42,65,0) 34%,rgba(14,42,65,0) 66%,rgba(14,42,65,.34) 100%);
     pointer-events:none;
   }
+  .badges{
+    position:absolute;top:13px;left:13px;right:13px;z-index:2;
+    display:flex;align-items:center;gap:7px;flex-wrap:nowrap;
+  }
+  .badge-num{
+    flex:0 0 auto;
+    display:inline-flex;align-items:center;justify-content:center;
+    padding:6px 10px;border-radius:10px;
+    background:linear-gradient(135deg,#FFE873 0%,#FFC81E 100%);
+    color:#141414;
+    font-size:14px;font-weight:900;line-height:1;letter-spacing:0;
+    font-variant-numeric:tabular-nums;
+    box-shadow:0 8px 16px -8px rgba(0,0,0,.6), 0 0 0 1.5px rgba(255,255,255,.8) inset, 0 0 0 1px rgba(166,127,53,.28);
+  }
   .badge-region{
-    position:absolute;top:14px;left:14px;z-index:1;
-    display:inline-flex;align-items:center;gap:5px;
+    display:inline-flex;align-items:center;gap:5px;min-width:0;
     padding:6px 12px;border-radius:999px;
     background:rgba(255,253,249,.94);
     color:var(--navy-900);
     font-size:12.5px;font-weight:800;letter-spacing:-.01em;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
     box-shadow:0 6px 14px -8px rgba(14,42,65,.55);
     backdrop-filter:blur(4px);
   }
@@ -301,11 +324,15 @@
       <h2 id="today">오늘의 시크릿 숙소</h2>
       <span class="count">8곳</span>
     </div>
+    <p class="numguide">영상·릴스에 나온 번호 <b>[08]</b> 같은 번호를 아래 카드에서 찾아 누르면 최저가 예약 링크로 바로 이동해요.</p>
 
-    <!-- NEW. 속초 등대해변 -->
+    <!-- [08] 속초 등대해변 -->
     <a class="card" href="https://link.coupang.com/a/jxQnsyIJmC" target="_blank" rel="sponsored noopener noreferrer">
       <div class="thumb">
-        <span class="badge-region">속초 등대해변</span>
+        <div class="badges">
+          <span class="badge-num">[08]</span>
+          <span class="badge-region">속초 등대해변</span>
+        </div>
         <span class="badge-price">1박 11만원대</span>
         <img src="img/sokcho.jpg" width="1200" height="750" alt="속초 오션뷰 스파 객실, 통창 너머 동해 바다와 등대해변, 창가의 스파 욕조" fetchpriority="high" decoding="async">
       </div>
@@ -348,10 +375,13 @@
       </div>
     </a>
 
-    <!-- 0. 경주 서악동 -->
+    <!-- [07] 경주 서악동 -->
     <a class="card" href="https://link.coupang.com/a/jwY9NW2oLI" target="_blank" rel="sponsored noopener noreferrer">
       <div class="thumb">
-        <span class="badge-region">경주 서악동</span>
+        <div class="badges">
+          <span class="badge-num">[07]</span>
+          <span class="badge-region">경주 서악동</span>
+        </div>
         <span class="badge-price">1박 28만원대</span>
         <img src="img/gyeongju.jpg" width="1200" height="750" alt="경주 서악동 독채 한옥 스테이, 원형창 너머로 보이는 기와지붕과 산, 창가 조명이 켜진 침실" fetchpriority="high" decoding="async">
       </div>
@@ -394,10 +424,13 @@
       </div>
     </a>
 
-    <!-- 1. 인천 강화 -->
+    <!-- [06] 인천 강화 -->
     <a class="card" href="https://link.coupang.com/a/jwO9MH7HtQ" target="_blank" rel="sponsored noopener noreferrer">
       <div class="thumb">
-        <span class="badge-region">인천 강화</span>
+        <div class="badges">
+          <span class="badge-num">[06]</span>
+          <span class="badge-region">인천 강화</span>
+        </div>
         <span class="badge-price">1박 8만원대</span>
         <img src="img/incheon.jpg" width="1200" height="750" alt="인천 강화 오션뷰 스파 펜션, 노을 진 서해바다를 마주한 객실 자쿠지와 벽난로" fetchpriority="high" decoding="async">
       </div>
@@ -440,10 +473,13 @@
       </div>
     </a>
 
-    <!-- 1. 가평 청평 -->
+    <!-- [05] 가평 청평 -->
     <a class="card" href="https://link.coupang.com/a/jwJHAC9e4i" target="_blank" rel="sponsored noopener noreferrer">
       <div class="thumb">
-        <span class="badge-region">가평 청평</span>
+        <div class="badges">
+          <span class="badge-num">[05]</span>
+          <span class="badge-region">가평 청평</span>
+        </div>
         <span class="badge-price">1박 10만원대</span>
         <img src="img/gapyeong.jpg" width="1200" height="750" alt="가평 청평 숲속 스파 풀빌라의 노을 진 테라스, 노란 조명과 해먹이 놓인 데크와 계곡" fetchpriority="high" decoding="async">
       </div>
@@ -486,10 +522,13 @@
       </div>
     </a>
 
-    <!-- 2. 제주 애월 -->
+    <!-- [04] 제주 애월 -->
     <a class="card" href="https://link.coupang.com/a/jwHxdPwhzw" target="_blank" rel="sponsored noopener noreferrer">
       <div class="thumb">
-        <span class="badge-region">제주 애월</span>
+        <div class="badges">
+          <span class="badge-num">[04]</span>
+          <span class="badge-region">제주 애월</span>
+        </div>
         <span class="badge-price">1박 19만원대</span>
         <img src="img/jeju.jpg" width="1200" height="750" alt="제주 애월 발리풍 프라이빗 풀빌라, 야자수와 초가 카바나가 둘러싼 푸른 개별 수영장" fetchpriority="high" decoding="async">
       </div>
@@ -532,10 +571,13 @@
       </div>
     </a>
 
-    <!-- 3. 남해 -->
+    <!-- [03] 남해 -->
     <a class="card" href="https://link.coupang.com/a/jwsYB1JkA0" target="_blank" rel="sponsored noopener noreferrer">
       <div class="thumb">
-        <span class="badge-region">남해</span>
+        <div class="badges">
+          <span class="badge-num">[03]</span>
+          <span class="badge-region">남해</span>
+        </div>
         <span class="badge-price">1박 11만원대</span>
         <img src="img/namhae.jpg" width="1200" height="750" alt="남해 오션뷰 독채 스파 풀빌라의 통창 거실, 창밖으로 남해 바다가 펼쳐진 모습" fetchpriority="high" decoding="async">
       </div>
@@ -578,10 +620,13 @@
       </div>
     </a>
 
-    <!-- 3. 여수 -->
+    <!-- [02] 여수 -->
     <a class="card" href="https://link.coupang.com/a/jwrA2dCOKy" target="_blank" rel="sponsored noopener noreferrer">
       <div class="thumb">
-        <span class="badge-region">여수</span>
+        <div class="badges">
+          <span class="badge-num">[02]</span>
+          <span class="badge-region">여수</span>
+        </div>
         <span class="badge-price">1박 6만원대</span>
         <img src="img/yeosu.jpg" width="1200" height="750" alt="여수 돌산 미온수 인피니티풀 빌라의 오션뷰 인피니티풀과 바다 전망" loading="lazy" decoding="async">
       </div>
@@ -623,10 +668,13 @@
       </div>
     </a>
 
-    <!-- 4. 강릉 -->
+    <!-- [01] 강릉 -->
     <a class="card" href="https://link.coupang.com/a/jvZWqLkasK" target="_blank" rel="sponsored noopener noreferrer">
       <div class="thumb">
-        <span class="badge-region">강릉</span>
+        <div class="badges">
+          <span class="badge-num">[01]</span>
+          <span class="badge-region">강릉</span>
+        </div>
         <span class="badge-price">1박 7만원대</span>
         <img src="img/gangneung.jpg" width="1200" height="750" alt="강릉 사천해변 오션뷰 스파 풀빌라의 통창 동해 뷰 스파 욕조" loading="lazy" decoding="async">
       </div>
