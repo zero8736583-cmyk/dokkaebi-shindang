@@ -132,13 +132,25 @@
 
   /* ---------- stay card ---------- */
   .card{
+    display:block;
     background:var(--paper);color:var(--ink);
     border-radius:var(--radius);
     overflow:hidden;
     box-shadow:var(--shadow);
     border:1px solid rgba(195,154,74,.18);
+    text-decoration:none;
+    cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+    transition:transform .16s ease, box-shadow .16s ease;
   }
   .card + .card{margin-top:20px}
+  .card:hover{
+    transform:translateY(-2px);
+    box-shadow:0 30px 54px -26px rgba(14,42,65,.55), 0 2px 10px rgba(14,42,65,.07);
+    border-color:rgba(195,154,74,.34);
+  }
+  .card:active{transform:scale(.994)}
+  .card:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:var(--radius)}
 
   .thumb{position:relative;overflow:hidden;background:var(--sand-200)}
   .thumb img{
@@ -229,11 +241,13 @@
     transition:transform .16s ease, box-shadow .16s ease, filter .16s ease;
     -webkit-tap-highlight-color:transparent;
     text-align:center;
+    text-decoration:none;
+    pointer-events:none;
   }
-  .cta:hover{transform:translateY(-2px);filter:brightness(1.05) saturate(1.05);box-shadow:0 18px 32px -14px rgba(255,184,0,.95), 0 0 30px -6px rgba(255,206,64,.7), 0 1px 0 rgba(255,255,255,.7) inset, 0 0 0 1px rgba(166,127,53,.38)}
-  .cta:active{transform:scale(.985);filter:brightness(.97)}
+  .card:hover .cta, .cta:hover{transform:translateY(-2px);filter:brightness(1.05) saturate(1.05);box-shadow:0 18px 32px -14px rgba(255,184,0,.95), 0 0 30px -6px rgba(255,206,64,.7), 0 1px 0 rgba(255,255,255,.7) inset, 0 0 0 1px rgba(166,127,53,.38)}
+  .card:active .cta, .cta:active{transform:scale(.985);filter:brightness(.97)}
   .cta .arrow{transition:transform .16s ease;color:#141414;font-weight:800}
-  .cta:hover .arrow{transform:translateX(3px)}
+  .card:hover .cta .arrow, .cta:hover .arrow{transform:translateX(3px)}
 
   .fine{
     margin:10px 0 0;text-align:center;
@@ -289,7 +303,7 @@
     </div>
 
     <!-- NEW. 속초 등대해변 -->
-    <article class="card">
+    <a class="card" href="https://link.coupang.com/a/jxQnsyIJmC" target="_blank" rel="sponsored noopener noreferrer">
       <div class="thumb">
         <span class="badge-region">속초 등대해변</span>
         <span class="badge-price">1박 11만원대</span>
@@ -326,16 +340,16 @@
         </ul>
         <p class="note">※ 속초중앙시장 차로 7분 · 루프탑·야외 수영장은 하절기 운영(12월 미운영) · 실내 온수풀 객실은 별도(미온수 1박 5만원) · 인원 추가 1박 1인 2만원</p>
 
-        <a class="cta" href="https://link.coupang.com/a/jxQnsyIJmC" target="_blank" rel="sponsored noopener noreferrer">
+        <span class="cta">
           👉 쿠팡에서 숙소명 &amp; 최저가 확인하기
           <span class="arrow" aria-hidden="true">→</span>
-        </a>
+        </span>
         <p class="fine">숙소 이름과 날짜별 요금은 쿠팡 트래블에서 확인할 수 있습니다. (2026.12.17 조회 기준)</p>
       </div>
-    </article>
+    </a>
 
     <!-- 0. 경주 서악동 -->
-    <article class="card">
+    <a class="card" href="https://link.coupang.com/a/jwY9NW2oLI" target="_blank" rel="sponsored noopener noreferrer">
       <div class="thumb">
         <span class="badge-region">경주 서악동</span>
         <span class="badge-price">1박 28만원대</span>
@@ -372,16 +386,16 @@
         </ul>
         <p class="note">※ 황리단길 차로 10분 · 진지왕릉·서당·연못 산책로 · 전 구역 금연, 반려동물 동반 불가 · 근처에 편의점이 없어 장 보고 방문 추천</p>
 
-        <a class="cta" href="https://link.coupang.com/a/jwY9NW2oLI" target="_blank" rel="sponsored noopener noreferrer">
+        <span class="cta">
           👉 쿠팡에서 숙소명 &amp; 최저가 확인하기
           <span class="arrow" aria-hidden="true">→</span>
-        </a>
+        </span>
         <p class="fine">숙소 이름과 날짜별 요금은 쿠팡 트래블에서 확인할 수 있습니다. (2026.12.16 조회 기준)</p>
       </div>
-    </article>
+    </a>
 
     <!-- 1. 인천 강화 -->
-    <article class="card">
+    <a class="card" href="https://link.coupang.com/a/jwO9MH7HtQ" target="_blank" rel="sponsored noopener noreferrer">
       <div class="thumb">
         <span class="badge-region">인천 강화</span>
         <span class="badge-price">1박 8만원대</span>
@@ -418,16 +432,16 @@
         </ul>
         <p class="note">※ 스파 이용료 20,000원(민트풀빌라 제외), 바베큐 숯+그릴 2인 20,000원 · 야외 수영장은 계절 운영(12월 미운영)</p>
 
-        <a class="cta" href="https://link.coupang.com/a/jwO9MH7HtQ" target="_blank" rel="sponsored noopener noreferrer">
+        <span class="cta">
           👉 쿠팡에서 숙소명 &amp; 최저가 확인하기
           <span class="arrow" aria-hidden="true">→</span>
-        </a>
+        </span>
         <p class="fine">숙소 이름과 날짜별 요금은 쿠팡 트래블에서 확인할 수 있습니다. (2026.12.16 조회 기준)</p>
       </div>
-    </article>
+    </a>
 
     <!-- 1. 가평 청평 -->
-    <article class="card">
+    <a class="card" href="https://link.coupang.com/a/jwJHAC9e4i" target="_blank" rel="sponsored noopener noreferrer">
       <div class="thumb">
         <span class="badge-region">가평 청평</span>
         <span class="badge-price">1박 10만원대</span>
@@ -464,16 +478,16 @@
         </ul>
         <p class="note">※ 정가 113,000원~ · 미온수 수영장 1박 50,000원, 전기그릴 바베큐 20,000원(현장결제)</p>
 
-        <a class="cta" href="https://link.coupang.com/a/jwJHAC9e4i" target="_blank" rel="sponsored noopener noreferrer">
+        <span class="cta">
           👉 쿠팡에서 숙소명 &amp; 최저가 확인하기
           <span class="arrow" aria-hidden="true">→</span>
-        </a>
+        </span>
         <p class="fine">숙소 이름과 날짜별 요금은 쿠팡 트래블에서 확인할 수 있습니다. (2026.12.16 조회 기준)</p>
       </div>
-    </article>
+    </a>
 
     <!-- 2. 제주 애월 -->
-    <article class="card">
+    <a class="card" href="https://link.coupang.com/a/jwHxdPwhzw" target="_blank" rel="sponsored noopener noreferrer">
       <div class="thumb">
         <span class="badge-region">제주 애월</span>
         <span class="badge-price">1박 19만원대</span>
@@ -510,16 +524,16 @@
         </ul>
         <p class="note">※ 정가 224,052원~ · 2인 전용(노키즈), 만 23세 이하·제주도민·남성 2인 예약 불가</p>
 
-        <a class="cta" href="https://link.coupang.com/a/jwHxdPwhzw" target="_blank" rel="sponsored noopener noreferrer">
+        <span class="cta">
           👉 쿠팡에서 숙소명 &amp; 최저가 확인하기
           <span class="arrow" aria-hidden="true">→</span>
-        </a>
+        </span>
         <p class="fine">숙소 이름과 날짜별 요금은 쿠팡 트래블에서 확인할 수 있습니다. (2026.12.16 조회 기준)</p>
       </div>
-    </article>
+    </a>
 
     <!-- 3. 남해 -->
-    <article class="card">
+    <a class="card" href="https://link.coupang.com/a/jwsYB1JkA0" target="_blank" rel="sponsored noopener noreferrer">
       <div class="thumb">
         <span class="badge-region">남해</span>
         <span class="badge-price">1박 11만원대</span>
@@ -556,16 +570,16 @@
         </ul>
         <p class="note">※ 수영장은 5~10월 운영</p>
 
-        <a class="cta" href="https://link.coupang.com/a/jwsYB1JkA0" target="_blank" rel="sponsored noopener noreferrer">
+        <span class="cta">
           👉 쿠팡에서 숙소명 &amp; 최저가 확인하기
           <span class="arrow" aria-hidden="true">→</span>
-        </a>
+        </span>
         <p class="fine">숙소 이름과 날짜별 요금은 쿠팡 트래블에서 확인할 수 있습니다.</p>
       </div>
-    </article>
+    </a>
 
     <!-- 3. 여수 -->
-    <article class="card">
+    <a class="card" href="https://link.coupang.com/a/jwrA2dCOKy" target="_blank" rel="sponsored noopener noreferrer">
       <div class="thumb">
         <span class="badge-region">여수</span>
         <span class="badge-price">1박 6만원대</span>
@@ -601,16 +615,16 @@
           </li>
         </ul>
 
-        <a class="cta" href="https://link.coupang.com/a/jwrA2dCOKy" target="_blank" rel="sponsored noopener noreferrer">
+        <span class="cta">
           👉 쿠팡에서 숙소명 &amp; 최저가 확인하기
           <span class="arrow" aria-hidden="true">→</span>
-        </a>
+        </span>
         <p class="fine">숙소 이름과 날짜별 요금은 쿠팡 트래블에서 확인할 수 있습니다.</p>
       </div>
-    </article>
+    </a>
 
     <!-- 4. 강릉 -->
-    <article class="card">
+    <a class="card" href="https://link.coupang.com/a/jvZWqLkasK" target="_blank" rel="sponsored noopener noreferrer">
       <div class="thumb">
         <span class="badge-region">강릉</span>
         <span class="badge-price">1박 7만원대</span>
@@ -646,13 +660,13 @@
           </li>
         </ul>
 
-        <a class="cta" href="https://link.coupang.com/a/jvZWqLkasK" target="_blank" rel="sponsored noopener noreferrer">
+        <span class="cta">
           👉 쿠팡에서 숙소명 &amp; 최저가 확인하기
           <span class="arrow" aria-hidden="true">→</span>
-        </a>
+        </span>
         <p class="fine">숙소 이름과 날짜별 요금은 쿠팡 트래블에서 확인할 수 있습니다.</p>
       </div>
-    </article>
+    </a>
   </section>
 
   <p class="disclosure">※ 이 페이지의 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·객실·운영 정보는 쿠팡 트래블 조회 시점 기준이며, 날짜와 객실에 따라 달라질 수 있습니다.</p>
