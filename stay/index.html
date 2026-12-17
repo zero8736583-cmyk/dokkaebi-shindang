@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>감성숙소 연구실 | 영상 속 시크릿 숙소 최저가 모음</title>
-<meta name="description" content="영상에서 이름을 숨긴 그 시크릿 숙소, 최저가 예약 링크만 모았습니다. 양양·속초·경주·인천 강화·가평·제주 애월·남해·여수·강릉 감성숙소를 쿠팡 트래블에서 확인하세요.">
-<meta name="theme-color" content="#f6f1e8">
+<meta name="description" content="영상에서 이름을 숨긴 그 시크릿 숙소, 최저가 예약 링크만 모았습니다. 번호·지역·키워드로 검색하면 양양·속초·경주·인천 강화·가평·제주 애월·남해·여수·강릉 감성숙소를 쿠팡 트래블에서 바로 확인할 수 있습니다.">
+<meta name="theme-color" content="#F3F4F6">
 <meta name="robots" content="index, follow">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="감성숙소 연구실">
 <meta property="og:title" content="감성숙소 연구실 | 영상 속 시크릿 숙소 최저가 모음">
-<meta property="og:description" content="영상 속 그 시크릿 숙소, 최저가 예약 링크 모음 🌊">
+<meta property="og:description" content="영상 속 그 시크릿 숙소, 최저가 예약 링크 모음 🌊 번호·지역으로 검색">
 <meta property="og:url" content="https://zero8736583-cmyk.github.io/dokkaebi-shindang/stay/">
 <meta property="og:image" content="https://zero8736583-cmyk.github.io/dokkaebi-shindang/stay/img/profile.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="감성숙소 연구실 | 영상 속 시크릿 숙소 최저가 모음">
-<meta name="twitter:description" content="영상 속 그 시크릿 숙소, 최저가 예약 링크 모음 🌊">
+<meta name="twitter:description" content="영상 속 그 시크릿 숙소, 최저가 예약 링크 모음 🌊 번호·지역으로 검색">
 <meta name="twitter:image" content="https://zero8736583-cmyk.github.io/dokkaebi-shindang/stay/img/profile.png">
 
 <link rel="icon" href="img/profile.png" type="image/png">
@@ -26,276 +26,243 @@
 
 <style>
   :root{
-    --sand-50:#fbf8f2;
-    --sand-100:#f6f1e8;
-    --sand-200:#ece4d4;
-    --sand-300:#ddd1bc;
-    --paper:#fffdf9;
-    --navy-900:#0e2a41;
-    --navy-800:#12344f;
-    --navy-700:#1b4a6b;
-    --sea:#2f7fa3;
-    --gold:#c39a4a;
-    --gold-deep:#a67f35;
-    --gold-soft:#f3e6c8;
-    --ink:#17293a;
-    --ink-2:#42576a;
-    --muted:#7d8c9a;
-    --line:rgba(18,52,79,.10);
-    --radius:22px;
-    --shadow:0 22px 44px -26px rgba(14,42,65,.45), 0 2px 6px rgba(14,42,65,.04);
+    --bg:#F3F4F6;
+    --card:#ffffff;
+    --ink:#111827;
+    --ink-2:#4B5563;
+    --muted:#6B7280;
+    --line:#E5E7EB;
+    --yellow-1:#FFE873;
+    --yellow-2:#FFC81E;
   }
   *,*::before,*::after{box-sizing:border-box}
+  [hidden]{display:none!important}
   html{-webkit-text-size-adjust:100%}
   body{
     margin:0;
-    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Roboto,sans-serif;
+    background:#ffffff;
     color:var(--ink);
-    background:
-      radial-gradient(760px 420px at 50% -160px, rgba(195,154,74,.16), rgba(195,154,74,0) 65%),
-      radial-gradient(680px 380px at 100% 6%, rgba(47,127,163,.10), rgba(47,127,163,0) 62%),
-      linear-gradient(180deg,var(--sand-50) 0%,var(--sand-100) 46%,var(--sand-200) 100%);
-    background-attachment:fixed;
-    line-height:1.62;
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Roboto,sans-serif;
+    line-height:1.5;
     letter-spacing:-.01em;
     word-break:keep-all;
     overflow-wrap:break-word;
     -webkit-font-smoothing:antialiased;
-    padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left);
   }
   img{max-width:100%;display:block}
   a{color:inherit;text-decoration:none}
-  :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:10px}
+  :focus-visible{outline:3px solid #E0A800;outline-offset:2px;border-radius:8px}
 
-  .wrap{
+  .page{
     width:100%;
-    max-width:520px;
+    max-width:480px;
     margin:0 auto;
-    padding:calc(34px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom));
+    background:var(--bg);
+    min-height:100vh;
+    min-height:100dvh;
+    padding-bottom:calc(14px + env(safe-area-inset-bottom));
   }
 
-  /* ---------- header ---------- */
-  .brand{display:flex;flex-direction:column;align-items:center;text-align:center}
-  .logo-ring{
-    padding:4px;border-radius:30px;
-    background:linear-gradient(145deg,#e7c97e,var(--gold) 45%,#8d6a28);
-    box-shadow:0 14px 30px -14px rgba(166,127,53,.65);
+  /* ---------- 대가성 문구 띠 ---------- */
+  .adbar{
+    background:#1F2937;
+    color:#E5E7EB;
+    font-size:10.5px;
+    line-height:1.45;
+    letter-spacing:-.02em;
+    text-align:center;
+    padding:calc(8px + env(safe-area-inset-top)) 14px 8px;
   }
-  .logo{
-    width:92px;height:92px;border-radius:26px;
-    object-fit:cover;display:block;
-    border:3px solid var(--paper);
+
+  /* ---------- 프로필 헤더 ---------- */
+  .head{
+    position:relative;
+    padding:20px 20px 4px;
+    text-align:center;
   }
-  .eyebrow{
-    margin:18px 0 0;font-size:10.5px;font-weight:700;letter-spacing:.24em;
-    color:var(--gold-deep);text-transform:uppercase;
+  .share{
+    position:absolute;
+    top:14px;right:14px;
+    width:34px;height:34px;
+    display:grid;place-items:center;
+    padding:0;border:0;border-radius:50%;
+    background:#E5E7EB;color:#374151;
+    cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+    transition:background .15s ease, transform .15s ease;
   }
-  .brand h1{
-    margin:6px 0 0;
-    font-size:27px;font-weight:800;letter-spacing:-.035em;
-    color:var(--navy-900);
+  .share:hover{background:#DDE1E6}
+  .share:active{transform:scale(.94)}
+  .share svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+  .avatar{
+    width:82px;height:82px;
+    border-radius:50%;
+    object-fit:cover;
+    margin:0 auto;
+    background:#fff;
+    border:3px solid #fff;
+    box-shadow:0 6px 18px -8px rgba(17,24,39,.35);
+  }
+  .title{
+    margin:12px 0 0;
+    font-size:21px;
+    font-weight:800;
+    letter-spacing:-.04em;
+    color:#111827;
     line-height:1.25;
   }
-  .subtitle{
-    margin:10px 0 0;font-size:15px;font-weight:500;color:var(--ink-2);
-    max-width:320px;line-height:1.6;
+  .intro{
+    margin:9px 0 0;
+    font-size:12.8px;
+    line-height:1.85;
+    color:var(--ink-2);
+    letter-spacing:-.02em;
   }
-  .subtitle strong{color:var(--navy-800);font-weight:700}
+  .intro span{display:block}
+  .intro b{font-weight:800;color:#111827;letter-spacing:0}
 
-  .notice{
-    margin:20px 0 0;width:100%;
-    display:flex;gap:9px;align-items:flex-start;text-align:left;
-    padding:11px 13px;
-    background:rgba(255,253,249,.75);
+  /* ---------- 검색 ---------- */
+  .search{padding:14px 16px 10px}
+  .search input{
+    width:100%;
+    -webkit-appearance:none;
+    appearance:none;
+    padding:12px 14px;
+    font-family:inherit;
+    font-size:13px;
+    line-height:1.4;
+    color:#111827;
+    background:var(--card);
     border:1px solid var(--line);
-    border-left:3px solid var(--gold);
     border-radius:12px;
-    font-size:11.5px;line-height:1.55;color:var(--muted);
+    box-shadow:0 1px 2px rgba(17,24,39,.04);
+    transition:border-color .15s ease, box-shadow .15s ease;
   }
-  .notice svg{flex:0 0 auto;width:14px;height:14px;margin-top:2px;color:var(--gold-deep)}
-
-  /* ---------- section header ---------- */
-  .sec{
-    margin:32px 0 13px;display:flex;align-items:baseline;gap:8px;
-    padding:0 2px;
-  }
-  .sec h2{
-    margin:0;font-size:16px;font-weight:800;color:var(--navy-900);letter-spacing:-.02em;
-    display:flex;align-items:center;gap:8px;
-  }
-  .sec h2::before{
-    content:"";width:9px;height:9px;border-radius:2px;transform:rotate(45deg);
-    background:var(--gold);
-    box-shadow:0 0 0 3px rgba(195,154,74,.18);
-  }
-  .sec .count{margin-left:auto;font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:0}
-  .numguide{
-    margin:0 0 14px;padding:0 2px;
-    font-size:11.5px;line-height:1.6;color:var(--muted);word-break:keep-all;
-  }
-  .numguide b{
-    display:inline-block;padding:1px 5px;border-radius:5px;
-    background:linear-gradient(135deg,#FFE873 0%,#FFC81E 100%);
-    color:#141414;font-weight:900;letter-spacing:0;
+  .search input::placeholder{color:#9CA3AF;letter-spacing:-.02em}
+  .search input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;height:14px;width:14px;background:transparent}
+  .search input:focus{
+    outline:none;
+    border-color:#E7C24A;
+    box-shadow:0 0 0 3px rgba(255,200,30,.22);
   }
 
-  /* ---------- stay card ---------- */
-  .card{
+  /* ---------- 3열 그리드 ---------- */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:9px;
+    padding:0 12px;
+    margin:0;
+  }
+  .grid-card{
     display:block;
-    background:var(--paper);color:var(--ink);
-    border-radius:var(--radius);
+    background:var(--card);
+    border-radius:12px;
     overflow:hidden;
-    box-shadow:var(--shadow);
-    border:1px solid rgba(195,154,74,.18);
-    text-decoration:none;
-    cursor:pointer;
+    box-shadow:0 1px 2px rgba(17,24,39,.07);
     -webkit-tap-highlight-color:transparent;
     transition:transform .16s ease, box-shadow .16s ease;
   }
-  .card + .card{margin-top:20px}
-  .card:hover{
-    transform:translateY(-2px);
-    box-shadow:0 30px 54px -26px rgba(14,42,65,.55), 0 2px 10px rgba(14,42,65,.07);
-    border-color:rgba(195,154,74,.34);
-  }
-  .card:active{transform:scale(.994)}
-  .card:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:var(--radius)}
+  .grid-card:hover{transform:translateY(-2px);box-shadow:0 8px 18px -10px rgba(17,24,39,.4)}
+  .grid-card:active{transform:scale(.985)}
 
-  .thumb{position:relative;overflow:hidden;background:var(--sand-200)}
-  .thumb img{
-    width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;
-  }
-  .thumb::after{
-    content:"";position:absolute;inset:0;
-    background:linear-gradient(180deg,rgba(14,42,65,.18) 0%,rgba(14,42,65,0) 34%,rgba(14,42,65,0) 66%,rgba(14,42,65,.34) 100%);
-    pointer-events:none;
-  }
-  .badges{
-    position:absolute;top:13px;left:13px;right:13px;z-index:2;
-    display:flex;align-items:center;gap:7px;flex-wrap:nowrap;
-  }
-  .badge-num{
-    flex:0 0 auto;
-    display:inline-flex;align-items:center;justify-content:center;
-    padding:6px 10px;border-radius:10px;
-    background:linear-gradient(135deg,#FFE873 0%,#FFC81E 100%);
+  .thumb{position:relative;aspect-ratio:1/1;background:#E5E7EB;overflow:hidden}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .no{
+    position:absolute;
+    top:6px;left:6px;
+    padding:2px 6px;
+    border-radius:6px;
+    background:linear-gradient(135deg,var(--yellow-1) 0%,var(--yellow-2) 100%);
     color:#141414;
-    font-size:14px;font-weight:900;line-height:1;letter-spacing:0;
+    font-size:10.5px;
+    font-weight:900;
+    line-height:1.35;
+    letter-spacing:0;
     font-variant-numeric:tabular-nums;
-    box-shadow:0 8px 16px -8px rgba(0,0,0,.6), 0 0 0 1.5px rgba(255,255,255,.8) inset, 0 0 0 1px rgba(166,127,53,.28);
+    box-shadow:0 2px 6px -2px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.55) inset;
   }
-  .badge-region{
-    display:inline-flex;align-items:center;gap:5px;min-width:0;
-    padding:6px 12px;border-radius:999px;
-    background:rgba(255,253,249,.94);
-    color:var(--navy-900);
-    font-size:12.5px;font-weight:800;letter-spacing:-.01em;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-    box-shadow:0 6px 14px -8px rgba(14,42,65,.55);
-    backdrop-filter:blur(4px);
-  }
-  .badge-region::before{
-    content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);
-  }
-  .badge-price{
-    position:absolute;right:14px;bottom:14px;z-index:1;
-    padding:6px 12px;border-radius:999px;
-    background:linear-gradient(135deg,#FFE873 0%,#FFCB3D 100%);
-    color:#141414;
-    font-size:12.5px;font-weight:800;letter-spacing:-.01em;
-    box-shadow:0 8px 18px -8px rgba(0,0,0,.55), 0 0 14px -4px rgba(255,208,72,.55), 0 0 0 1px rgba(255,255,255,.4) inset;
+  .cap{
+    padding:7px 8px 9px;
+    font-size:11.5px;
+    font-weight:700;
+    line-height:1.4;
+    letter-spacing:-.03em;
+    color:#111827;
+    min-height:calc(1.4em * 3 + 16px);
+    display:-webkit-box;
+    -webkit-line-clamp:3;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
   }
 
-  .body{padding:18px 18px 20px}
-  .name{
-    margin:0;font-size:19px;font-weight:800;line-height:1.4;letter-spacing:-.035em;color:var(--navy-900);
-  }
-  .place{
-    display:block;margin-top:4px;font-size:11.5px;font-weight:700;letter-spacing:.14em;
-    color:var(--gold-deep);text-transform:uppercase;
-  }
-
-  .price{
-    margin:14px 0 0;display:flex;align-items:baseline;flex-wrap:wrap;gap:7px;
-  }
-  .price .per{font-size:13px;font-weight:700;color:var(--ink-2)}
-  .price .now{font-size:29px;font-weight:900;letter-spacing:-.045em;color:var(--navy-900);line-height:1}
-  .price .now em{font-style:normal;font-size:17px;font-weight:800;margin-left:1px}
-  .price .base{
-    font-size:11.5px;font-weight:600;color:var(--muted);
-    padding:3px 8px;border-radius:999px;background:var(--sand-100);border:1px solid var(--line);
-  }
-
-  .rule{
-    margin:15px 0 0;height:1px;border:0;
-    background:linear-gradient(90deg,var(--gold),rgba(195,154,74,0) 85%);
-    opacity:.5;
-  }
-
-  .points{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:9px}
-  .points li{
-    display:flex;gap:9px;align-items:flex-start;
-    font-size:13.8px;color:var(--ink-2);line-height:1.5;font-weight:500;
-  }
-  .points li b{color:var(--navy-900);font-weight:700}
-  .points .tick{
-    flex:0 0 auto;width:18px;height:18px;border-radius:50%;
-    background:var(--gold-soft);display:grid;place-items:center;margin-top:2px;
-    border:1px solid rgba(195,154,74,.35);
-  }
-  .points .tick svg{width:10px;height:10px;stroke:var(--gold-deep);stroke-width:3;fill:none}
-
-  .note{
-    margin:11px 0 0;padding:8px 11px;
-    display:inline-block;
-    font-size:11.5px;font-weight:600;color:var(--ink-2);
-    background:var(--sand-100);border-radius:9px;
-  }
-
-  .cta{
-    display:flex;align-items:center;justify-content:center;gap:7px;
-    margin:17px 0 0;padding:16px 16px;
-    background:linear-gradient(135deg,#FFE873 0%,#FFD24A 45%,#FFB800 100%);
-    color:#141414;
-    border-radius:14px;
-    font-size:15.5px;font-weight:800;letter-spacing:-.02em;
-    text-shadow:0 1px 0 rgba(255,255,255,.35);
-    box-shadow:0 14px 26px -14px rgba(255,184,0,.85), 0 0 24px -8px rgba(255,206,64,.55), 0 1px 0 rgba(255,255,255,.65) inset, 0 0 0 1px rgba(166,127,53,.28);
-    transition:transform .16s ease, box-shadow .16s ease, filter .16s ease;
-    -webkit-tap-highlight-color:transparent;
+  .empty{
+    margin:0 12px;
+    padding:34px 18px;
+    background:var(--card);
+    border:1px dashed #D1D5DB;
+    border-radius:12px;
     text-align:center;
-    text-decoration:none;
-    pointer-events:none;
+    font-size:12.5px;
+    line-height:1.7;
+    color:var(--muted);
   }
-  .card:hover .cta, .cta:hover{transform:translateY(-2px);filter:brightness(1.05) saturate(1.05);box-shadow:0 18px 32px -14px rgba(255,184,0,.95), 0 0 30px -6px rgba(255,206,64,.7), 0 1px 0 rgba(255,255,255,.7) inset, 0 0 0 1px rgba(166,127,53,.38)}
-  .card:active .cta, .cta:active{transform:scale(.985);filter:brightness(.97)}
-  .cta .arrow{transition:transform .16s ease;color:#141414;font-weight:800}
-  .card:hover .cta .arrow, .cta:hover .arrow{transform:translateX(3px)}
+  .empty b{color:#111827;font-weight:800}
 
-  .fine{
-    margin:10px 0 0;text-align:center;
-    font-size:11.5px;color:var(--muted);line-height:1.55;
-  }
-
-  /* ---------- footer ---------- */
   .disclosure{
-    margin:28px 0 0;padding:14px 15px;
-    background:rgba(255,253,249,.72);
-    border:1px solid var(--line);
-    border-radius:14px;
-    font-size:11.5px;line-height:1.65;color:var(--muted);
+    margin:18px 12px 0;
+    padding:12px 13px;
+    background:rgba(255,255,255,.72);
+    border-radius:10px;
+    font-size:10.5px;
+    line-height:1.68;
+    color:var(--muted);
+    letter-spacing:-.02em;
   }
   .foot{
-    margin:18px 0 0;text-align:center;
-    font-size:11.5px;color:#8b97a3;line-height:1.7;
+    margin:0;
+    padding:14px 12px 6px;
+    text-align:center;
+    font-size:10.5px;
+    color:#9CA3AF;
   }
   .foot p{margin:0}
 
-  @media (min-width:520px){
-    .wrap{padding-top:48px;padding-bottom:44px}
-    .brand h1{font-size:30px}
-    .logo{width:100px;height:100px}
-    .name{font-size:20px}
+  .sr{
+    position:absolute;width:1px;height:1px;
+    margin:-1px;padding:0;border:0;
+    clip:rect(0 0 0 0);clip-path:inset(50%);
+    overflow:hidden;white-space:nowrap;
+  }
+
+  /* ---------- 토스트 ---------- */
+  .toast{
+    position:fixed;
+    left:50%;bottom:calc(26px + env(safe-area-inset-bottom));
+    transform:translate(-50%,14px);
+    padding:10px 16px;
+    background:rgba(17,24,39,.94);
+    color:#fff;
+    font-size:12.5px;
+    font-weight:600;
+    letter-spacing:-.02em;
+    border-radius:999px;
+    box-shadow:0 10px 24px -12px rgba(0,0,0,.6);
+    opacity:0;
+    pointer-events:none;
+    z-index:50;
+    transition:opacity .22s ease, transform .22s ease;
+    max-width:80vw;
+    text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (min-width:481px){
+    body{background:#ECEFF3}
+    .page{
+      box-shadow:0 0 0 1px rgba(17,24,39,.07), 0 22px 50px -28px rgba(17,24,39,.45);
+    }
   }
   @media (prefers-reduced-motion:reduce){
     *{transition:none!important;animation:none!important}
@@ -303,475 +270,250 @@
 </style>
 </head>
 <body>
-<main class="wrap">
+<div class="page">
 
-  <header class="brand">
-    <span class="logo-ring">
-      <img class="logo" src="img/profile.png" width="92" height="92" alt="감성숙소 연구실 로고" fetchpriority="high">
-    </span>
-    <p class="eyebrow">Secret Stay Collection</p>
-    <h1>감성숙소 연구실</h1>
-    <p class="subtitle">영상 속 그 시크릿 숙소, <strong>최저가 예약 링크 모음</strong> 🌊</p>
+  <p class="adbar">📢 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
 
-    <p class="notice">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
-      <span>이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</span>
-    </p>
+  <header class="head">
+    <button class="share" id="share" type="button" aria-label="이 페이지 링크 공유하기">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6l6.8-4M8.6 13.4l6.8 4"/></svg>
+    </button>
+    <img class="avatar" src="img/profile.png" width="82" height="82" alt="감성숙소 연구실 프로필" fetchpriority="high">
+    <h1 class="title">감성숙소 연구실</h1>
+    <div class="intro">
+      <span>🌊 전국 풀빌라·오션뷰·감성숙소 추천</span>
+      <span>🔎 숙소 고민 줄이게, 최저가만 쏙쏙 골라드릴게요</span>
+      <span>👇 영상 속 <b>[번호]</b> 눌러서 바로 확인하기</span>
+    </div>
   </header>
 
-  <section aria-labelledby="today">
-    <div class="sec">
-      <h2 id="today">오늘의 시크릿 숙소</h2>
-      <span class="count">9곳</span>
-    </div>
-    <p class="numguide">영상·릴스에 나온 번호(<b>[09]</b> 등)와 아래 카드의 같은 번호를 맞춰 누르면 최저가 예약 링크로 바로 이동해요.</p>
+  <div class="search">
+    <input id="q" type="search" inputmode="search" autocomplete="off" enterkeyhint="search"
+           placeholder="🔍 번호, 지역, 키워드 검색 (예: 09, 제주, 스파)"
+           aria-label="번호, 지역, 키워드로 숙소 검색">
+  </div>
+  <p class="sr" id="count" role="status" aria-live="polite">전체 9곳</p>
+
+  <main class="grid" id="list">
 
     <!-- [09] 양양 동호해변 -->
-    <a class="card" href="https://link.coupang.com/a/jx7xSymiTA" target="_blank" rel="sponsored noopener noreferrer">
+    <a class="grid-card" href="https://link.coupang.com/a/jx7xSymiTA" target="_blank" rel="sponsored noopener noreferrer"
+       data-no="09" data-region="양양 동호해변" data-title="양양 통창 오션뷰 욕조 풀빌라 · 15만원대"
+       data-keywords="양양 동호해변 동해 바다 오션뷰 통창 욕조 풀빌라 개별 수영장 바베큐 15만원대 강원">
       <div class="thumb">
-        <div class="badges">
-          <span class="badge-num">[09]</span>
-          <span class="badge-region">양양 동호해변</span>
-        </div>
-        <span class="badge-price">1박 15만원대</span>
         <img src="img/yangyang.jpg" width="1200" height="750" alt="양양 동호해변 오션뷰 풀빌라, 통창 너머 동해 바다와 백사장, 창가의 하얀 욕조" fetchpriority="high" decoding="async">
+        <span class="no">[09]</span>
       </div>
-
-      <div class="body">
-        <h3 class="name">
-          양양 동호해변 · 통창 오션뷰 욕조 풀빌라
-          <span class="place">Yangyang Dongho Beach · Ocean View Bath Pool Villa</span>
-        </h3>
-
-        <p class="price">
-          <span class="per">1박</span>
-          <span class="now">150,000<em>원~</em></span>
-          <span class="base">2인 기준 · 최대 4인</span>
-        </p>
-
-        <hr class="rule">
-
-        <ul class="points">
-          <li>
-            <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
-            <span><b>통창 너머 동해</b> — 소파에 앉아도, 침대에 누워도 오션뷰</span>
-          </li>
-          <li>
-            <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
-            <span><b>창가의 하얀 오션뷰 욕조</b> — 물에 몸을 담그면 창밖이 그대로 바다</span>
-          </li>
-          <li>
-            <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
-            <span><b>전 객실 개별 수영장 · 2층 개별 바비큐실</b> — 18평 스튜디오형 객실, 통창 오션뷰</span>
-          </li>
-        </ul>
-        <p class="note">※ 개별 수영장은 4월~10월 운영(11월~3월 미운영) · 2층 객실만 개별 바비큐실 무료(1층은 없음) · 서핑비치 차로 11분 · 하조대 차로 13분 · 반려동물 동반 불가</p>
-
-        <span class="cta">
-          👉 쿠팡에서 숙소명 &amp; 최저가 확인하기
-          <span class="arrow" aria-hidden="true">→</span>
-        </span>
-        <p class="fine">숙소 이름과 날짜별 요금은 쿠팡 트래블에서 확인할 수 있습니다. (2026.12.17 조회 기준)</p>
-      </div>
+      <div class="cap">양양 통창 오션뷰 욕조 풀빌라 · 15만원대</div>
     </a>
 
     <!-- [08] 속초 등대해변 -->
-    <a class="card" href="https://link.coupang.com/a/jxQnsyIJmC" target="_blank" rel="sponsored noopener noreferrer">
+    <a class="grid-card" href="https://link.coupang.com/a/jxQnsyIJmC" target="_blank" rel="sponsored noopener noreferrer"
+       data-no="08" data-region="속초 등대해변" data-title="속초 등대해변 오션뷰 스파 · 11만원대"
+       data-keywords="속초 등대해변 등대해수욕장 동해 바다 오션뷰 스파 월풀 루프탑 11만원대 강원">
       <div class="thumb">
-        <div class="badges">
-          <span class="badge-num">[08]</span>
-          <span class="badge-region">속초 등대해변</span>
-        </div>
-        <span class="badge-price">1박 11만원대</span>
         <img src="img/sokcho.jpg" width="1200" height="750" alt="속초 오션뷰 스파 객실, 통창 너머 동해 바다와 등대해변, 창가의 스파 욕조" fetchpriority="high" decoding="async">
+        <span class="no">[08]</span>
       </div>
-
-      <div class="body">
-        <h3 class="name">
-          속초 등대해변 · 통창 오션뷰 스파
-          <span class="place">Sokcho Lighthouse Beach · Ocean View Spa Stay</span>
-        </h3>
-
-        <p class="price">
-          <span class="per">1박</span>
-          <span class="now">119,000<em>원~</em></span>
-          <span class="base">2인 기준 · 최대 4인</span>
-        </p>
-
-        <hr class="rule">
-
-        <ul class="points">
-          <li>
-            <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
-            <span><b>등대해수욕장 도보 1분</b> — 침대에 누우면 창밖이 온통 동해</span>
-          </li>
-          <li>
-            <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
-            <span><b>전 객실 오션뷰 + 프라이빗 스파</b> — 객실마다 창가 월풀, 사계절 이용</span>
-          </li>
-          <li>
-            <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
-            <span><b>블랙&amp;화이트 모던 객실</b> — 통창 너머 백사장, 1층 편의점·주차장 완비</span>
-          </li>
-        </ul>
-        <p class="note">※ 속초중앙시장 차로 7분 · 루프탑·야외 수영장은 하절기 운영(12월 미운영) · 실내 온수풀 객실은 별도(미온수 1박 5만원) · 인원 추가 1박 1인 2만원</p>
-
-        <span class="cta">
-          👉 쿠팡에서 숙소명 &amp; 최저가 확인하기
-          <span class="arrow" aria-hidden="true">→</span>
-        </span>
-        <p class="fine">숙소 이름과 날짜별 요금은 쿠팡 트래블에서 확인할 수 있습니다. (2026.12.17 조회 기준)</p>
-      </div>
+      <div class="cap">속초 등대해변 오션뷰 스파 · 11만원대</div>
     </a>
 
     <!-- [07] 경주 서악동 -->
-    <a class="card" href="https://link.coupang.com/a/jwY9NW2oLI" target="_blank" rel="sponsored noopener noreferrer">
+    <a class="grid-card" href="https://link.coupang.com/a/jwY9NW2oLI" target="_blank" rel="sponsored noopener noreferrer"
+       data-no="07" data-region="경주 서악동" data-title="경주 한옥 자쿠지 독채 · 28만원"
+       data-keywords="경주 서악동 한옥 독채 자쿠지 원형창 황리단길 28만원 경북">
       <div class="thumb">
-        <div class="badges">
-          <span class="badge-num">[07]</span>
-          <span class="badge-region">경주 서악동</span>
-        </div>
-        <span class="badge-price">1박 28만원대</span>
         <img src="img/gyeongju.jpg" width="1200" height="750" alt="경주 서악동 독채 한옥 스테이, 원형창 너머로 보이는 기와지붕과 산, 창가 조명이 켜진 침실" fetchpriority="high" decoding="async">
+        <span class="no">[07]</span>
       </div>
-
-      <div class="body">
-        <h3 class="name">
-          경주 서악동 · 창가 자쿠지 독채 한옥
-          <span class="place">Gyeongju Seoak-dong · Hanok Stay with Jacuzzi</span>
-        </h3>
-
-        <p class="price">
-          <span class="per">1박</span>
-          <span class="now">280,000<em>원~</em></span>
-          <span class="base">2인 기준 · 최대 6인</span>
-        </p>
-
-        <hr class="rule">
-
-        <ul class="points">
-          <li>
-            <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
-            <span><b>하루 한 팀, 독채 한옥</b> — 언덕 위에서 서라벌이 내려다보이는 마당</span>
-          </li>
-          <li>
-            <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
-            <span><b>창가 석조 자쿠지</b> — 사계절 내내 따뜻하게, 창밖은 초록 정원 뷰</span>
-          </li>
-          <li>
-            <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
-            <span><b>통창 &amp; 원형창 뷰</b> — 기와지붕 너머 경주, 빔프로젝터·다도 세트까지</span>
-          </li>
-        </ul>
-        <p class="note">※ 황리단길 차로 10분 · 진지왕릉·서당·연못 산책로 · 전 구역 금연, 반려동물 동반 불가 · 근처에 편의점이 없어 장 보고 방문 추천</p>
-
-        <span class="cta">
-          👉 쿠팡에서 숙소명 &amp; 최저가 확인하기
-          <span class="arrow" aria-hidden="true">→</span>
-        </span>
-        <p class="fine">숙소 이름과 날짜별 요금은 쿠팡 트래블에서 확인할 수 있습니다. (2026.12.16 조회 기준)</p>
-      </div>
+      <div class="cap">경주 한옥 자쿠지 독채 · 28만원</div>
     </a>
 
     <!-- [06] 인천 강화 -->
-    <a class="card" href="https://link.coupang.com/a/jwO9MH7HtQ" target="_blank" rel="sponsored noopener noreferrer">
+    <a class="grid-card" href="https://link.coupang.com/a/jwO9MH7HtQ" target="_blank" rel="sponsored noopener noreferrer"
+       data-no="06" data-region="인천 강화" data-title="인천 강화 서해 오션뷰 스파 · 8만원대"
+       data-keywords="인천 강화 서해 바다 오션뷰 스파 펜션 바베큐 불멍 테라스 8만원대">
       <div class="thumb">
-        <div class="badges">
-          <span class="badge-num">[06]</span>
-          <span class="badge-region">인천 강화</span>
-        </div>
-        <span class="badge-price">1박 8만원대</span>
         <img src="img/incheon.jpg" width="1200" height="750" alt="인천 강화 오션뷰 스파 펜션, 노을 진 서해바다를 마주한 객실 자쿠지와 벽난로" fetchpriority="high" decoding="async">
+        <span class="no">[06]</span>
       </div>
-
-      <div class="body">
-        <h3 class="name">
-          인천 강화 · 서해 오션뷰 스파 펜션
-          <span class="place">Incheon Ganghwa · Ocean View Spa Pension</span>
-        </h3>
-
-        <p class="price">
-          <span class="per">1박</span>
-          <span class="now">80,000<em>원~</em></span>
-          <span class="base">2인 기준</span>
-        </p>
-
-        <hr class="rule">
-
-        <ul class="points">
-          <li>
-            <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
-            <span><b>전 객실 서해바다 오션뷰</b> — 창을 열면 눈앞이 온통 바다</span>
-          </li>
-          <li>
-            <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
-            <span><b>객실 안 프라이빗 스파</b> — 노을이 지면 분홍빛으로 물드는 자쿠지</span>
-          </li>
-          <li>
-            <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
-            <span><b>테라스 바베큐 &amp; 마시멜로 불멍</b> — 밤엔 별 보며 화로 불멍까지</span>
-          </li>
-        </ul>
-        <p class="note">※ 스파 이용료 20,000원(민트풀빌라 제외), 바베큐 숯+그릴 2인 20,000원 · 야외 수영장은 계절 운영(12월 미운영)</p>
-
-        <span class="cta">
-          👉 쿠팡에서 숙소명 &amp; 최저가 확인하기
-          <span class="arrow" aria-hidden="true">→</span>
-        </span>
-        <p class="fine">숙소 이름과 날짜별 요금은 쿠팡 트래블에서 확인할 수 있습니다. (2026.12.16 조회 기준)</p>
-      </div>
+      <div class="cap">인천 강화 서해 오션뷰 스파 · 8만원대</div>
     </a>
 
     <!-- [05] 가평 청평 -->
-    <a class="card" href="https://link.coupang.com/a/jwJHAC9e4i" target="_blank" rel="sponsored noopener noreferrer">
+    <a class="grid-card" href="https://link.coupang.com/a/jwJHAC9e4i" target="_blank" rel="sponsored noopener noreferrer"
+       data-no="05" data-region="가평 청평" data-title="가평 숲속 계곡 스파 풀빌라 · 10만원대"
+       data-keywords="가평 청평 숲 계곡 스파 풀빌라 개별 수영장 바베큐 테라스 10만원대 경기">
       <div class="thumb">
-        <div class="badges">
-          <span class="badge-num">[05]</span>
-          <span class="badge-region">가평 청평</span>
-        </div>
-        <span class="badge-price">1박 10만원대</span>
         <img src="img/gapyeong.jpg" width="1200" height="750" alt="가평 청평 숲속 스파 풀빌라의 노을 진 테라스, 노란 조명과 해먹이 놓인 데크와 계곡" fetchpriority="high" decoding="async">
+        <span class="no">[05]</span>
       </div>
-
-      <div class="body">
-        <h3 class="name">
-          가평 청평 · 숲속 계곡 스파 풀빌라
-          <span class="place">Gapyeong Cheongpyeong · Forest Spa Pool Villa</span>
-        </h3>
-
-        <p class="price">
-          <span class="per">1박</span>
-          <span class="now">101,700<em>원~</em></span>
-          <span class="base">2인 기준 · 와우할인가</span>
-        </p>
-
-        <hr class="rule">
-
-        <ul class="points">
-          <li>
-            <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
-            <span><b>사계절 개별 수영장</b> — 객실마다 즐기는 우리끼리 풀장</span>
-          </li>
-          <li>
-            <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
-            <span><b>개별 스파</b> — 시간 제한 없이 무료로 몸을 녹이는 스파</span>
-          </li>
-          <li>
-            <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
-            <span><b>노을 진 테라스 조명</b> — 해 질 녘 켜지는 노란 조명과 계곡 산책길</span>
-          </li>
-        </ul>
-        <p class="note">※ 정가 113,000원~ · 미온수 수영장 1박 50,000원, 전기그릴 바베큐 20,000원(현장결제)</p>
-
-        <span class="cta">
-          👉 쿠팡에서 숙소명 &amp; 최저가 확인하기
-          <span class="arrow" aria-hidden="true">→</span>
-        </span>
-        <p class="fine">숙소 이름과 날짜별 요금은 쿠팡 트래블에서 확인할 수 있습니다. (2026.12.16 조회 기준)</p>
-      </div>
+      <div class="cap">가평 숲속 계곡 스파 풀빌라 · 10만원대</div>
     </a>
 
     <!-- [04] 제주 애월 -->
-    <a class="card" href="https://link.coupang.com/a/jwHxdPwhzw" target="_blank" rel="sponsored noopener noreferrer">
+    <a class="grid-card" href="https://link.coupang.com/a/jwHxdPwhzw" target="_blank" rel="sponsored noopener noreferrer"
+       data-no="04" data-region="제주 애월" data-title="제주 애월 발리풍 풀빌라 · 19만원대"
+       data-keywords="제주 애월 발리 풀빌라 개별 수영장 자쿠지 카바나 통창 19만원대">
       <div class="thumb">
-        <div class="badges">
-          <span class="badge-num">[04]</span>
-          <span class="badge-region">제주 애월</span>
-        </div>
-        <span class="badge-price">1박 19만원대</span>
         <img src="img/jeju.jpg" width="1200" height="750" alt="제주 애월 발리풍 프라이빗 풀빌라, 야자수와 초가 카바나가 둘러싼 푸른 개별 수영장" fetchpriority="high" decoding="async">
+        <span class="no">[04]</span>
       </div>
-
-      <div class="body">
-        <h3 class="name">
-          제주 애월 · 발리풍 프라이빗 풀빌라
-          <span class="place">Jeju Aewol · Private Pool Villa</span>
-        </h3>
-
-        <p class="price">
-          <span class="per">1박</span>
-          <span class="now">198,633<em>원~</em></span>
-          <span class="base">2인 기준 · 와우할인가</span>
-        </p>
-
-        <hr class="rule">
-
-        <ul class="points">
-          <li>
-            <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
-            <span><b>개별 수영장</b> — 객실 문을 열면 우리만의 푸른 풀장</span>
-          </li>
-          <li>
-            <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
-            <span><b>사계절 개별 자쿠지</b> — 대나무·현무암으로 둘러싸인 따뜻한 스파</span>
-          </li>
-          <li>
-            <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
-            <span><b>통창 풀장 뷰 침실</b> — 침대에서도 풀장과 애월 하늘이 한눈에</span>
-          </li>
-        </ul>
-        <p class="note">※ 정가 224,052원~ · 2인 전용(노키즈), 만 23세 이하·제주도민·남성 2인 예약 불가</p>
-
-        <span class="cta">
-          👉 쿠팡에서 숙소명 &amp; 최저가 확인하기
-          <span class="arrow" aria-hidden="true">→</span>
-        </span>
-        <p class="fine">숙소 이름과 날짜별 요금은 쿠팡 트래블에서 확인할 수 있습니다. (2026.12.16 조회 기준)</p>
-      </div>
+      <div class="cap">제주 애월 발리풍 풀빌라 · 19만원대</div>
     </a>
 
     <!-- [03] 남해 -->
-    <a class="card" href="https://link.coupang.com/a/jwsYB1JkA0" target="_blank" rel="sponsored noopener noreferrer">
+    <a class="grid-card" href="https://link.coupang.com/a/jwsYB1JkA0" target="_blank" rel="sponsored noopener noreferrer"
+       data-no="03" data-region="남해" data-title="남해 오션뷰 독채 스파 풀빌라 · 11만원대"
+       data-keywords="남해 바다 오션뷰 독채 스파 풀빌라 바비큐 불멍 11만원대 경남">
       <div class="thumb">
-        <div class="badges">
-          <span class="badge-num">[03]</span>
-          <span class="badge-region">남해</span>
-        </div>
-        <span class="badge-price">1박 11만원대</span>
         <img src="img/namhae.jpg" width="1200" height="750" alt="남해 오션뷰 독채 스파 풀빌라의 통창 거실, 창밖으로 남해 바다가 펼쳐진 모습" fetchpriority="high" decoding="async">
+        <span class="no">[03]</span>
       </div>
-
-      <div class="body">
-        <h3 class="name">
-          남해 · 오션뷰 독채 스파 풀빌라
-          <span class="place">Namhae · Ocean View</span>
-        </h3>
-
-        <p class="price">
-          <span class="per">1박</span>
-          <span class="now">119,000<em>원~</em></span>
-          <span class="base">2인 기준</span>
-        </p>
-
-        <hr class="rule">
-
-        <ul class="points">
-          <li>
-            <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
-            <span><b>통창 오션뷰 독채</b> — 창을 가득 채우는 남해 바다</span>
-          </li>
-          <li>
-            <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
-            <span><b>사계절 야외 스파</b> — 겨울에도 따뜻하게 즐기는 스파</span>
-          </li>
-          <li>
-            <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
-            <span><b>개별 숯불 바비큐 &amp; 불멍</b> — 노을 아래 단 둘만의 저녁</span>
-          </li>
-        </ul>
-        <p class="note">※ 수영장은 5~10월 운영</p>
-
-        <span class="cta">
-          👉 쿠팡에서 숙소명 &amp; 최저가 확인하기
-          <span class="arrow" aria-hidden="true">→</span>
-        </span>
-        <p class="fine">숙소 이름과 날짜별 요금은 쿠팡 트래블에서 확인할 수 있습니다.</p>
-      </div>
+      <div class="cap">남해 오션뷰 독채 스파 풀빌라 · 11만원대</div>
     </a>
 
-    <!-- [02] 여수 -->
-    <a class="card" href="https://link.coupang.com/a/jwrA2dCOKy" target="_blank" rel="sponsored noopener noreferrer">
+    <!-- [02] 여수 돌산 -->
+    <a class="grid-card" href="https://link.coupang.com/a/jwrA2dCOKy" target="_blank" rel="sponsored noopener noreferrer"
+       data-no="02" data-region="여수 돌산" data-title="여수 돌산 미온수 인피니티풀 · 6만원대"
+       data-keywords="여수 돌산 인피니티풀 미온수 야자수 월풀 오션뷰 6만원대 전남">
       <div class="thumb">
-        <div class="badges">
-          <span class="badge-num">[02]</span>
-          <span class="badge-region">여수</span>
-        </div>
-        <span class="badge-price">1박 6만원대</span>
         <img src="img/yeosu.jpg" width="1200" height="750" alt="여수 돌산 미온수 인피니티풀 빌라의 오션뷰 인피니티풀과 바다 전망" loading="lazy" decoding="async">
+        <span class="no">[02]</span>
       </div>
-
-      <div class="body">
-        <h3 class="name">
-          여수 · 돌산 미온수 인피니티풀 빌라
-          <span class="place">Yeosu · Infinity Pool</span>
-        </h3>
-
-        <p class="price">
-          <span class="per">1박</span>
-          <span class="now">69,160<em>원~</em></span>
-          <span class="base">2인 기준</span>
-        </p>
-
-        <hr class="rule">
-
-        <ul class="points">
-          <li>
-            <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
-            <span><b>사계절 미온수 오션뷰 인피니티풀</b> — 바다와 이어지는 풀</span>
-          </li>
-          <li>
-            <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
-            <span><b>야자수 정원</b> — 하와이 같은 이국적인 리조트 분위기</span>
-          </li>
-          <li>
-            <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
-            <span><b>객실 월풀스파</b> — 테라스에서 노을 지는 바다를 한눈에</span>
-          </li>
-        </ul>
-
-        <span class="cta">
-          👉 쿠팡에서 숙소명 &amp; 최저가 확인하기
-          <span class="arrow" aria-hidden="true">→</span>
-        </span>
-        <p class="fine">숙소 이름과 날짜별 요금은 쿠팡 트래블에서 확인할 수 있습니다.</p>
-      </div>
+      <div class="cap">여수 돌산 미온수 인피니티풀 · 6만원대</div>
     </a>
 
-    <!-- [01] 강릉 -->
-    <a class="card" href="https://link.coupang.com/a/jvZWqLkasK" target="_blank" rel="sponsored noopener noreferrer">
+    <!-- [01] 강릉 사천 -->
+    <a class="grid-card" href="https://link.coupang.com/a/jvZWqLkasK" target="_blank" rel="sponsored noopener noreferrer"
+       data-no="01" data-region="강릉 사천" data-title="강릉 사천 오션뷰 스파 풀빌라 · 7만원대"
+       data-keywords="강릉 사천 사천해변 동해 오션뷰 스파 풀빌라 루프탑 7만원대 강원">
       <div class="thumb">
-        <div class="badges">
-          <span class="badge-num">[01]</span>
-          <span class="badge-region">강릉</span>
-        </div>
-        <span class="badge-price">1박 7만원대</span>
         <img src="img/gangneung.jpg" width="1200" height="750" alt="강릉 사천해변 오션뷰 스파 풀빌라의 통창 동해 뷰 스파 욕조" loading="lazy" decoding="async">
+        <span class="no">[01]</span>
       </div>
-
-      <div class="body">
-        <h3 class="name">
-          강릉 · 사천해변 오션뷰 스파 풀빌라
-          <span class="place">Gangneung · Spa Ocean View</span>
-        </h3>
-
-        <p class="price">
-          <span class="per">1박</span>
-          <span class="now">79,000<em>원~</em></span>
-          <span class="base">2인 기준</span>
-        </p>
-
-        <hr class="rule">
-
-        <ul class="points">
-          <li>
-            <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
-            <span><b>사천해변 도보 5분</b> — 아침 산책은 바다로</span>
-          </li>
-          <li>
-            <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
-            <span><b>통창 동해 뷰 스파 욕조</b> — 창 너머로 펼쳐지는 동해</span>
-          </li>
-          <li>
-            <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
-            <span><b>루프탑 노을 전망대</b> — 하루의 끝을 바다 노을로</span>
-          </li>
-        </ul>
-
-        <span class="cta">
-          👉 쿠팡에서 숙소명 &amp; 최저가 확인하기
-          <span class="arrow" aria-hidden="true">→</span>
-        </span>
-        <p class="fine">숙소 이름과 날짜별 요금은 쿠팡 트래블에서 확인할 수 있습니다.</p>
-      </div>
+      <div class="cap">강릉 사천 오션뷰 스파 풀빌라 · 7만원대</div>
     </a>
-  </section>
 
-  <p class="disclosure">※ 이 페이지의 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·객실·운영 정보는 쿠팡 트래블 조회 시점 기준이며, 날짜와 객실에 따라 달라질 수 있습니다.</p>
+  </main>
+
+  <p class="empty" id="empty" hidden>🔍 <b>“<span id="emptyq"></span>”</b> 검색 결과가 없어요.<br>번호(예: 09)나 지역(예: 제주), 키워드(예: 스파)로 다시 찾아보세요.</p>
+
+  <p class="disclosure">※ 이 페이지의 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·객실·운영 정보는 쿠팡 트래블 조회 시점 기준이며, 날짜와 객실에 따라 달라질 수 있습니다. 숙소 상호는 비공개이며 지역·특징·1박 가격만 안내합니다.</p>
 
   <footer class="foot">
     <p>© 2026 감성숙소 연구실. All rights reserved.</p>
   </footer>
 
-</main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var input = document.getElementById('q');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.grid-card'));
+  var empty = document.getElementById('empty');
+  var emptyQ = document.getElementById('emptyq');
+  var count = document.getElementById('count');
+
+  function norm(s){
+    return (s || '').replace(/[\[\]\s·・,.\'"“”‘’]/g, '').toLowerCase();
+  }
+
+  cards.forEach(function(c){
+    c._hay = norm([
+      c.getAttribute('data-no'),
+      c.getAttribute('data-region'),
+      c.getAttribute('data-title'),
+      c.getAttribute('data-keywords'),
+      c.textContent
+    ].join(' '));
+  });
+
+  function run(){
+    var raw = input.value.trim();
+    var q = norm(raw);
+    var digits = /^[0-9]{1,2}$/.test(q);
+    var shown = 0;
+
+    cards.forEach(function(c){
+      var ok;
+      if (!q) {
+        ok = true;
+      } else if (digits) {
+        ok = c.getAttribute('data-no') === ('0' + q).slice(-2);
+      } else {
+        ok = c._hay.indexOf(q) > -1;
+      }
+      c.hidden = !ok;
+      if (ok) shown++;
+    });
+
+    empty.hidden = shown !== 0;
+    if (emptyQ) emptyQ.textContent = raw;
+    count.textContent = q ? (shown ? shown + '곳 찾음' : '검색 결과 없음') : '전체 ' + cards.length + '곳';
+  }
+
+  input.addEventListener('input', run);
+  input.addEventListener('search', run);
+  input.addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); run(); } });
+
+  var btn = document.getElementById('share');
+  var toast = document.getElementById('toast');
+  var timer;
+
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  function legacyCopy(url){
+    var ta = document.createElement('textarea');
+    ta.value = url;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      showToast('링크를 복사했어요');
+    } catch (e) {
+      showToast('주소창의 링크를 복사해 주세요');
+    }
+    document.body.removeChild(ta);
+  }
+
+  function copy(url){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('링크를 복사했어요');
+      }, function(){
+        legacyCopy(url);
+      });
+    } else {
+      legacyCopy(url);
+    }
+  }
+
+  btn.addEventListener('click', function(){
+    var url = location.href.split('#')[0];
+    if (navigator.share) {
+      navigator.share({
+        title: '감성숙소 연구실 | 영상 속 시크릿 숙소 최저가 모음',
+        text: '영상 속 그 숙소, 최저가 예약 링크 모음 🌊',
+        url: url
+      }).catch(function(){ copy(url); });
+    } else {
+      copy(url);
+    }
+  });
+
+  run();
+})();
+</script>
 </body>
 </html>
