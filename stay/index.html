@@ -165,10 +165,10 @@
   .badge-price{
     position:absolute;right:14px;bottom:14px;z-index:1;
     padding:6px 12px;border-radius:999px;
-    background:linear-gradient(135deg,#d9b566,var(--gold));
-    color:#1a2c1e;
+    background:linear-gradient(135deg,#FFE873 0%,#FFCB3D 100%);
+    color:#141414;
     font-size:12.5px;font-weight:800;letter-spacing:-.01em;
-    box-shadow:0 8px 18px -8px rgba(0,0,0,.5);
+    box-shadow:0 8px 18px -8px rgba(0,0,0,.55), 0 0 14px -4px rgba(255,208,72,.55), 0 0 0 1px rgba(255,255,255,.4) inset;
   }
 
   .body{padding:18px 18px 20px}
@@ -220,18 +220,19 @@
   .cta{
     display:flex;align-items:center;justify-content:center;gap:7px;
     margin:17px 0 0;padding:16px 16px;
-    background:linear-gradient(135deg,var(--navy-700) 0%,var(--navy-900) 100%);
-    color:#fff;
+    background:linear-gradient(135deg,#FFE873 0%,#FFD24A 45%,#FFB800 100%);
+    color:#141414;
     border-radius:14px;
     font-size:15.5px;font-weight:800;letter-spacing:-.02em;
-    box-shadow:0 14px 26px -14px rgba(14,42,65,.85), inset 0 0 0 1px rgba(195,154,74,.4);
+    text-shadow:0 1px 0 rgba(255,255,255,.35);
+    box-shadow:0 14px 26px -14px rgba(255,184,0,.85), 0 0 24px -8px rgba(255,206,64,.55), 0 1px 0 rgba(255,255,255,.65) inset, 0 0 0 1px rgba(166,127,53,.28);
     transition:transform .16s ease, box-shadow .16s ease, filter .16s ease;
     -webkit-tap-highlight-color:transparent;
     text-align:center;
   }
-  .cta:hover{transform:translateY(-2px);filter:brightness(1.08);box-shadow:0 18px 30px -14px rgba(14,42,65,.9), inset 0 0 0 1px rgba(195,154,74,.7)}
-  .cta:active{transform:scale(.985)}
-  .cta .arrow{transition:transform .16s ease;color:#e6c678;font-weight:800}
+  .cta:hover{transform:translateY(-2px);filter:brightness(1.05) saturate(1.05);box-shadow:0 18px 32px -14px rgba(255,184,0,.95), 0 0 30px -6px rgba(255,206,64,.7), 0 1px 0 rgba(255,255,255,.7) inset, 0 0 0 1px rgba(166,127,53,.38)}
+  .cta:active{transform:scale(.985);filter:brightness(.97)}
+  .cta .arrow{transition:transform .16s ease;color:#141414;font-weight:800}
   .cta:hover .arrow{transform:translateX(3px)}
 
   .fine{
