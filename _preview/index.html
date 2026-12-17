@@ -11,9 +11,11 @@
 </style>
 </head>
 <body>
-<div id="stage"><div id="frame"><iframe id="f" src="../stay/" title="stay page"></iframe></div></div>
+<div id="stage"><div id="frame"><iframe id="f" title="stay page"></iframe></div></div>
 <script>
   var f = document.getElementById('f');
+  var v = new URLSearchParams(location.search).get('v') || '';
+  f.src = '../stay/' + (v ? '?v=' + encodeURIComponent(v) : '');
   function apply(){
     try{
       var y = parseFloat(new URLSearchParams(location.search).get('y') || '0') || 0;
