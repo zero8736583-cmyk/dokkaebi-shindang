@@ -168,6 +168,39 @@ a{color:inherit}
   color:var(--gold);width:42px;height:42px;border-radius:11px;font-size:18px;
 }
 
+/* ---------- 카테고리 메뉴 바 ---------- */
+.cat-nav{
+  position:relative;border-top:1px solid rgba(233,201,131,.10);
+  background:rgba(10,5,9,.42);
+}
+.cat-nav-inner{
+  display:flex;align-items:center;gap:8px;
+  padding:8px 0 10px;
+  overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;
+  scrollbar-width:none;-ms-overflow-style:none;
+  scroll-snap-type:x proximity;
+}
+.cat-nav-inner::-webkit-scrollbar{display:none}
+.cat-pill{
+  flex:0 0 auto;scroll-snap-align:center;
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:7px 15px;border-radius:999px;
+  border:1px solid rgba(233,201,131,.24);
+  background:rgba(233,201,131,.05);
+  color:#f0e4d7;font-size:14px;font-weight:700;letter-spacing:-.01em;line-height:1.4;
+  text-decoration:none;white-space:nowrap;
+  transition:background .2s,color .2s,border-color .2s,box-shadow .2s,transform .2s;
+}
+.cat-pill:hover{color:var(--gold-bright);border-color:rgba(233,201,131,.55);background:rgba(233,201,131,.1)}
+.cat-pill.is-active{
+  color:#2a1409;border-color:transparent;
+  background:linear-gradient(135deg,#ffe9b6,#e9c983 45%,#c99a4e);
+  box-shadow:0 6px 18px rgba(201,154,78,.34),inset 0 1px 0 rgba(255,255,255,.5);
+}
+.cat-pill:active{transform:scale(.97)}
+/* 고정 헤더 + 카테고리 바 높이를 보정해 제목이 가리지 않게 */
+#goblins,#products,#stories,#reading,#reviews,#how,#faq,#result{scroll-margin-top:54px}
+
 /* ---------- 버튼 ---------- */
 .btn{
   position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;
@@ -368,35 +401,37 @@ h2.sec-title{
 }
 .stat span{display:block;font-size:14px;color:var(--muted-2);margin-top:6px;letter-spacing:.02em}
 
-/* ---------- 도깨비 쇼케이스 ---------- */
-.goblins{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+/* ---------- 도깨비 쇼케이스 (아담한 카드) ---------- */
+.goblins{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
 .g-card{
-  position:relative;padding:0;font:inherit;border:1px solid rgba(233,201,131,.14);border-radius:var(--radius-m);
+  position:relative;display:flex;flex-direction:column;align-items:center;padding:14px 10px 13px;
+  font:inherit;border:1px solid rgba(233,201,131,.14);border-radius:var(--radius-m);
   background:linear-gradient(170deg,rgba(48,25,38,.6),rgba(16,8,14,.85));
   overflow:hidden;text-align:center;color:var(--cream);
   transition:transform .3s var(--ease),border-color .3s,box-shadow .3s;
   backdrop-filter:blur(6px);
 }
 .g-card img{
-  width:100%;aspect-ratio:1/1;object-fit:cover;display:block;
+  width:92px;height:92px;aspect-ratio:1/1;object-fit:cover;display:block;margin:0 auto 10px;border-radius:18px;
+  border:1px solid rgba(233,201,131,.28);box-shadow:0 8px 20px rgba(0,0,0,.38);
   filter:saturate(1.03);transition:transform .5s var(--ease),filter .5s;
 }
-.g-card .g-inner{display:block;padding:13px 10px 16px}
+.g-card .g-inner{display:block;padding:0 2px;min-width:0}
 .g-card h3,.g-card .g-title{
-  display:block;margin:0 0 3px;font-size:16px;color:var(--gold);font-weight:800;letter-spacing:-.02em;line-height:1.6;
+  display:block;margin:0 0 2px;font-size:15.5px;color:var(--gold);font-weight:800;letter-spacing:-.02em;line-height:1.45;
 }
-.g-card p,.g-card .g-desc{margin:0;font-size:14px;color:var(--muted-2);letter-spacing:-.01em;line-height:1.65}
+.g-card p,.g-card .g-desc{margin:0;font-size:13px;color:var(--muted-2);letter-spacing:-.01em;line-height:1.5}
 .g-card:hover,.g-card.is-active{
-  transform:translateY(-6px);border-color:rgba(233,201,131,.55);
-  box-shadow:0 10px 34px rgba(0,0,0,.55),0 0 0 1px rgba(233,201,131,.18);
+  transform:translateY(-3px);border-color:rgba(233,201,131,.55);
+  box-shadow:0 10px 30px rgba(0,0,0,.55),0 0 0 1px rgba(233,201,131,.18);
 }
-.g-card:hover img,.g-card.is-active img{transform:scale(1.05);filter:saturate(1.12) brightness(1.04)}
+.g-card:hover img,.g-card.is-active img{transform:scale(1.06);filter:saturate(1.12) brightness(1.04)}
 .g-card.is-active::after{
   content:"";position:absolute;inset:0;border-radius:var(--radius-m);pointer-events:none;
-  box-shadow:inset 0 0 0 1px rgba(233,201,131,.5),inset 0 -70px 60px -40px rgba(233,201,131,.22);
+  box-shadow:inset 0 0 0 1px rgba(233,201,131,.5),inset 0 -42px 38px -30px rgba(233,201,131,.22);
 }
 .g-card .check{
-  position:absolute;top:9px;right:9px;width:22px;height:22px;border-radius:50%;
+  position:absolute;top:8px;right:8px;width:20px;height:20px;border-radius:50%;
   display:grid;place-items:center;
   background:linear-gradient(135deg,#ffe9b6,#c99a4e);
   opacity:0;transform:scale(.6);transition:.25s var(--ease);
@@ -409,8 +444,8 @@ h2.sec-title{
 .g-card.is-active .check{opacity:1;transform:scale(1)}
 
 .g-panel{
-  margin-top:18px;display:grid;grid-template-columns:minmax(180px,240px) 1fr;gap:clamp(18px,3vw,34px);
-  align-items:center;padding:clamp(18px,3vw,28px);
+  margin-top:16px;display:grid;grid-template-columns:minmax(140px,190px) 1fr;gap:clamp(16px,2.6vw,28px);
+  align-items:center;padding:clamp(16px,2.4vw,22px);
   border:1px solid rgba(233,201,131,.2);border-radius:var(--radius-l);
   background:
     radial-gradient(120% 160% at 0% 0%,rgba(124,31,51,.34),transparent 58%),
@@ -420,8 +455,8 @@ h2.sec-title{
 }
 .g-panel.is-swapping{opacity:.35}
 .g-panel-img{
-  width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:20px;
-  border:1px solid rgba(233,201,131,.4);box-shadow:0 20px 44px rgba(0,0,0,.5);
+  width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:18px;
+  border:1px solid rgba(233,201,131,.4);box-shadow:0 16px 36px rgba(0,0,0,.5);
 }
 .g-panel .eyebrow{margin-bottom:8px;font-size:13px}
 .g-panel h3{
@@ -1149,9 +1184,36 @@ h2.sec-title{
   .nav-links.is-open a{padding:14px 6px;border-bottom:1px solid rgba(233,201,131,.08);font-size:15.5px}
   .nav-links.is-open a::after{display:none}
   .g-panel{grid-template-columns:1fr}
-  .g-panel-img{max-width:260px;margin-inline:auto}
+  .g-panel-img{max-width:180px;margin-inline:auto}
   .chip-a{left:0;top:12%}
   .chip-b{right:0;bottom:8%}
+}
+
+@media (min-width:1001px){
+  .cat-nav-inner{justify-content:center;overflow-x:visible}
+}
+
+@media (max-width:640px){
+  /* 모바일: 작은 썸네일이 왼쪽에 붙은 아담한 가로 카드 — 다섯 도깨비가 한 화면에 */
+  #goblins{padding-top:34px}
+  #goblins .sec-head{margin-bottom:18px}
+  .goblins{grid-template-columns:1fr;gap:7px}
+  .g-card{flex-direction:row;align-items:center;text-align:left;padding:7px 38px 7px 7px;gap:12px;border-radius:16px}
+  .g-card img{width:52px;height:52px;flex:0 0 52px;margin:0;border-radius:13px}
+  .g-card .g-inner{padding:0;min-width:0}
+  .g-card h3,.g-card .g-title{font-size:15.5px;margin:0 0 1px;line-height:1.4}
+  .g-card p,.g-card .g-desc{font-size:13.5px;line-height:1.45}
+  .g-card:hover,.g-card.is-active{transform:translateY(-2px)}
+  .g-card.is-active::after{border-radius:16px;box-shadow:inset 0 0 0 1px rgba(233,201,131,.5)}
+  .g-card .check{top:50%;right:10px;margin-top:-10px}
+  .g-panel{margin-top:12px;padding:16px;gap:14px}
+  .g-panel-img{max-width:150px;border-radius:16px}
+  .g-panel p{font-size:14.5px;line-height:1.75}
+  /* 카테고리 바: 한 줄 pill 탭, 가로 스크롤 */
+  .cat-nav-inner{gap:6px;padding:7px 18px 9px 0}
+  .cat-pill{padding:9px 13px;font-size:13.5px}
+  .cat-nav::after{content:"";position:absolute;top:0;right:0;bottom:0;width:22px;background:linear-gradient(90deg,rgba(10,5,9,0),rgba(10,5,9,.92));pointer-events:none}
+  #goblins,#products,#stories,#reading,#reviews,#how,#faq,#result{scroll-margin-top:42px}
 }
 
 @media (max-width:760px){
@@ -1177,7 +1239,6 @@ h2.sec-title{
 }
 
 @media (max-width:560px){
-  .goblins{grid-template-columns:repeat(2,1fr)}
   .product-grid{grid-template-columns:1fr}
   .hero-frame{width:min(320px,88%)}
   .hero-art{min-height:330px}
@@ -1234,6 +1295,16 @@ h2.sec-title{
       <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navLinks">☰</button>
     </div>
   </div>
+  <nav class="cat-nav" id="catNav" aria-label="카테고리 메뉴">
+    <div class="container cat-nav-inner" id="catNavInner">
+      <a class="cat-pill" href="#goblins">수호 도깨비</a>
+      <a class="cat-pill" href="#products">운세 상품</a>
+      <a class="cat-pill" href="#stories">도깨비 이야기</a>
+      <a class="cat-pill" href="#reading">무료 전생</a>
+      <a class="cat-pill" href="#reviews">후기</a>
+      <a class="cat-pill" href="#how">이용안내</a>
+    </div>
+  </nav>
 </header>
 
 <main id="top">
@@ -2389,6 +2460,101 @@ if (menuBtn && navLinks) {
     menuBtn.textContent = '☰';
   }));
 }
+
+/* ---------------- 카테고리 메뉴 바 (스크롤 스파이) ---------------- */
+const catBar = $('#catNav');
+const catInner = $('#catNavInner');
+const catLinks = catBar ? $$('.cat-pill', catBar) : [];
+const catTargets = catLinks
+  .map((a) => ({ link: a, sec: document.querySelector(a.getAttribute('href')) }))
+  .filter((x) => x.sec);
+let catCurrent = '';
+let catLockTarget = '';
+let catLockTimer = null;
+
+function releaseCatLock() {
+  catLockTarget = '';
+  if (catLockTimer) {
+    clearTimeout(catLockTimer);
+    catLockTimer = null;
+  }
+}
+
+function centerCatPill(link) {
+  if (!catInner || catInner.scrollWidth <= catInner.clientWidth + 1) return;
+  const innerRect = catInner.getBoundingClientRect();
+  const linkRect = link.getBoundingClientRect();
+  const left = catInner.scrollLeft + (linkRect.left - innerRect.left) - (catInner.clientWidth - linkRect.width) / 2;
+  if (catInner.scrollTo) catInner.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+  else catInner.scrollLeft = Math.max(0, left);
+}
+
+function setActiveCat(id) {
+  if (id === catCurrent) return;
+  catCurrent = id;
+  catTargets.forEach(({ link, sec }) => {
+    const on = sec.id === id;
+    link.classList.toggle('is-active', on);
+    if (on) {
+      link.setAttribute('aria-current', 'location');
+      centerCatPill(link);
+    } else {
+      link.removeAttribute('aria-current');
+    }
+  });
+}
+
+function updateCatSpy() {
+  if (!catTargets.length) return;
+  if (catLockTarget) {
+    setActiveCat(catLockTarget);
+    return;
+  }
+  const headerH = header ? header.getBoundingClientRect().height : 0;
+  const probe = headerH + 20;
+  let current = '';
+  catTargets.forEach(({ sec }) => {
+    if (sec.getBoundingClientRect().top - probe <= 0) current = sec.id;
+  });
+  if (current && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 6) {
+    current = catTargets[catTargets.length - 1].sec.id;
+  }
+  setActiveCat(current);
+}
+
+let catSpyTick = false;
+window.addEventListener('scroll', () => {
+  if (catSpyTick) return;
+  catSpyTick = true;
+  requestAnimationFrame(() => {
+    catSpyTick = false;
+    updateCatSpy();
+  });
+}, { passive: true });
+
+catLinks.forEach((a) => {
+  a.addEventListener('click', () => {
+    const id = a.getAttribute('href').slice(1);
+    catLockTarget = id;
+    if (catLockTimer) clearTimeout(catLockTimer);
+    catLockTimer = setTimeout(() => {
+      releaseCatLock();
+      updateCatSpy();
+    }, 4000);
+    setActiveCat(id);
+  });
+});
+window.addEventListener('scrollend', () => {
+  if (catLockTarget) {
+    releaseCatLock();
+    updateCatSpy();
+  }
+});
+window.addEventListener('load', () => {
+  releaseCatLock();
+  updateCatSpy();
+});
+updateCatSpy();
 
 /* ---------------- 스크롤 등장 ---------------- */
 const revealEls = $$('.reveal');
