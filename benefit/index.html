@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>꿀혜택 연구실 | 영상 속 숨은 혜택·지원금 모음</title>
+<meta name="description" content="영상에서 소개한 숨은 혜택을 번호로 바로 확인하세요. 인터넷 바꾸고 현금 최대 48만원 지원, 병원 동행 매니저 자격증 당월 수강료 전액 지원 신청 링크를 모았습니다.">
+<meta name="theme-color" content="#FFF6D6">
+<meta name="robots" content="index, follow">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="꿀혜택 연구실">
+<meta property="og:title" content="꿀혜택 연구실 | 영상 속 숨은 혜택·지원금 모음">
+<meta property="og:description" content="영상 속 [번호] 누르면 바로 신청! 인터넷 현금 최대 48만원 · 병원 동행 매니저 자격증 수강료 전액 지원">
+<meta property="og:url" content="https://zero8736583-cmyk.github.io/dokkaebi-shindang/benefit/">
+<meta property="og:image" content="https://zero8736583-cmyk.github.io/dokkaebi-shindang/benefit/img/profile.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="꿀혜택 연구실 | 영상 속 숨은 혜택·지원금 모음">
+<meta name="twitter:description" content="영상 속 [번호] 누르면 바로 신청! 인터넷 현금 최대 48만원 · 병원 동행 매니저 자격증 수강료 전액 지원">
+<meta name="twitter:image" content="https://zero8736583-cmyk.github.io/dokkaebi-shindang/benefit/img/profile.png">
+
+<link rel="icon" href="img/profile.png" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
+<style>
+  :root{
+    --bg:#FFF8E6;
+    --card:#ffffff;
+    --ink:#111827;
+    --ink-2:#374151;
+    --muted:#6B7280;
+    --line:#F0E2B4;
+    --yellow-1:#FFE873;
+    --yellow-2:#FFC81E;
+    --gold-ink:#7A5200;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:#ffffff;
+    color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Roboto,sans-serif;
+    line-height:1.5;
+    letter-spacing:-.01em;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  :focus-visible{outline:3px solid #E0A800;outline-offset:2px;border-radius:8px}
+
+  .page{
+    width:100%;
+    max-width:480px;
+    margin:0 auto;
+    background:var(--bg);
+    background-image:linear-gradient(180deg,#FFF3CC 0%,#FFF8E6 220px,#FFF8E6 100%);
+    min-height:100vh;
+    min-height:100dvh;
+    padding-bottom:calc(18px + env(safe-area-inset-bottom));
+  }
+
+  /* ---------- 대가성 문구 띠 ---------- */
+  .adbar{
+    background:#1F2937;
+    color:#E5E7EB;
+    font-size:11px;
+    line-height:1.45;
+    letter-spacing:-.02em;
+    text-align:center;
+    padding:calc(8px + env(safe-area-inset-top)) 14px 8px;
+  }
+
+  /* ---------- 프로필 헤더 ---------- */
+  .head{
+    position:relative;
+    padding:18px 20px 4px;
+    text-align:center;
+  }
+  .share{
+    position:absolute;
+    top:14px;right:14px;
+    width:34px;height:34px;
+    display:grid;place-items:center;
+    padding:0;border:0;border-radius:50%;
+    background:rgba(255,255,255,.85);color:#374151;
+    box-shadow:0 1px 2px rgba(17,24,39,.12);
+    cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+    transition:background .15s ease, transform .15s ease;
+  }
+  .share:hover{background:#fff}
+  .share:active{transform:scale(.94)}
+  .share svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+  .avatar{
+    width:82px;height:82px;
+    border-radius:50%;
+    object-fit:cover;
+    margin:0 auto;
+    background:#fff;
+    border:3px solid #fff;
+    box-shadow:0 6px 18px -8px rgba(17,24,39,.35);
+  }
+  .title{
+    margin:10px 0 0;
+    font-size:23px;
+    font-weight:900;
+    letter-spacing:-.045em;
+    color:#111827;
+    line-height:1.25;
+  }
+  .intro{
+    margin:7px 0 0;
+    font-size:13px;
+    line-height:1.7;
+    color:var(--ink-2);
+    letter-spacing:-.02em;
+  }
+  .intro span{display:block}
+  .intro b{font-weight:800;color:#111827;letter-spacing:0}
+
+  /* ---------- 카드 목록 ---------- */
+  .cards{
+    display:flex;
+    flex-direction:column;
+    gap:13px;
+    padding:16px 13px 0;
+    margin:0;
+  }
+  .card{
+    position:relative;
+    display:block;
+    background:var(--card);
+    border:1.5px solid #F3E3AE;
+    border-radius:18px;
+    padding:15px 15px 14px;
+    box-shadow:0 2px 6px rgba(17,24,39,.05), 0 20px 34px -26px rgba(122,82,0,.45);
+    -webkit-tap-highlight-color:transparent;
+    transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+  }
+  .card:hover{transform:translateY(-2px);border-color:#EFCB5A;box-shadow:0 10px 24px -14px rgba(122,82,0,.5)}
+  .card:active{transform:scale(.985)}
+
+  .card-top{
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .no{
+    flex:none;
+    padding:4px 9px;
+    border-radius:8px;
+    background:linear-gradient(135deg,var(--yellow-1) 0%,var(--yellow-2) 100%);
+    color:#141414;
+    font-size:15px;
+    font-weight:900;
+    line-height:1.25;
+    letter-spacing:0;
+    font-variant-numeric:tabular-nums;
+    box-shadow:0 2px 6px -2px rgba(0,0,0,.35), 0 0 0 1px rgba(255,255,255,.55) inset;
+  }
+  .icon{
+    flex:none;
+    margin-left:auto;
+    width:42px;height:42px;
+    display:grid;place-items:center;
+    font-size:24px;
+    line-height:1;
+    border-radius:12px;
+    background:#FFF4C4;
+    box-shadow:0 0 0 1px #F3E3AE inset;
+  }
+  .card-title{
+    margin:11px 0 0;
+    font-size:21px;
+    font-weight:900;
+    letter-spacing:-.045em;
+    line-height:1.32;
+    color:#111827;
+  }
+  .card-title em{
+    font-style:normal;
+    color:#B36B00;
+  }
+  .card-sub{
+    margin:5px 0 0;
+    font-size:14.5px;
+    font-weight:700;
+    letter-spacing:-.03em;
+    line-height:1.5;
+    color:var(--ink-2);
+  }
+  .chips{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    margin:11px 0 0;
+    padding:0;
+    list-style:none;
+  }
+  .chips li{
+    padding:4px 9px;
+    border-radius:999px;
+    background:#FFF7D6;
+    border:1px solid #F3E3AE;
+    font-size:11.5px;
+    font-weight:700;
+    letter-spacing:-.02em;
+    color:var(--gold-ink);
+    line-height:1.4;
+  }
+  .go{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    margin-top:13px;
+    padding:12px 12px;
+    border-radius:12px;
+    background:#111827;
+    color:#FFE873;
+    font-size:15px;
+    font-weight:800;
+    letter-spacing:-.02em;
+  }
+  .go svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+
+  /* ---------- 고지 ---------- */
+  .disclosure{
+    margin:18px 13px 0;
+    padding:13px 14px;
+    background:rgba(255,255,255,.8);
+    border:1px solid #F0E2B4;
+    border-radius:12px;
+    font-size:11px;
+    line-height:1.72;
+    color:#6B6350;
+    letter-spacing:-.02em;
+  }
+  .disclosure p{margin:0 0 8px}
+  .disclosure p:last-child{margin-bottom:0}
+  .disclosure b{font-weight:800;color:#4B4433}
+  .foot{
+    margin:0;
+    padding:16px 12px 6px;
+    text-align:center;
+    font-size:10.5px;
+    color:#9C9274;
+  }
+  .foot p{margin:0}
+
+  /* ---------- 토스트 ---------- */
+  .toast{
+    position:fixed;
+    left:50%;bottom:calc(26px + env(safe-area-inset-bottom));
+    transform:translate(-50%,14px);
+    padding:10px 16px;
+    background:rgba(17,24,39,.94);
+    color:#fff;
+    font-size:12.5px;
+    font-weight:600;
+    letter-spacing:-.02em;
+    border-radius:999px;
+    box-shadow:0 10px 24px -12px rgba(0,0,0,.6);
+    opacity:0;
+    pointer-events:none;
+    z-index:50;
+    transition:opacity .22s ease, transform .22s ease;
+    max-width:80vw;
+    text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (min-width:481px){
+    body{background:#EDE7D3}
+    .page{
+      box-shadow:0 0 0 1px rgba(17,24,39,.07), 0 22px 50px -28px rgba(17,24,39,.45);
+    }
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <p class="adbar">📢 이 페이지의 링크는 쿠팡 파트너스·디비센스 제휴(CPA) 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+
+  <header class="head">
+    <button class="share" id="share" type="button" aria-label="이 페이지 링크 공유하기">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6l6.8-4M8.6 13.4l6.8 4"/></svg>
+    </button>
+    <img class="avatar" src="img/profile.png" width="82" height="82" alt="꿀혜택 연구실 프로필" fetchpriority="high">
+    <h1 class="title">꿀혜택 연구실</h1>
+    <div class="intro">
+      <span>💰 매일 바뀌는 숨은 혜택만 골라 담았어요</span>
+      <span>👇 영상 속 <b>[번호]</b> 누르면 바로 신청 페이지로 이동</span>
+    </div>
+  </header>
+
+  <main class="cards" id="list">
+
+    <!-- [01] 인터넷 비교원 -->
+    <a class="card" href="https://l7nop5w5w8.sens.kr" target="_blank" rel="sponsored noopener noreferrer"
+       data-no="01" aria-label="[01번] 인터넷 바꾸고 현금 최대 48만원 신청 페이지로 이동">
+      <div class="card-top">
+        <span class="no">[01]</span>
+        <span class="icon" aria-hidden="true">💻</span>
+      </div>
+      <h2 class="card-title">인터넷 바꾸고<br>현금 <em>최대 48만원</em> + @</h2>
+      <p class="card-sub">또는 삼성가전 0원! (55인치 TV · 건조기 등)</p>
+      <ul class="chips">
+        <li>통신사 이동 시</li>
+        <li>무료 상담 신청</li>
+        <li>당일 지급 안내</li>
+      </ul>
+      <div class="go">무료 상담 신청 바로가기
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </div>
+    </a>
+
+    <!-- [02] 병원 동행 매니저 자격증 -->
+    <a class="card" href="https://x2euvsfsp4.sens.kr" target="_blank" rel="sponsored noopener noreferrer"
+       data-no="02" aria-label="[02번] 병원 동행 매니저 자격증 신청 페이지로 이동">
+      <div class="card-top">
+        <span class="no">[02]</span>
+        <span class="icon" aria-hidden="true">🏥</span>
+      </div>
+      <h2 class="card-title">병원 동행 매니저 자격증<br><em>수강료 전액 지원</em></h2>
+      <p class="card-sub">당월 가입자 한정 · 100% 온라인 강의·시험</p>
+      <ul class="chips">
+        <li>100% 온라인</li>
+        <li>1급+2급 동시 취득</li>
+        <li>복지관·병원 취업/부업</li>
+      </ul>
+      <div class="go">수강 신청 바로가기
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </div>
+    </a>
+
+  </main>
+
+  <div class="disclosure">
+    <p>※ 이 페이지의 링크는 쿠팡 파트너스·디비센스 제휴(CPA) 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    <p><b>[01] 인터넷 비교원</b> — 통신사 이동 필수(기존 통신사 그대로 이용 시 현금 혜택 불가) · 연체·미성년자·신용불량자 신청 불가 · 인터넷 약정이 끝난 사람 대상 · 현금 지원 최대 48만원 + @ · 상담 신청 후 상담원 연결 시 적용되며, 조건은 통신사·가입 상품에 따라 달라질 수 있습니다.</p>
+    <p><b>[02] 병원 동행 매니저 자격증</b> — 민간자격(국가공인 아님) · 당월 회원가입자에 한해 수강료 전액 지원 · 무료회원가입 시 3과정까지 신청 가능 · 세부 비용과 수강 조건은 신청 페이지에서 확인해 주세요.</p>
+  </div>
+
+  <footer class="foot">
+    <p>© 2026 꿀혜택 연구실. All rights reserved.</p>
+  </footer>
+
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var btn = document.getElementById('share');
+  var toast = document.getElementById('toast');
+  var timer;
+
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  function legacyCopy(url){
+    var ta = document.createElement('textarea');
+    ta.value = url;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      showToast('링크를 복사했어요');
+    } catch (e) {
+      showToast('주소창의 링크를 복사해 주세요');
+    }
+    document.body.removeChild(ta);
+  }
+
+  function copy(url){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('링크를 복사했어요');
+      }, function(){
+        legacyCopy(url);
+      });
+    } else {
+      legacyCopy(url);
+    }
+  }
+
+  btn.addEventListener('click', function(){
+    var url = location.href.split('#')[0];
+    if (navigator.share) {
+      navigator.share({
+        title: '꿀혜택 연구실 | 영상 속 숨은 혜택·지원금 모음',
+        text: '영상 속 숨은 혜택 모음 💰 [01번] 인터넷 현금 최대 48만원 · [02번] 자격증 수강료 전액 지원',
+        url: url
+      }).catch(function(){ copy(url); });
+    } else {
+      copy(url);
+    }
+  });
+})();
+</script>
+</body>
+</html>
