@@ -111,14 +111,14 @@ a{color:inherit}
 /* ---------- 헤더 ---------- */
 .site-header{
   position:sticky;top:0;z-index:40;
-  background:rgba(10,5,9,.62);
+  background:rgba(8,4,7,.76);
   border-bottom:1px solid rgba(233,201,131,.10);
   backdrop-filter:blur(18px) saturate(140%);
   -webkit-backdrop-filter:blur(18px) saturate(140%);
   transition:background .3s var(--ease),border-color .3s var(--ease),box-shadow .3s var(--ease);
 }
 .site-header.is-scrolled{
-  background:rgba(10,5,9,.92);
+  background:rgba(8,4,7,.95);
   border-bottom-color:rgba(233,201,131,.22);
   box-shadow:0 12px 32px rgba(0,0,0,.45);
 }
@@ -126,20 +126,31 @@ a{color:inherit}
   height:74px;display:flex;align-items:center;justify-content:space-between;gap:18px;
 }
 .brand{
-  display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--gold);
+  display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--gold-bright);
   font-family:var(--font-display);font-weight:700;font-size:22px;letter-spacing:.02em;
   white-space:nowrap;
+  filter:drop-shadow(0 0 10px rgba(255,208,124,.5)) drop-shadow(0 0 26px rgba(233,201,131,.3));
+  transition:filter .25s var(--ease);
+}
+.brand:hover{filter:drop-shadow(0 0 12px rgba(255,222,156,.78)) drop-shadow(0 0 34px rgba(233,201,131,.45))}
+/* 로고 타이틀: 밝은 크림골드 그라데이션 (어두운 배경에서도 또렷하게) */
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .brand > span:last-child{
+    background:linear-gradient(180deg,#fffdf7 0%,#fff3d8 36%,#ffe2a8 70%,#f4c877 100%);
+    -webkit-background-clip:text;background-clip:text;
+    color:var(--gold-bright);-webkit-text-fill-color:transparent;
+  }
 }
 .brand .mark{
   width:34px;height:34px;flex:0 0 34px;border-radius:50%;
   display:grid;place-items:center;
-  background:radial-gradient(circle at 32% 28%,#ffe9b8,#c99a4e 58%,#6d4318);
+  background:radial-gradient(circle at 32% 26%,#fffbea 0%,#ffd98d 52%,#cf9439 92%);
   color:#2a1409;font-size:16px;font-weight:900;
-  box-shadow:0 0 0 1px rgba(233,201,131,.5),0 6px 18px rgba(0,0,0,.5),inset 0 1px 2px rgba(255,255,255,.6);
+  box-shadow:0 0 0 1px rgba(255,232,180,.92),0 0 0 4px rgba(233,201,131,.16),0 0 18px rgba(255,201,120,.55),0 6px 18px rgba(0,0,0,.5),inset 0 1px 2px rgba(255,255,255,.8);
 }
 .brand small{
-  display:block;font-family:var(--font-sans);font-size:10.5px;font-weight:700;
-  letter-spacing:.42em;color:#ddc8a6;margin-top:1px;
+  display:block;font-family:var(--font-sans);font-size:10.5px;font-weight:800;
+  letter-spacing:.4em;color:#ffeacb;-webkit-text-fill-color:#ffeacb;margin-top:2px;
 }
 .nav-links{display:flex;align-items:center;gap:26px}
 .nav-links a{
@@ -294,10 +305,10 @@ h2.sec-title{
 }
 .moon{
   position:absolute;width:min(430px,88%);aspect-ratio:1/1;border-radius:50%;
-  background:radial-gradient(circle at 42% 38%,#ffe9bd 0%,#e0b273 34%,#8d4257 68%,rgba(80,26,44,.1) 74%,transparent 76%);
-  opacity:.30;filter:blur(.6px);animation:moonPulse 9s ease-in-out infinite;
+  background:radial-gradient(circle at 42% 38%,#fff6dd 0%,#f2c886 32%,#a8536a 66%,rgba(96,32,52,.16) 74%,transparent 76%);
+  opacity:.46;filter:blur(.6px);animation:moonPulse 9s ease-in-out infinite;
 }
-@keyframes moonPulse{50%{opacity:.42;transform:scale(1.03)}}
+@keyframes moonPulse{50%{opacity:.62;transform:scale(1.03)}}
 .orbit{
   position:absolute;width:min(470px,96%);aspect-ratio:1/1;border-radius:50%;
   border:1px dashed rgba(233,201,131,.28);
@@ -1168,8 +1179,8 @@ h2.sec-title{
   .hero-cta .btn{width:100%}
   .hero-cta{gap:9px}
   .nav{height:66px}
-  .brand{font-size:19px}
-  .brand small{letter-spacing:.3em;font-size:10px}
+  .brand{font-size:20px;gap:9px}
+  .brand small{letter-spacing:.28em;font-size:10px}
   .float-chip.chip-a{display:none}
   .reading-card h4{font-size:14px}
   .modal{padding:10px}
