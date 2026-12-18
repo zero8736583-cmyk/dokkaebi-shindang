@@ -1714,7 +1714,7 @@ h2.sec-title{
       <div class="sec-head reveal">
         <span class="eyebrow">Questions</span>
         <h2 class="sec-title">자주 묻는 질문</h2>
-        <p class="sec-lead">궁금한 점이 더 있으시면 카톡 상담으로 물어보세요.</p>
+        <p class="sec-lead">궁금한 점이 더 있으시면 대표전화 010-2582-6583 또는 이메일로 물어보세요.</p>
       </div>
       <div class="faq reveal">
         <details open>
@@ -1723,7 +1723,7 @@ h2.sec-title{
         </details>
         <details>
           <summary><span class="q-mark" aria-hidden="true">Q</span>결과는 어떻게 받나요?</summary>
-          <div class="a">신청서를 정리하면 카카오톡 상담창에서 이어집니다. 상담으로 진행을 정하신 뒤, 작성하신 연락처로 <b>리포트 링크(및 PDF)</b>를 보내드립니다. 발송 방식과 일정은 상담 때 안내드려요.</div>
+          <div class="a">신청서를 정리한 뒤 <b>카드·간편결제 또는 계좌이체</b>로 결제하시면, 작성하신 연락처로 <b>24시간 이내 PDF 리포트</b>를 보내드립니다.</div>
         </details>
         <details>
           <summary><span class="q-mark" aria-hidden="true">Q</span>무료 풀이와 심층 리포트는 무엇이 다른가요?</summary>
@@ -1731,7 +1731,7 @@ h2.sec-title{
         </details>
         <details>
           <summary><span class="q-mark" aria-hidden="true">Q</span>결제 전에 상담할 수 있나요?</summary>
-          <div class="a">네. 신청서를 보내면 카톡으로 먼저 대화를 나눕니다. 궁금한 점을 확인하고 <b>결정하신 뒤 결제</b>하셔도 됩니다.</div>
+          <div class="a">네. 결제 전 궁금한 점은 대표전화 <b>010-2582-6583</b> 또는 이메일 anjongho78@naver.com으로 문의해 주세요. 확인하신 뒤 결제하셔도 됩니다.</div>
         </details>
         <details>
           <summary><span class="q-mark" aria-hidden="true">Q</span>입력한 개인정보는 어떻게 처리되나요?</summary>
@@ -1904,12 +1904,12 @@ h2.sec-title{
       </div>
       <div class="bank-box" id="bankInfoBox"></div>
       <p class="order-refund">리포트 제작·발송 전에는 결제 취소 및 <b>100% 전액 환불</b>이 가능합니다. 리포트 발송 완료 후에는 주문자 맞춤형 디지털 콘텐츠로서 단순 변심에 의한 청약철회가 제한됩니다. <a href="#refund-policy" data-legal="refund">환불·취소 규정 보기</a></p>
-      <button class="btn btn-gold" style="border-radius:11px;margin-top:2px" type="submit">신청서 정리하고 카톡으로 보내기 ✦</button>
+      <button class="btn btn-gold" style="border-radius:11px;margin-top:2px" type="submit">신청서 작성하고 결제하기 ✦</button>
       <button class="btn btn-wine" id="payLinkBtn" style="border-radius:11px;display:none" type="button">카드 / 간편결제 페이지로 이동</button>
     </form>
 
     <div class="order-done" id="orderDoneBox"></div>
-    <p class="modal-foot">현재는 미리보기 단계이며, 실제 주문·결제·발송은 결제 서비스 연결 후 처리됩니다.</p>
+    <p class="modal-foot">결제는 카드·간편결제 또는 계좌이체로 진행되며, 신청서에 남기신 연락처로 24시간 이내 PDF 리포트를 보내드립니다.</p>
   </div>
 </div>
 
@@ -2196,39 +2196,46 @@ h2.sec-title{
 const SHOP_CONFIG = {
   brandName: '도깨비신당',
   kakaoChatUrl: '',   // 예: 'https://pf.kakao.com/_xxxxxxxx'  (카카오톡 채널 상담 URL)
-  paymentUrl: '',     // 예: 'https://...' (스마트스토어·토스페이먼츠·래피드 등 결제 링크)
-  bankAccount: '정식 결제 연결 전입니다. 실제 입금하지 마세요.',
-  deliveryGuide: '현재는 미리보기 단계이며 주문·결제·PDF 발송이 실제로 처리되지 않습니다.'
+  paymentUrl: 'https://www.payapp.kr/L/z4qg88',  // 기본 결제 링크(페이앱) — 상품별 payUrl이 있으면 그쪽이 우선
+  bankAccount: '하나은행 20591025691207 (예금주: 안종호)',
+  deliveryGuide: '카드·간편결제 또는 계좌이체 후 신청서를 작성해 주시면, 남기신 연락처로 24시간 이내 PDF 리포트를 보내드립니다.'
 };
 
 /* 상품 정보 — 카드의 가격·혜택 문구와 모달 내용을 한 곳에서 관리합니다. */
 const PRODUCTS = {
   '2027 신년 종합운세': {
     price: 9900, old: 19900,
+    payUrl: 'https://www.payapp.kr/L/z4qg88',
     bullets: ['2027년 월별 흐름 달력', '재물·애정·일 시기별 조언', '상반기·하반기 전환점 체크']
   },
   '평생 사주풀이': {
     price: 19900, old: 39900,
+    payUrl: 'https://www.payapp.kr/L/z4qg90',
     bullets: ['타고난 성향·적성 심층 분석', '대운·세운으로 보는 인생 큰 흐름', '관계·재물·건강 3대 테마 정리']
   },
   '궁합 · 애정운': {
     price: 14900, old: 29900,
+    payUrl: 'https://www.payapp.kr/L/z4qgbA',
     bullets: ['두 사람 성향 비교표', '관계의 강점과 주의할 점', '함께 갈 때의 시기별 조언']
   },
   '재물운 집중풀이': {
     price: 9900, old: 19900,
+    payUrl: 'https://www.payapp.kr/L/z4qgd3',
     bullets: ['돈이 모이는 시기 · 새는 지점', '소비·저축 습관 맞춤 조언', '부수입·수입 다각화 포인트']
   },
   '사업 · 직업운': {
     price: 12900, old: 24900,
+    payUrl: 'https://www.payapp.kr/L/z4qge0',
     bullets: ['일의 방향 · 적성 재점검', '이직·창업 시기 조언', '동업·거래 관계 유의점']
   },
   '전생 심층 이야기': {
     price: 9900, old: 19900,
+    payUrl: 'https://www.payapp.kr/L/z4qgfB',
     bullets: ['전생의 시대·삶·관계 서사', '전생의 재능이 지금 쓰이는 방식', '아직 풀지 못한 마음의 숙제']
   },
   '전생·현생 인연 종합풀이': {
     price: 19900, old: 39900,
+    payUrl: 'https://www.payapp.kr/L/z4qgg6',
     bullets: ['전생의 인연과 지금의 관계', '반복되는 인연의 패턴', '이번 생에 이어갈 인연 정리']
   }
 };
@@ -2865,7 +2872,8 @@ function openOrderModal(productName, price, oldPrice) {
   const info = PRODUCTS[productName] || { price: Number(price) || 0, old: Number(oldPrice) || 0, bullets: [] };
   const finalPrice = Number(price) || info.price;
   const finalOld = Number(oldPrice) || info.old || 0;
-  currentProduct = { name: productName, price: finalPrice, old: finalOld };
+  const targetPayUrl = info.payUrl || SHOP_CONFIG.paymentUrl || '';
+  currentProduct = { name: productName, price: finalPrice, old: finalOld, payUrl: targetPayUrl };
 
   $('#modalTitle').textContent = productName;
   $('#modalPrice').textContent = fmt(finalPrice) + '원';
@@ -2884,9 +2892,10 @@ function openOrderModal(productName, price, oldPrice) {
     `<b>입금 계좌 안내</b>${SHOP_CONFIG.bankAccount}<br/><span style="color:#9d8878">${SHOP_CONFIG.deliveryGuide}</span>`;
 
   if (payLinkBtn) {
-    const hasPay = SHOP_CONFIG.paymentUrl && SHOP_CONFIG.paymentUrl.indexOf('http') === 0;
+    const hasPay = targetPayUrl.indexOf('http') === 0;
     payLinkBtn.style.display = hasPay ? 'inline-flex' : 'none';
-    payLinkBtn.onclick = hasPay ? () => window.open(SHOP_CONFIG.paymentUrl, '_blank', 'noopener') : null;
+    payLinkBtn.textContent = '카드·카카오페이·네이버페이로 결제하기 →';
+    payLinkBtn.onclick = hasPay ? () => window.open(targetPayUrl, '_blank', 'noopener') : null;
   }
 
   /* 무료 풀이에서 입력한 정보가 있으면 그대로 이어받습니다. */
@@ -3013,27 +3022,41 @@ if (orderForm) {
 
     const copied = await copyText(summaryText);
 
+    const payUrl = (currentProduct && currentProduct.payUrl) || SHOP_CONFIG.paymentUrl || '';
+    const hasPay = payUrl.indexOf('http') === 0;
+    const hasKakao = !!(SHOP_CONFIG.kakaoChatUrl && SHOP_CONFIG.kakaoChatUrl.indexOf('https://') === 0);
+    const payBtnHtml = hasPay
+      ? '<button type="button" class="btn btn-gold" id="donePayBtn" style="border-radius:11px">카드·간편결제 바로가기 →</button>'
+      : '';
+    const kakaoBtnHtml = hasKakao
+      ? '<button type="button" class="btn btn-gold" id="goKakaoBtn" style="border-radius:11px">카카오톡 상담창 열기 →</button>'
+      : '';
+    const doneGuide = hasPay
+      ? `아래 <b>결제 버튼</b>으로 결제하시면, 신청서에 남기신 연락처로 <b>24시간 이내 PDF 리포트</b>를 보내드립니다.${copied ? ' 신청서 내용은 자동으로 복사되었습니다.' : ''}`
+      : (copied ? '신청서가 복사되었습니다. 아래 안내대로 연락처로 남겨주세요.' : '아래 내용을 길게 눌러 복사한 뒤 연락처로 남겨주세요.');
+
     orderForm.style.display = 'none';
     orderDoneBox.innerHTML = `
       <div class="done-box">
         <b>✅ 신청서가 정리되었습니다</b>
-        ${copied ? '내용이 자동으로 복사되었습니다. 카카오톡 상담창에 붙여넣어 주세요.' : '아래 내용을 길게 눌러 복사한 뒤 카카오톡 상담창에 붙여넣어 주세요.'}
+        <span>${doneGuide}</span>
         <pre class="summary-pre" id="summaryPre">${summaryText.replace(/</g, '&lt;')}</pre>
         <div class="done-actions">
-          <button type="button" class="btn btn-gold" id="goKakaoBtn" style="border-radius:11px">카카오톡 상담창 열기 →</button>
+          ${payBtnHtml}
+          ${kakaoBtnHtml}
           <button type="button" class="tool-btn" id="recopyBtn" style="justify-content:center">신청서 다시 복사</button>
           <button type="button" class="tool-btn" id="doneCloseBtn" style="justify-content:center">닫기</button>
         </div>
+        <div class="bank-box"><b>계좌이체로 결제하실 경우</b>${SHOP_CONFIG.bankAccount}<br/><span style="color:#9d8878">입금자명을 신청자 이름과 같게 남겨주시면 확인이 빠릅니다. 입금 후 신청서 내용을 문자(010-2582-6583)로 보내주세요.</span></div>
       </div>`;
     orderDoneBox.classList.add('is-open');
 
-    $('#goKakaoBtn').addEventListener('click', () => {
-      if (SHOP_CONFIG.kakaoChatUrl && SHOP_CONFIG.kakaoChatUrl.indexOf('https://') === 0) {
-        window.open(SHOP_CONFIG.kakaoChatUrl, '_blank', 'noopener');
-      } else {
-        showToast('현재는 미리보기 단계입니다. 카카오톡 채널 연결 후 사용할 수 있어요.');
-      }
-    });
+    if (hasPay) {
+      $('#donePayBtn').addEventListener('click', () => window.open(payUrl, '_blank', 'noopener'));
+    }
+    if (hasKakao) {
+      $('#goKakaoBtn').addEventListener('click', () => window.open(SHOP_CONFIG.kakaoChatUrl, '_blank', 'noopener'));
+    }
     $('#doneCloseBtn').addEventListener('click', () => setModalOpen(false));
     $('#recopyBtn').addEventListener('click', async () => {
       const ok = await copyText(summaryText);
