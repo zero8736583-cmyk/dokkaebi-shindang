@@ -199,7 +199,7 @@ a{color:inherit}
 }
 .cat-pill:active{transform:scale(.97)}
 /* 고정 헤더 + 카테고리 바 높이를 보정해 제목이 가리지 않게 */
-#goblins,#products,#reading,#reviews,#guide,#guide-products,#pdf-save,#how,#faq,#result{scroll-margin-top:54px}
+#goblins,#products,#reading,#reviews,#guide,#guide-products,#pdf-save,#how,#faq,#result,#upsellBox{scroll-margin-top:54px}
 
 /* ---------- 버튼 ---------- */
 .btn{
@@ -724,6 +724,41 @@ h2.sec-title{
 }
 .teaser-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .teaser-actions .tiny{font-size:13px;color:var(--muted-2)}
+/* 강화된 유료 전환 CTA — 결과 화면 대표 버튼 */
+.teaser-cta-wrap{display:flex;flex-direction:column;gap:10px;align-items:stretch;width:100%;margin-top:2px}
+.teaser-cta-main{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  width:100%;padding:18px 20px 17px;border-radius:16px;border:1.5px solid rgba(255,244,214,.78);
+  color:#2a1409;font-weight:900;text-align:center;white-space:normal;overflow:hidden;cursor:pointer;
+  background:linear-gradient(135deg,#fff4cf 0%,#ffd86b 24%,#eec451 52%,#c8922f 78%,#ffdf8a 100%);
+  box-shadow:0 16px 40px rgba(233,166,60,.46),0 0 0 3px rgba(233,201,131,.16),inset 0 2px 0 rgba(255,255,255,.7);
+  animation:ctaPulse 1.9s ease-in-out infinite;
+  transition:transform .25s var(--ease),filter .25s;
+}
+.teaser-cta-main::before{
+  content:"";position:absolute;top:0;left:-60%;width:42%;height:100%;pointer-events:none;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.88),transparent);
+  transform:skewX(-18deg);animation:ctaShine 2.8s ease-in-out infinite;
+}
+.teaser-cta-main:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.teaser-cta-main:active{transform:translateY(0) scale(.995)}
+.teaser-cta-main .cta-kicker{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  font-size:13.5px;font-weight:800;letter-spacing:.03em;color:#5d3510;line-height:1.5;
+}
+.teaser-cta-main .cta-label{display:block;font-size:clamp(20px,4.8vw,23px);line-height:1.32;letter-spacing:-.02em;text-shadow:0 1px 0 rgba(255,255,255,.35)}
+.teaser-cta-main .cta-price{display:inline-flex;align-items:baseline;justify-content:center;gap:8px;font-size:15.5px;font-weight:800;color:#3b2109;line-height:1.4}
+.teaser-cta-main .cta-price s{opacity:.68;font-weight:600;font-size:14px}
+.teaser-cta-main .cta-price strong{font-size:20px;font-weight:900}
+.btn.teaser-cta-sub{align-self:center;font-size:14px;padding:10px 16px;border-radius:999px;color:#f3e2c4;border-color:rgba(233,201,131,.4)}
+@keyframes ctaPulse{
+  0%,100%{box-shadow:0 16px 40px rgba(233,166,60,.42),0 0 0 3px rgba(233,201,131,.14),inset 0 2px 0 rgba(255,255,255,.7)}
+  50%{box-shadow:0 18px 52px rgba(255,196,60,.74),0 0 0 7px rgba(233,201,131,.24),inset 0 2px 0 rgba(255,255,255,.7)}
+}
+@keyframes ctaShine{
+  0%,55%{left:-60%}
+  90%,100%{left:130%}
+}
 .lock-ico{
   display:inline-block;width:11px;height:12px;margin-right:5px;vertical-align:-1px;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a1409' stroke-width='2.4' stroke-linecap='round'%3E%3Crect x='4' y='10' width='16' height='10' rx='2'/%3E%3Cpath d='M8 10V7a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/contain no-repeat;
@@ -742,12 +777,44 @@ h2.sec-title{
   display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;
   padding:12px 14px;border:1px solid rgba(233,201,131,.18);border-radius:12px;
   background:linear-gradient(150deg,rgba(48,25,38,.55),rgba(14,7,12,.8));color:var(--cream);
-  transition:border-color .2s,transform .2s var(--ease);
+  transition:border-color .2s,transform .2s var(--ease);position:relative;overflow:hidden;
 }
 .upsell-item:hover{border-color:rgba(233,201,131,.5);transform:translateY(-2px)}
 .upsell-item b{font-size:15.5px;color:var(--gold)}
 .upsell-item span{font-size:13.5px;color:var(--muted-2);line-height:1.65}
 .upsell-item strong{margin-top:4px;font-size:15px;color:#f7d88e;font-weight:800}
+/* 추천 1순위 — 전생·현생 인연 종합풀이 대형 카드 */
+.upsell-item.upsell-featured{
+  grid-column:1/-1;gap:6px;padding:18px 18px 17px;
+  border:1.5px solid rgba(233,201,131,.62);border-radius:16px;
+  background:
+    radial-gradient(110% 120% at 100% 0%,rgba(233,201,131,.22),transparent 55%),
+    linear-gradient(150deg,#45202f,#1a0c15);
+  box-shadow:0 18px 44px rgba(0,0,0,.45),inset 0 0 40px rgba(233,201,131,.07);
+}
+.upsell-item.upsell-featured::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(110deg,transparent 35%,rgba(255,235,180,.22) 48%,transparent 60%);
+  transform:translateX(-120%);animation:sheen 4.6s var(--ease) infinite;
+}
+.upsell-item.upsell-featured:hover{border-color:var(--gold-bright);transform:translateY(-2px)}
+.upsell-featured .uf-badge{
+  display:inline-flex;align-items:center;gap:5px;align-self:flex-start;
+  font-size:13px;font-weight:900;color:#2a1409;letter-spacing:.02em;line-height:1.5;
+  background:linear-gradient(135deg,#ffe9b6,#e9c983 55%,#c99a4e);padding:4px 10px;border-radius:999px;
+  box-shadow:0 4px 12px rgba(201,154,78,.4);
+}
+.upsell-featured b{font-family:var(--font-display);font-size:20px;color:var(--gold-bright);letter-spacing:-.02em}
+.upsell-featured .uf-hook{font-size:14.5px;color:#f4e8d8;line-height:1.65}
+.upsell-featured .uf-price{display:flex;align-items:baseline;gap:8px;margin-top:2px}
+.upsell-featured .uf-price s{font-size:14px;color:#cbb9a5;font-weight:600}
+.upsell-featured .uf-price strong{margin-top:0;font-size:22px;color:#ffe0a0;font-weight:900}
+.upsell-featured .uf-go{
+  margin-top:6px;width:100%;text-align:center;padding:11px 14px;border-radius:12px;
+  background:linear-gradient(135deg,#ffe9b6 0%,#e9c983 40%,#c08f42 78%,#e7c47a 100%);
+  color:#2a1409;font-size:16px;font-weight:900;
+  box-shadow:0 8px 20px rgba(201,154,78,.3),inset 0 1px 0 rgba(255,255,255,.55);
+}
 .disclaimer{font-size:13.5px;color:#ddcfbf;line-height:1.78;margin:14px 0 0}
 .result-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
 .tool-btn{
@@ -973,6 +1040,9 @@ h2.sec-title{
 .sticky-cta .s-txt{font-size:13.5px;color:var(--muted);line-height:1.5}
 .sticky-cta .s-txt b{display:block;font-size:14.5px;color:#f6e5c8}
 .sticky-cta .btn{flex:1;padding:13px 12px;font-size:15.5px;border-radius:12px}
+.sticky-cta.is-paid{border-top-color:rgba(255,215,110,.6);background:linear-gradient(180deg,rgba(24,12,8,.5),rgba(14,8,8,.97) 55%)}
+.sticky-cta.is-paid .s-txt b{color:#ffe0a0}
+.sticky-cta.is-paid .btn{background:linear-gradient(135deg,#fff4cf 0%,#ffd86b 30%,#e0b04a 70%,#ffdf8a 100%);box-shadow:0 10px 26px rgba(233,166,60,.5),inset 0 1px 0 rgba(255,255,255,.55)}
 
 /* ---------- 주문 모달 ---------- */
 .modal{
@@ -1289,7 +1359,7 @@ h2.sec-title{
   .cat-nav-inner{gap:6px;padding:7px 18px 9px 0}
   .cat-pill{padding:9px 13px;font-size:13.5px}
   .cat-nav::after{content:"";position:absolute;top:0;right:0;bottom:0;width:22px;background:linear-gradient(90deg,rgba(10,5,9,0),rgba(10,5,9,.92));pointer-events:none}
-  #goblins,#products,#reading,#reviews,#guide,#guide-products,#pdf-save,#how,#faq,#result{scroll-margin-top:42px}
+  #goblins,#products,#reading,#reviews,#guide,#guide-products,#pdf-save,#how,#faq,#result,#upsellBox{scroll-margin-top:42px}
 }
 
 @media (max-width:560px){
@@ -1322,6 +1392,8 @@ h2.sec-title{
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;scroll-behavior:auto!important}
+  .teaser-cta-main,.teaser-cta-main::before,.upsell-item.upsell-featured,.upsell-item.upsell-featured::after{animation:none!important}
+  .teaser-cta-main::before,.upsell-item.upsell-featured::after{display:none}
   .js .reveal{opacity:1;transform:none}
 }
 </style>
@@ -1690,7 +1762,7 @@ h2.sec-title{
                   <span class="kicker">심층 리포트 미리보기</span>
                 </div>
                 <h4>다가올 전환점 &amp; 핵심 해법 (심층 리포트 미리보기)</h4>
-                <p id="teaserLead">무료 풀이는 맛보기예요. 지금의 기운이 어디로 흐르는지, 무엇을 먼저 준비해야 하는지는 심층 리포트에서 이어집니다.</p>
+                <p id="teaserLead">무료 풀이는 맛보기예요. 무료로 본 전생 이야기의 전체판 — 전생의 인연과 지금 내 사람까지 — 를 심층 리포트에서 이어서 확인해 보세요.</p>
                 <div class="blur-lines" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
                 <ul class="teaser-points">
                   <li>앞으로 12개월, 결정을 미뤄야 할 시기와 밀어붙여야 할 시기</li>
@@ -1698,13 +1770,20 @@ h2.sec-title{
                   <li>당신에게 반복되는 패턴과 이번에 끊어야 할 고리</li>
                 </ul>
                 <div class="teaser-actions">
-                  <button class="btn btn-gold btn-sm teaser-open" type="button" data-product="평생 사주풀이" data-price="9900" data-old="19900">심층 리포트 열어보기 ✦</button>
+                  <div class="teaser-cta-wrap">
+                    <button class="teaser-cta-main" type="button" data-product="전생·현생 인연 종합풀이" data-price="12900" data-old="19900">
+                      <span class="cta-kicker">✨ 가장 추천 · 무료 풀이의 전체판</span>
+                      <span class="cta-label">내 운명 더 보기 ✦</span>
+                      <span class="cta-price"><s>19,900원</s> <strong>12,900원</strong></span>
+                    </button>
+                    <button class="btn btn-ghost btn-sm teaser-cta-sub" type="button" data-product="전생 심층 이야기" data-price="4900" data-old="9900">전생 심층 이야기만 보기 · 4,900원</button>
+                  </div>
                 </div>
               </div>
             </div>
 
             <div class="upsell" id="upsellBox">
-              <h4>무료 풀이를 마치셨다면, 궁금한 것 하나만 더 깊이</h4>
+              <h4>무료 풀이를 마치셨다면, 지금 가장 추천하는 심층 리포트</h4>
               <p>상품을 고르면 바로 신청서가 열립니다. 신청서를 정리한 뒤 카드·간편결제로 결제하시면 됩니다.</p>
               <div class="upsell-grid" id="upsellGrid"></div>
               <p class="upsell-note" style="font-size:13px;color:#ddcfbf;margin:12px 0 0">※ 결제가 완료되면 실제 만세력 명식과 심층 리포트가 바로 열리며, 인쇄·PDF 저장도 가능합니다.</p>
@@ -1802,7 +1881,7 @@ h2.sec-title{
         <div class="guide-notice reveal">
           <b>리포트는 결제한 그 화면에서 바로 열립니다</b>
           <p>문자나 카카오톡으로 따로 자동 발송되지는 않습니다. 결제 직후 자동으로 열린 화면에서 읽고 PDF로 저장해 두시면 언제든 다시 볼 수 있습니다.</p>
-          <p>창을 실수로 닫았거나 링크를 잃어버렸다면 <a href="#lookup" data-lookup-open="1"><b>🔍 내 리포트 다시 찾기</b></a>에서 결제하실 때 적은 <b>이름·휴대폰 번호</b>로 바로 다시 열 수 있습니다. 찾지 못하시면 <a href="sms:01025826583?body=%5B%EB%8F%84%EA%B9%A8%EB%B9%84%EC%8B%A0%EB%8B%B9%20%EB%AC%B8%EC%9D%98%5D%20%EC%A3%BC%EB%AC%B8%EC%9E%90%EB%AA%85%3A%20">문자 010-2582-6583</a> 또는 <a href="mailto:anjongho78@naver.com">anjongho78@naver.com</a>으로 <b>주문자명·연락처</b>를 알려주세요. 결제 내역을 확인한 뒤 리포트 링크를 다시 보내드립니다.</p>
+          <p>창을 실수로 닫았거나 링크를 잃어버렸다면 <a href="#lookup" data-lookup-open="1"><b>🔍 내 리포트 다시 찾기</b></a>에서 결제하실 때 적은 <b>이름·휴대폰 번호</b>로 바로 다시 열 수 있습니다. 찾지 못하시면 <a href="sms:01025826583?body=%5B%EB%8F%84%EA%B9%A8%EB%B9%84%EC%8B%A0%EB%8B%B9%20%EB%AC%B8%EC%9D%98%5D%20%EC%A3%BC%EB%AC%B8%EC%9E%90%EB%AA%85%3A%20">문자 010-2582-6583</a>으로 <b>주문자명·연락처</b>를 알려주세요. 결제 내역을 확인한 뒤 리포트 링크를 다시 보내드립니다.</p>
           <p style="margin-top:12px"><button type="button" class="btn btn-gold btn-sm lookup-open-btn" data-lookup-open="1">🔍 내 리포트 다시 찾기</button></p>
         </div>
       </div>
@@ -1949,7 +2028,7 @@ h2.sec-title{
         <div class="guide-notice reveal">
           <b>저장한 PDF 다시 열기 · 창을 닫았을 때</b>
           <p>PDF는 위 저장 위치에서 언제든 다시 열 수 있습니다. PC에서도 같은 <b>「인쇄 · PDF 저장」</b> 버튼으로 <b>PDF로 저장</b>을 선택하면 파일로 받을 수 있습니다.</p>
-          <p>리포트 창을 실수로 닫았거나 링크를 못 찾겠다면 <a href="#lookup" data-lookup-open="1"><b>🔍 내 리포트 다시 찾기</b></a>에서 <b>이름·휴대폰 번호</b>로 바로 다시 열 수 있습니다. 찾지 못하시면 <a href="sms:01025826583?body=%5B%EB%8F%84%EA%B9%A8%EB%B9%84%EC%8B%A0%EB%8B%B9%20%EB%AC%B8%EC%9D%98%5D%20%EC%A3%BC%EB%AC%B8%EC%9E%90%EB%AA%85%3A%20">문자 010-2582-6583</a> 또는 <a href="mailto:anjongho78@naver.com">anjongho78@naver.com</a>으로 <b>주문자명·연락처</b>를 보내주세요. 확인 후 리포트 링크를 다시 보내드립니다.</p>
+          <p>리포트 창을 실수로 닫았거나 링크를 못 찾겠다면 <a href="#lookup" data-lookup-open="1"><b>🔍 내 리포트 다시 찾기</b></a>에서 <b>이름·휴대폰 번호</b>로 바로 다시 열 수 있습니다. 찾지 못하시면 <a href="sms:01025826583?body=%5B%EB%8F%84%EA%B9%A8%EB%B9%84%EC%8B%A0%EB%8B%B9%20%EB%AC%B8%EC%9D%98%5D%20%EC%A3%BC%EB%AC%B8%EC%9E%90%EB%AA%85%3A%20">문자 010-2582-6583</a>으로 <b>주문자명·연락처</b>를 보내주세요. 확인 후 리포트 링크를 다시 보내드립니다.</p>
           <p style="margin-top:12px"><button type="button" class="btn btn-gold btn-sm lookup-open-btn" data-lookup-open="1">🔍 내 리포트 다시 찾기</button></p>
         </div>
       </div>
@@ -1979,7 +2058,7 @@ h2.sec-title{
       <div class="sec-head reveal">
         <span class="eyebrow">자주 묻는 질문</span>
         <h2 class="sec-title">자주 묻는 질문</h2>
-        <p class="sec-lead">궁금한 점이 더 있으시면 <a href="sms:01025826583?body=%5B%EB%8F%84%EA%B9%A8%EB%B9%84%EC%8B%A0%EB%8B%B9%20%EB%AC%B8%EC%9D%98%5D%20">문자 010-2582-6583</a> 또는 이메일 <a href="mailto:anjongho78@naver.com">anjongho78@naver.com</a>으로 물어보세요.</p>
+        <p class="sec-lead">궁금한 점이 더 있으시면 <a href="sms:01025826583?body=%5B%EB%8F%84%EA%B9%A8%EB%B9%84%EC%8B%A0%EB%8B%B9%20%EB%AC%B8%EC%9D%98%5D%20">문자 010-2582-6583</a>으로 물어보세요.</p>
       </div>
       <div class="faq reveal">
         <details open>
@@ -1988,7 +2067,7 @@ h2.sec-title{
         </details>
         <details>
           <summary><span class="q-mark" aria-hidden="true">Q</span>결과는 어떻게 받나요?</summary>
-          <div class="a">신청서를 작성하고 <b>카드·간편결제</b>로 결제하시면, 실제 <b>만세력 계산과 심층 리포트가 결제 직후 자동으로 열립니다.</b> 리포트 페이지에서 인쇄·PDF 저장도 가능합니다. 창을 닫아 링크를 잃어버렸다면 <a href="#lookup" data-lookup-open="1" style="color:var(--gold-bright);font-weight:700;text-decoration:underline">🔍 내 리포트 다시 찾기</a>에서 이름·휴대폰 번호로 바로 다시 열거나, 문자·이메일로 주문자명·연락처를 보내 다시 받을 수 있습니다. <a href="#guide">받는 방법 자세히 보기</a></div>
+          <div class="a">신청서를 작성하고 <b>카드·간편결제</b>로 결제하시면, 실제 <b>만세력 계산과 심층 리포트가 결제 직후 자동으로 열립니다.</b> 리포트 페이지에서 인쇄·PDF 저장도 가능합니다. 창을 닫아 링크를 잃어버렸다면 <a href="#lookup" data-lookup-open="1" style="color:var(--gold-bright);font-weight:700;text-decoration:underline">🔍 내 리포트 다시 찾기</a>에서 이름·휴대폰 번호로 바로 다시 열거나, 문자로 주문자명·연락처를 보내 다시 받을 수 있습니다. <a href="#guide">받는 방법 자세히 보기</a></div>
         </details>
         <details>
           <summary><span class="q-mark" aria-hidden="true">Q</span>무료 풀이와 심층 리포트는 무엇이 다른가요?</summary>
@@ -2053,7 +2132,7 @@ h2.sec-title{
         <li><b>리포트 제작·발송 전</b> — 결제 취소 및 <b>100% 전액 환불</b>이 가능합니다. 신청 즉시 처리가 진행되며, 카드·간편결제 승인 취소는 결제수단별로 <b>영업일 3~5일</b>이 소요됩니다.</li>
         <li><b>리포트 발송 완료 후</b> — 주문자 맞춤형 디지털 콘텐츠(사주·운세 리포트)로서 「전자상거래 등에서의 소비자보호에 관한 법률」 제17조 제2항 제5호에 따라 발송이 완료된 후에는 단순 변심에 의한 청약철회(환불)가 제한됩니다.</li>
         <li><b>예외적 전액 환불</b> — 시스템 오류, 중복 결제, 표시된 내용과 다른 리포트의 오발송, 안내된 기한(영업일 기준 24시간 등) 내 미발송 시에는 <b>100% 환불</b>해 드립니다.</li>
-        <li><b>환불 신청 방법</b> — 고객센터(<a href="sms:01025826583?body=%5B%EB%8F%84%EA%B9%A8%EB%B9%84%EC%8B%A0%EB%8B%B9%20%ED%99%98%EB%B6%88%C2%B7%EB%AC%B8%EC%9D%98%5D%20%EC%A3%BC%EB%AC%B8%EC%9E%90%EB%AA%85%3A%20">문자 010-2582-6583</a> 또는 이메일 <a href="mailto:anjongho78@naver.com">anjongho78@naver.com</a>)로 <b>주문자명·연락처·주문번호</b>를 보내주시면 <b>영업일 기준 3일 이내</b>에 환불 처리해 드립니다.</li>
+        <li><b>환불 신청 방법</b> — 고객센터(<a href="sms:01025826583?body=%5B%EB%8F%84%EA%B9%A8%EB%B9%84%EC%8B%A0%EB%8B%B9%20%ED%99%98%EB%B6%88%C2%B7%EB%AC%B8%EC%9D%98%5D%20%EC%A3%BC%EB%AC%B8%EC%9E%90%EB%AA%85%3A%20">문자 010-2582-6583</a>)로 <b>주문자명·연락처·주문번호</b>를 보내주시면 <b>영업일 기준 3일 이내</b>에 환불 처리해 드립니다.</li>
       </ul>
       <div class="fl-actions">
         <a href="sms:01025826583?body=%5B%EB%8F%84%EA%B9%A8%EB%B9%84%EC%8B%A0%EB%8B%B9%20%ED%99%98%EB%B6%88%C2%B7%EB%AC%B8%EC%9D%98%5D%20%EC%A3%BC%EB%AC%B8%EC%9E%90%EB%AA%85%3A%20">문자로 환불·문의 접수 (010-2582-6583)</a>
@@ -2070,7 +2149,6 @@ h2.sec-title{
       <span>통신판매업신고 면제대상 (간이과세자)</span>
       <span>사업장 주소 경기도 의정부시 호국로1291번길 26-3, 2층</span>
       <span>대표전화 <a href="tel:01025826583">010-2582-6583</a></span>
-      <span>이메일 <a href="mailto:anjongho78@naver.com">anjongho78@naver.com</a></span>
       <span>고객센터 <a href="sms:01025826583?body=%5B%EB%8F%84%EA%B9%A8%EB%B9%84%EC%8B%A0%EB%8B%B9%20%EB%AC%B8%EC%9D%98%5D%20">문자 접수 010-2582-6583</a></span>
     </div>
 
@@ -2081,8 +2159,8 @@ h2.sec-title{
 
 <!-- ================= 모바일 고정 CTA ================= -->
 <div class="sticky-cta" id="stickyCta">
-  <div class="s-txt"><b>무료 전생풀이</b>10초면 확인돼요</div>
-  <a class="btn btn-gold" href="#reading">무료 전생 먼저 확인하기 ✦</a>
+  <div class="s-txt"><b id="stickyTitle">무료 전생풀이</b><span id="stickySub">10초면 확인돼요</span></div>
+  <a class="btn btn-gold" id="stickyBtn" href="#reading">무료 전생 먼저 확인하기 ✦</a>
 </div>
 
 <!-- ================= 주문 모달 ================= -->
@@ -2233,7 +2311,7 @@ h2.sec-title{
       <h4>제2조 (상품의 성격)</h4>
       <ol>
         <li>회사가 판매하는 상품은 주문자의 이름·생년월일·출생시간·고민 등을 바탕으로 제작하는 <b>주문자 맞춤형 창작 디지털 콘텐츠</b>(사주·운세 리포트, 웹 리포트 및 PDF)입니다.</li>
-        <li>리포트는 결제가 완료되면 제작이 시작되며, 제작이 완료되면 웹 리포트 페이지로 제공되고, 주문자가 알려주신 연락처(이메일·문자 등)로도 안내드립니다.</li>
+        <li>리포트는 결제가 완료되면 제작이 시작되며, 제작이 완료되면 웹 리포트 페이지로 제공되고, 주문자가 알려주신 연락처(문자 등)로도 안내드립니다.</li>
       </ol>
 
       <h4>제3조 (리포트 제작·발송 전 — 100% 전액 환불)</h4>
@@ -2273,7 +2351,7 @@ h2.sec-title{
 
       <h4>제7조 (환불 신청 방법 및 처리 기간)</h4>
       <ol>
-        <li>환불을 원하시는 경우 고객센터(<a href="sms:01025826583?body=%5B%EB%8F%84%EA%B9%A8%EB%B9%84%EC%8B%A0%EB%8B%B9%20%ED%99%98%EB%B6%88%C2%B7%EB%AC%B8%EC%9D%98%5D%20%EC%A3%BC%EB%AC%B8%EC%9E%90%EB%AA%85%3A%20">문자 010-2582-6583</a> 또는 회사 이메일 <a href="mailto:anjongho78@naver.com">anjongho78@naver.com</a>)로 <b>주문자명, 연락처, 주문번호(또는 결제 일시·결제 금액)</b>를 알려주시면 접수됩니다.</li>
+        <li>환불을 원하시는 경우 고객센터(<a href="sms:01025826583?body=%5B%EB%8F%84%EA%B9%A8%EB%B9%84%EC%8B%A0%EB%8B%B9%20%ED%99%98%EB%B6%88%C2%B7%EB%AC%B8%EC%9D%98%5D%20%EC%A3%BC%EB%AC%B8%EC%9E%90%EB%AA%85%3A%20">문자 010-2582-6583</a>)로 <b>주문자명, 연락처, 주문번호(또는 결제 일시·결제 금액)</b>를 알려주시면 접수됩니다.</li>
         <li>회사는 청약철회(환불) 요청을 받은 날부터 <b>영업일 기준 3일 이내</b>에 환불 처리 결과를 안내하고 결제 취소를 진행합니다(전자상거래법 제18조 제2항).</li>
         <li>카드·간편결제의 승인 취소는 결제수단별로 영업일 기준 3~5일이 추가로 소요될 수 있습니다.</li>
       </ol>
@@ -2288,7 +2366,7 @@ h2.sec-title{
       <p>본 규정은 2026년 12월 15일부터 시행합니다.</p>
       <p class="legal-note">「전자상거래 등에서의 소비자보호에 관한 법률」은 소비자에게 불리하게 정한 약관상의 청약철회 제한을 인정하지 않으며, 본 규정에 없는 사항은 관련 법령 및 상관례에 따릅니다.</p>
     </div>
-    <p class="legal-foot">문의: <a href="sms:01025826583?body=%5B%EB%8F%84%EA%B9%A8%EB%B9%84%EC%8B%A0%EB%8B%B9%20%ED%99%98%EB%B6%88%C2%B7%EB%AC%B8%EC%9D%98%5D%20%EC%A3%BC%EB%AC%B8%EC%9E%90%EB%AA%85%3A%20">문자 010-2582-6583</a> · 이메일 <a href="mailto:anjongho78@naver.com">anjongho78@naver.com</a> (영업일 10:00~18:00)</p>
+    <p class="legal-foot">문의: <a href="sms:01025826583?body=%5B%EB%8F%84%EA%B9%A8%EB%B9%84%EC%8B%A0%EB%8B%B9%20%ED%99%98%EB%B6%88%C2%B7%EB%AC%B8%EC%9D%98%5D%20%EC%A3%BC%EB%AC%B8%EC%9E%90%EB%AA%85%3A%20">문자 010-2582-6583</a> (영업일 10:00~18:00)</p>
   </div>
 </div>
 
@@ -2335,7 +2413,7 @@ h2.sec-title{
       <ol>
         <li>리포트의 가격은 상품별로 이 페이지에 표시하며, 부가세를 포함한 금액입니다.</li>
         <li>결제는 신용·체크카드, 간편결제, 무통장입금 등 회사가 안내한 수단으로 할 수 있습니다. 결제 수단의 선택과 승인은 결제대행사(PG) 및 해당 결제수단 사업자의 정책에 따릅니다.</li>
-        <li>리포트는 결제가 완료되면 자동으로 제작되어, 통상 <b>영업일 기준 24시간 이내</b>에 웹 리포트 페이지로 제공되며, 이용자가 알려주신 연락처(이메일·문자 등)로도 안내됩니다. 제작 일정이 더 필요한 경우 사전에 안내드립니다.</li>
+        <li>리포트는 결제가 완료되면 자동으로 제작되어, 통상 <b>영업일 기준 24시간 이내</b>에 웹 리포트 페이지로 제공되며, 이용자가 알려주신 연락처(문자 등)로도 안내됩니다. 제작 일정이 더 필요한 경우 사전에 안내드립니다.</li>
         <li>리포트는 웹 리포트 링크 또는 PDF 파일 형태로 제공됩니다.</li>
       </ol>
 
@@ -2380,7 +2458,7 @@ h2.sec-title{
       <h4>부칙</h4>
       <p>본 약관은 2026년 12월 15일부터 시행합니다.</p>
     </div>
-    <p class="legal-foot">문의: <a href="sms:01025826583?body=%5B%EB%8F%84%EA%B9%A8%EB%B9%84%EC%8B%A0%EB%8B%B9%20%EB%AC%B8%EC%9D%98%5D%20">문자 010-2582-6583</a> · 이메일 <a href="mailto:anjongho78@naver.com">anjongho78@naver.com</a></p>
+    <p class="legal-foot">문의: <a href="sms:01025826583?body=%5B%EB%8F%84%EA%B9%A8%EB%B9%84%EC%8B%A0%EB%8B%B9%20%EB%AC%B8%EC%9D%98%5D%20">문자 010-2582-6583</a></p>
   </div>
 </div>
 
@@ -2399,7 +2477,7 @@ h2.sec-title{
         <thead><tr><th>구분</th><th>수집 항목</th><th>수집 목적</th></tr></thead>
         <tbody>
           <tr><td>리포트 주문 (필수)</td><td>이름(신청자명), 성별, 생년월일, 양력/음력(윤달 여부), 출생시간, 휴대폰 번호</td><td>맞춤 리포트 제작 및 발송, 결제·주문·환불 안내</td></tr>
-          <tr><td>리포트 주문 (선택)</td><td>이메일, 상담·고민 내용, 궁합 대상 정보(이름·생년월일·출생시간·양력/음력)</td><td>리포트 해석의 정밀도 향상, 궁합 풀이 제공</td></tr>
+          <tr><td>리포트 주문 (선택)</td><td>상담·고민 내용, 궁합 대상 정보(이름·생년월일·출생시간·양력/음력)</td><td>리포트 해석의 정밀도 향상, 궁합 풀이 제공</td></tr>
           <tr><td>결제 시</td><td>결제 수단 정보, 승인 번호</td><td>결제 승인 및 취소·환불 처리 (결제대행사 페이앱을 통해 처리)</td></tr>
           <tr><td>무료 전생풀이</td><td>이름, 생년월일, 양력/음력, 출생시간</td><td>풀이 결과 산출 (서버 전송 없이 기기에만 저장)</td></tr>
         </tbody>
@@ -2452,7 +2530,6 @@ h2.sec-title{
           <tr><td>OpenAI, L.L.C.</td><td>리포트 본문 생성 (생성형 AI)</td><td>미국 · 이름, 성별, 생년월일시, 상담 내용, 궁합 대상 정보</td></tr>
           <tr><td>페이앱 (PayApp)</td><td>결제 승인, 취소 및 환불 처리</td><td>국내 · 결제 수단 정보, 승인 번호, 휴대폰 번호</td></tr>
           <tr><td>GitHub, Inc.</td><td>홈페이지 호스팅 (GitHub Pages)</td><td>미국 · 접속 기록(로그)</td></tr>
-          <tr><td>이메일 발송 대행사</td><td>리포트 및 안내 메일 발송</td><td>국내 · 이름, 이메일</td></tr>
         </tbody>
       </table>
       <p>위 수탁자에게 개인정보가 이전되는 경우 「개인정보 보호법」 제28조의8에 따라 이전 국가·항목·시기·방법을 이 방침에서 고지하며, 위탁 업무 외의 목적으로는 이용하지 않습니다.</p>
@@ -2460,7 +2537,7 @@ h2.sec-title{
       <h4>7. 정보주체의 권리·의무 및 행사 방법</h4>
       <ol>
         <li>이용자는 언제든지 자신의 개인정보에 대한 열람·정정·삭제·처리정지요구 권리를 행사할 수 있습니다.</li>
-        <li>권리 행사는 고객센터(<a href="sms:01025826583?body=%5B%EB%8F%84%EA%B9%A8%EB%B9%84%EC%8B%A0%EB%8B%B9%20%EB%AC%B8%EC%9D%98%5D%20">문자 010-2582-6583</a> 또는 이메일 <a href="mailto:anjongho78@naver.com">anjongho78@naver.com</a>)로 요청하실 수 있으며, 회사는 지체 없이 조치합니다.</li>
+        <li>권리 행사는 고객센터(<a href="sms:01025826583?body=%5B%EB%8F%84%EA%B9%A8%EB%B9%84%EC%8B%A0%EB%8B%B9%20%EB%AC%B8%EC%9D%98%5D%20">문자 010-2582-6583</a>)로 요청하실 수 있으며, 회사는 지체 없이 조치합니다.</li>
         <li>이용자가 개인정보의 정정·삭제를 요구한 경우, 해당 개인정보를 파기할 때까지는 해당 개인정보를 이용하거나 제공하지 않습니다.</li>
       </ol>
 
@@ -2478,7 +2555,6 @@ h2.sec-title{
       <ul>
         <li>개인정보 보호책임자: 안종호 (대표)</li>
         <li>연락처: <a href="sms:01025826583?body=%5B%EB%8F%84%EA%B9%A8%EB%B9%84%EC%8B%A0%EB%8B%B9%20%EB%AC%B8%EC%9D%98%5D%20">010-2582-6583</a></li>
-        <li>이메일: anjongho78@naver.com</li>
       </ul>
 
       <h4>11. 권익침해 구제방법</h4>
@@ -2494,7 +2570,7 @@ h2.sec-title{
       <p>본 방침의 내용이 추가·삭제·수정되는 경우 시행 7일 전부터 이 페이지를 통해 공지합니다. 다만 이용자 권리의 중대한 변경이 있는 경우에는 30일 전부터 공지합니다.</p>
       <p class="legal-note">본 개인정보처리방침은 2026년 12월 19일부터 적용됩니다. (2026년 12월 15일 시행 방침을 개정)</p>
     </div>
-    <p class="legal-foot">문의: <a href="sms:01025826583?body=%5B%EB%8F%84%EA%B9%A8%EB%B9%84%EC%8B%A0%EB%8B%B9%20%EB%AC%B8%EC%9D%98%5D%20">문자 010-2582-6583</a> · 이메일 <a href="mailto:anjongho78@naver.com">anjongho78@naver.com</a></p>
+    <p class="legal-foot">문의: <a href="sms:01025826583?body=%5B%EB%8F%84%EA%B9%A8%EB%B9%84%EC%8B%A0%EB%8B%B9%20%EB%AC%B8%EC%9D%98%5D%20">문자 010-2582-6583</a></p>
   </div>
 </div>
 
@@ -3076,16 +3152,24 @@ function renderReadingCards(name, past, companion) {
 }
 
 function renderUpsell(pastName) {
+  const FEATURED_PRODUCT = '전생·현생 인연 종합풀이';
   const items = [
     ['평생 사주풀이', '타고난 성향과 인생의 큰 흐름'],
     ['2027 신년 종합운세', '재물 · 애정 · 일의 한 해 흐름'],
     ['전생 심층 이야기', pastName + '의 전생을 더 깊이'],
     ['재물운 집중풀이', '돈과 일에 관한 고민 중심'],
     ['궁합 · 애정운', '두 사람의 성향과 관계 이야기'],
-    ['사업 · 직업운', '일의 방향과 선택의 시기'],
-    ['전생·현생 인연 종합풀이', '전생의 인연과 지금의 삶을 함께']
+    ['사업 · 직업운', '일의 방향과 선택의 시기']
   ];
-  $('#upsellGrid').innerHTML = items.map(([name, desc]) => {
+  const fp = PRODUCTS[FEATURED_PRODUCT] || { price: 12900, old: 19900 };
+  const featuredHtml = `<button type="button" class="upsell-item upsell-featured" data-product="${FEATURED_PRODUCT}" data-price="${fp.price}" data-old="${fp.old}">
+      <span class="uf-badge">✨ 가장 추천</span>
+      <b>${FEATURED_PRODUCT}</b>
+      <span class="uf-hook">무료로 본 전생 이야기의 전체판 — 전생의 인연과 지금 내 사람까지</span>
+      <span class="uf-price"><s>${fmt(fp.old)}원</s> <strong>${fmt(fp.price)}원</strong></span>
+      <span class="uf-go">신청서 열고 결제하기 ✦</span>
+    </button>`;
+  $('#upsellGrid').innerHTML = featuredHtml + items.map(([name, desc]) => {
     const p = PRODUCTS[name] || { price: 0 };
     return `<button type="button" class="upsell-item" data-product="${name}" data-price="${p.price}" data-old="${p.old || 0}">
       <b>${name}</b><span>${desc}</span><strong>${fmt(p.price)}원</strong></button>`;
@@ -3098,6 +3182,74 @@ function renderUpsell(pastName) {
 function scrollToResult() {
   const top = resultBox.getBoundingClientRect().top + window.scrollY - 84;
   window.scrollTo({ top, behavior: 'smooth' });
+}
+
+function renderFreeResult({ name, digits, timeUnknown, birthTime, calendar }) {
+  const timeSeed = birthTime ? Number(birthTime.replace(':', '')) : 0;
+  const nameSum = name.split('').reduce((a, c) => a + c.charCodeAt(0), 0);
+  const seed = Number(digits) + timeSeed + nameSum;
+
+  const pastIndex = seed % ARCHETYPES.length;
+  const companionIndex = (seed >> 2) % COMPANIONS.length;
+
+  /* 같은 입력값이면 첫 결과를 브라우저에 저장해 다음 방문에도 그대로 보여줍니다. */
+  const stableKey = 'dokkaebi_pastlife_v1_' + encodeURIComponent(name.toLowerCase()) + '_' + digits + '_' + (birthTime || 'unknown');
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(stableKey) || 'null'); } catch (_) { saved = null; }
+
+  const rng = mulberry32((seed + hashString(name + '|' + digits)) >>> 0);
+  const ohaeng = (saved && Array.isArray(saved.ohaeng) && saved.ohaeng.length === 5)
+    ? { values: saved.ohaeng, strong: saved.strong, weak: saved.weak }
+    : makeOhaeng(rng);
+  const pillars = (saved && Array.isArray(saved.pillars) && saved.pillars.length === 4)
+    ? saved.pillars
+    : makePillars(rng, !timeUnknown);
+
+  if (!saved) {
+    try {
+      localStorage.setItem(stableKey, JSON.stringify({
+        pastIndex, companionIndex,
+        ohaeng: ohaeng.values, strong: ohaeng.strong, weak: ohaeng.weak,
+        pillars, savedAt: Date.now()
+      }));
+    } catch (_) { /* 저장이 막힌 브라우저에서는 그냥 진행 */ }
+  }
+
+  const past = ARCHETYPES[pastIndex];
+  const companion = COMPANIONS[companionIndex];
+  const birth = formatBirthDigits(digits);
+
+  lastUserFortune = {
+    name,
+    birthDate: birth,
+    birthTime,
+    calendar: calendar || '양력',
+    timeUnknown: !!timeUnknown,
+    archetype: past.name
+  };
+
+  resultBox.classList.add('is-open');
+  resultBody.hidden = false;
+  $('#resultTitle').textContent = name + '님의 무료 전생 이야기';
+  $('#resultText').innerHTML =
+    `도깨비가 들려주는 상상 속 전생의 문이 열렸어요. ${name}님에게 어울리는 전생의 모습은 <b>‘${past.name}’</b>입니다. ` +
+    `아래에서 다섯 가지 이야기와 <b>오행 밸런스</b>를 함께 확인해 보세요.`;
+
+  renderReadingCards(name, past, companion);
+  renderOhaeng(ohaeng);
+  renderPillars(pillars);
+  renderUpsell(past.name);
+  $('#teaserLead').textContent =
+    `${name}님, 무료 풀이는 여기까지예요. 무료로 본 전생 이야기의 전체판 — 전생의 인연과 지금 내 사람까지 — 를 심층 리포트에서 이어서 확인해 보세요.`;
+
+  const submitBtn = $('#freeSubmit');
+  if (submitBtn) submitBtn.textContent = '나의 전생 다시 알아보기 ✦';
+  syncStickyCtaMode();
+  try {
+    sessionStorage.setItem('dokkaebi_result_open_v1', JSON.stringify({
+      name, digits, timeUnknown: !!timeUnknown, birthTime, calendar: calendar || '양력', at: Date.now()
+    }));
+  } catch (_) { /* 저장이 막힌 브라우저에서는 그냥 진행 */ }
 }
 
 if (fortuneForm) {
@@ -3127,66 +3279,38 @@ if (fortuneForm) {
 
     const timeUnknown = !birthTimeInput.value;
     const birthTime = timeUnknown ? '' : birthTimeInput.value;
-    const timeSeed = birthTime ? Number(birthTime.replace(':', '')) : 0;
-    const nameSum = name.split('').reduce((a, c) => a + c.charCodeAt(0), 0);
-    const seed = Number(digits) + timeSeed + nameSum;
+    const calendar = ($('input[name="calendar"]:checked') || {}).value || '양력';
 
-    const pastIndex = seed % ARCHETYPES.length;
-    const companionIndex = (seed >> 2) % COMPANIONS.length;
-
-    /* 같은 입력값이면 첫 결과를 브라우저에 저장해 다음 방문에도 그대로 보여줍니다. */
-    const stableKey = 'dokkaebi_pastlife_v1_' + encodeURIComponent(name.toLowerCase()) + '_' + digits + '_' + (birthTime || 'unknown');
-    let saved = null;
-    try { saved = JSON.parse(localStorage.getItem(stableKey) || 'null'); } catch (_) { saved = null; }
-
-    const rng = mulberry32((seed + hashString(name + '|' + digits)) >>> 0);
-    const ohaeng = (saved && Array.isArray(saved.ohaeng) && saved.ohaeng.length === 5)
-      ? { values: saved.ohaeng, strong: saved.strong, weak: saved.weak }
-      : makeOhaeng(rng);
-    const pillars = (saved && Array.isArray(saved.pillars) && saved.pillars.length === 4)
-      ? saved.pillars
-      : makePillars(rng, !timeUnknown);
-
-    if (!saved) {
-      try {
-        localStorage.setItem(stableKey, JSON.stringify({
-          pastIndex, companionIndex,
-          ohaeng: ohaeng.values, strong: ohaeng.strong, weak: ohaeng.weak,
-          pillars, savedAt: Date.now()
-        }));
-      } catch (_) { /* 저장이 막힌 브라우저에서는 그냥 진행 */ }
-    }
-
-    const past = ARCHETYPES[pastIndex];
-    const companion = COMPANIONS[companionIndex];
-    const birth = birthCheck.formatted;
-
-    lastUserFortune = {
-      name,
-      birthDate: birth,
-      birthTime,
-      calendar: ($('input[name="calendar"]:checked') || {}).value || '양력',
-      timeUnknown: timeUnknown,
-      archetype: past.name
-    };
-
-    resultBox.classList.add('is-open');
-    resultBody.hidden = false;
-    $('#resultTitle').textContent = name + '님의 무료 전생 이야기';
-    $('#resultText').innerHTML =
-      `도깨비가 들려주는 상상 속 전생의 문이 열렸어요. ${name}님에게 어울리는 전생의 모습은 <b>‘${past.name}’</b>입니다. ` +
-      `아래에서 다섯 가지 이야기와 <b>오행 밸런스</b>를 함께 확인해 보세요.`;
-
-    renderReadingCards(name, past, companion);
-    renderOhaeng(ohaeng);
-    renderPillars(pillars);
-    renderUpsell(past.name);
-    $('#teaserLead').textContent =
-      `${name}님의 무료 풀이는 여기까지예요. 지금의 기운이 어디로 흐르는지, 무엇을 먼저 준비해야 하는지는 심층 리포트에서 이어집니다.`;
-
-    const submitBtn = $('#freeSubmit');
-    submitBtn.textContent = '나의 전생 다시 알아보기 ✦';
+    renderFreeResult({ name, digits, timeUnknown, birthTime, calendar });
     scrollToResult();
+  });
+}
+
+/* 새로고침 후에도 열어 둔 무료 풀이 결과가 이어지도록(같은 탭) 복원하고,
+   하단 고정 CTA가 유료 리포트 유입 상태를 유지하게 합니다. */
+function restoreOpenResult() {
+  let view = null;
+  try { view = JSON.parse(sessionStorage.getItem('dokkaebi_result_open_v1') || 'null'); } catch (_) { view = null; }
+  if (!view || !view.name) { syncStickyCtaMode(); return; }
+  const check = validateBirthDigits(view.digits || '');
+  if (!check.ok) { syncStickyCtaMode(); return; }
+  const nameInput = $('#name');
+  if (nameInput) nameInput.value = view.name;
+  if (birthInput) birthInput.value = check.formatted;
+  const timeUnknown = !!view.timeUnknown;
+  if (birthTimeUnknown) birthTimeUnknown.checked = timeUnknown;
+  if (birthTimeInput) {
+    birthTimeInput.disabled = timeUnknown;
+    birthTimeInput.value = timeUnknown ? '' : (view.birthTime || '');
+  }
+  const calVal = view.calendar === '음력' ? '음력' : '양력';
+  $$('input[name="calendar"]').forEach((r) => { r.checked = r.value === calVal; });
+  renderFreeResult({
+    name: view.name,
+    digits: check.digits,
+    timeUnknown,
+    birthTime: timeUnknown ? '' : (view.birthTime || ''),
+    calendar: calVal
   });
 }
 
@@ -3555,7 +3679,6 @@ if (orderForm) {
     const ordTimeUnknown = $('#ordTimeUnknown').checked;
     const ordBirthTime = $('#ordBirthTime').value;
     const ordContact = $('#ordContact').value.trim();
-    const ordEmail = (($('#ordEmail')?.value) || '').trim();
     const ordQuestion = $('#ordQuestion').value.trim() || '없음';
 
     if (!ordName) { showToast('신청자 이름을 입력해 주세요.'); $('#ordName').focus(); return; }
@@ -3604,12 +3727,6 @@ if (orderForm) {
       $('#ordContact').focus();
       return;
     }
-    if (ordEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ordEmail)) {
-      showToast('이메일 주소 형식을 확인해 주세요.');
-      $('#ordEmail').focus();
-      return;
-    }
-
     const ordBirth = `${ordBirthDate} ${ordCalendar}${ordLeapMonth ? ' 윤달' : ''} / ${ordTimeUnknown ? '시간 모름' : ordBirthTime}`;
     const partnerLines = partnerOn ? `\n- 상대방 이름: ${partnerName}\n- 상대방 생년월일시: ${partnerBirth}` : '';
     const summaryText =
@@ -3627,7 +3744,6 @@ if (orderForm) {
       time: ordTimeUnknown ? null : ordBirthTime,
       timeUnknown: ordTimeUnknown,
       contact: ordContact,
-      email: ordEmail,
       question: ordQuestion,
       partner: partnerPayload
     };
@@ -3669,6 +3785,31 @@ if (orderForm) {
 const stickyCta = $('#stickyCta');
 const readingSection = $('#reading');
 const footerEl = document.querySelector('.site-footer');
+
+/* 무료 결과가 열린 뒤에는 고정 CTA를 유료 리포트(전생·현생 인연 종합풀이) 유입으로 바꿉니다. */
+function syncStickyCtaMode() {
+  const cta = $('#stickyCta');
+  if (!cta) return;
+  const titleEl = $('#stickyTitle');
+  const subEl = $('#stickySub');
+  const btn = $('#stickyBtn');
+  if (!titleEl || !subEl || !btn) return;
+  const resultOpen = !!(resultBox && resultBox.classList.contains('is-open') && lastUserFortune);
+  if (resultOpen) {
+    const fp = PRODUCTS['전생·현생 인연 종합풀이'] || { price: 12900 };
+    cta.classList.add('is-paid');
+    titleEl.textContent = lastUserFortune.name + '님의 심층 리포트';
+    subEl.textContent = '무료 풀이의 전체판 · ' + fmt(fp.price) + '원';
+    btn.textContent = '내 운명 더 보기 ✦';
+    btn.setAttribute('href', '#upsellBox');
+  } else {
+    cta.classList.remove('is-paid');
+    titleEl.textContent = '무료 전생풀이';
+    subEl.textContent = '10초면 확인돼요';
+    btn.textContent = '무료 전생 먼저 확인하기 ✦';
+    btn.setAttribute('href', '#reading');
+  }
+}
 if (stickyCta && readingSection && 'IntersectionObserver' in window) {
   const visibleState = { reading: false, footer: false };
   const syncSticky = () => stickyCta.classList.toggle('is-hidden', visibleState.reading || visibleState.footer);
@@ -3883,6 +4024,7 @@ $$('[data-lookup-open]').forEach((el) => {
 });
 
 bindBuyButtons();
+restoreOpenResult();
 </script>
 </body>
 </html>
