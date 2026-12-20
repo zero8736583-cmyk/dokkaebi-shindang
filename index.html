@@ -2258,7 +2258,6 @@ h2.sec-title{
         <label for="ordQuestion">가장 궁금한 고민 <span class="opt" style="color:#ddcfbf;font-weight:400">(선택)</span></label>
         <textarea id="ordQuestion" rows="2" placeholder="예: 올해 이직운과 재물 흐름이 궁금합니다."></textarea>
       </div>
-      <div class="bank-box" id="bankInfoBox"></div>
       <div class="consent-line">
         <label class="checkline" for="ordConsent"><input id="ordConsent" type="checkbox" required/><span>[필수] 개인정보 수집·이용에 동의합니다.</span></label>
         <p class="consent-detail">입력한 이름·성별·생년월일·출생시간·휴대폰 번호·상담 내용(궁합 상품은 상대방 정보)은 사주 리포트 생성·발송 목적으로 이용되며, <a href="#privacy" data-legal="privacy">개인정보처리방침</a>에 따라 처리됩니다.</p>
@@ -2269,7 +2268,7 @@ h2.sec-title{
     </form>
 
     <div class="order-done" id="orderDoneBox"></div>
-    <p class="modal-foot">결제 완료 후 만세력 명식과 심층 리포트가 자동으로 생성되어 바로 열리며, 인쇄·PDF 저장도 가능합니다. 계좌이체는 입금 확인 후 열람 링크를 보내드립니다.</p>
+    <p class="modal-foot">결제 완료 후 만세력 명식과 심층 리포트가 자동으로 생성되어 바로 열리며, 인쇄·PDF 저장도 가능합니다.</p>
   </div>
 </div>
 
@@ -2317,7 +2316,7 @@ h2.sec-title{
       <h4>제3조 (리포트 제작·발송 전 — 100% 전액 환불)</h4>
       <ol>
         <li>주문자가 리포트를 받기 전, 즉 <b>제작 착수 전이거나 제작 중이라도 아직 발송되지 않은 단계</b>에서는 언제든지 결제 취소와 청약철회를 요청할 수 있으며, 회사는 결제 금액의 <b>100%를 전액 환불</b>합니다. 신청 즉시 처리가 진행됩니다.</li>
-        <li>다만 카드 결제 취소와 간편결제 승인 취소는 카드사·결제대행사(PG)의 처리 일정에 따라 결제수단별로 <b>영업일 기준 3~5일</b>이 걸릴 수 있습니다. 무통장입금의 경우 주문자 명의 계좌를 확인한 뒤 영업일 3일 이내에 환급합니다.</li>
+        <li>다만 카드 결제 취소와 간편결제 승인 취소는 카드사·결제대행사(PG)의 처리 일정에 따라 결제수단별로 <b>영업일 기준 3~5일</b>이 걸릴 수 있습니다.</li>
       </ol>
 
       <h4>제4조 (리포트 발송 완료 후 — 청약철회의 제한)</h4>
@@ -2357,7 +2356,7 @@ h2.sec-title{
       </ol>
 
       <h4>제8조 (환불 수단)</h4>
-      <p>환불은 결제에 사용한 수단으로 하는 것을 원칙으로 합니다. 카드 결제는 승인 취소, 간편결제는 해당 결제수단의 취소 절차, 무통장입금은 주문자 명의 계좌로 환급합니다.</p>
+      <p>환불은 결제에 사용한 수단으로 하는 것을 원칙으로 합니다. 카드 결제는 승인 취소, 간편결제는 해당 결제수단의 취소 절차.</p>
 
       <h4>제9조 (분쟁의 해결 및 소비자 피해 구제)</h4>
       <p>환불과 관련하여 분쟁이 발생한 경우 회사와 주문자는 상호 협의하여 해결합니다. 협의가 이루어지지 않을 경우 주문자는 「전자문서 및 전자거래 기본법」에 따른 전자문서·전자거래분쟁조정위원회(www.ecmc.or.kr, 1661-5714), 한국소비자원(www.kca.go.kr, 1372), 공정거래위원회 등에 분쟁조정을 신청할 수 있습니다.</p>
@@ -2412,7 +2411,7 @@ h2.sec-title{
       <h4>제6조 (결제 및 제공 방식)</h4>
       <ol>
         <li>리포트의 가격은 상품별로 이 페이지에 표시하며, 부가세를 포함한 금액입니다.</li>
-        <li>결제는 신용·체크카드, 간편결제, 무통장입금 등 회사가 안내한 수단으로 할 수 있습니다. 결제 수단의 선택과 승인은 결제대행사(PG) 및 해당 결제수단 사업자의 정책에 따릅니다.</li>
+        <li>결제는 신용·체크카드, 간편결제 등 회사가 안내한 수단으로 할 수 있습니다. 결제 수단의 선택과 승인은 결제대행사(PG) 및 해당 결제수단 사업자의 정책에 따릅니다.</li>
         <li>리포트는 결제가 완료되면 자동으로 제작되어, 통상 <b>영업일 기준 24시간 이내</b>에 웹 리포트 페이지로 제공되며, 이용자가 알려주신 연락처(문자 등)로도 안내됩니다. 제작 일정이 더 필요한 경우 사전에 안내드립니다.</li>
         <li>리포트는 웹 리포트 링크 또는 PDF 파일 형태로 제공됩니다.</li>
       </ol>
@@ -2584,8 +2583,6 @@ const SHOP_CONFIG = {
   brandName: '도깨비신당',
   paymentUrl: 'https://www.payapp.kr/L/z4qg88',  // 기본 결제 링크(페이앱) — 상품별 payUrl이 있으면 그쪽이 우선(비상용)
   apiBase: 'https://dokkaebi-shindang-api.vercel.app',  // 만세력·AI 리포트 백엔드 API
-  bankAccount: '하나은행 20591025691207 (예금주: 안종호)',
-  deliveryGuide: '결제가 완료되면 만세력 명식과 심층 리포트가 자동으로 생성되어 바로 열리며, 인쇄·PDF 저장도 가능합니다.'
 };
 
 /* 상품 정보 — 카드의 가격·혜택 문구와 모달 내용을 한 곳에서 관리합니다. */
@@ -3478,8 +3475,6 @@ function openOrderModal(productName, price, oldPrice) {
     dcEl.textContent = '';
   }
   $('#modalBullets').innerHTML = (info.bullets || []).map((b) => `<li>${b}</li>`).join('');
-  $('#bankInfoBox').innerHTML =
-    `<b>입금 계좌 안내</b>${SHOP_CONFIG.bankAccount}<br/><span style="color:#ddcfbf">${SHOP_CONFIG.deliveryGuide}</span>`;
 
   if (payLinkBtn) {
     payLinkBtn.style.display = 'none';
@@ -3599,7 +3594,7 @@ function showOrderFallback(message, summaryText) {
   orderDoneBox.innerHTML = `
     <div class="done-box">
       <b>⚠️ 자동 결제 연결이 잠시 막혀 있습니다</b>
-      <span>${message ? message.replace(/</g, '&lt;') + '<br/>' : ''}신청서 내용은 아래에 정리해 두었습니다. 잠시 후 <b>다시 시도</b>하시거나, 계좌이체로 진행해 주세요.</span>
+      <span>${message ? message.replace(/</g, '&lt;') + '<br/>' : ''}신청서 내용은 아래에 정리해 두었습니다. 잠시 후 <b>다시 시도</b>해 주세요.</span>
       <pre class="summary-pre" id="summaryPre">${summaryText.replace(/</g, '&lt;')}</pre>
       <div class="done-actions">
         ${payUrl ? '<button type="button" class="btn btn-gold" id="fallbackPayBtn" style="border-radius:11px">페이앱 결제 페이지 열기 →</button>' : ''}
@@ -3607,7 +3602,6 @@ function showOrderFallback(message, summaryText) {
         <button type="button" class="tool-btn" id="recopyBtn" style="justify-content:center">신청서 다시 복사</button>
         <button type="button" class="tool-btn" id="doneCloseBtn" style="justify-content:center">닫기</button>
       </div>
-      <div class="bank-box"><b>계좌이체로 결제하실 경우</b>${SHOP_CONFIG.bankAccount}<br/><span style="color:#ddcfbf">입금 후 신청서 내용을 <a href="sms:01025826583?body=%5B%EB%8F%84%EA%B9%A8%EB%B9%84%EC%8B%A0%EB%8B%B9%20%EC%9E%85%EA%B8%88%20%ED%99%95%EC%9D%B8%5D%20%EC%A3%BC%EB%AC%B8%EC%9E%90%EB%AA%85%3A%20">문자(010-2582-6583)</a>로 보내주시면 만세력·리포트를 만들어 드립니다.</span></div>
     </div>`;
   orderDoneBox.classList.add('is-open');
   if (payUrl) $('#fallbackPayBtn').addEventListener('click', () => window.open(payUrl, '_blank', 'noopener'));
@@ -3643,7 +3637,7 @@ function showOrderReady(result, summaryText, copied) {
         <button type="button" class="tool-btn" id="recopyBtn" style="justify-content:center">신청서 다시 복사</button>
         <button type="button" class="tool-btn" id="doneCloseBtn" style="justify-content:center">닫기</button>
       </div>
-      <div class="bank-box"><b>결제 후 자동으로 리포트가 열립니다</b>결제창에서 결제를 마치면 이 브라우저가 <b>리포트 페이지</b>로 자동 이동합니다. 창이 닫혔다면 <b>리포트 페이지 열기</b> 또는 <b>리포트 링크 복사</b>로 다시 열 수 있습니다.<br/><br/><b>계좌이체로 결제하실 경우</b>${SHOP_CONFIG.bankAccount}<br/><span style="color:#ddcfbf">입금 후 신청서 내용을 <a href="sms:01025826583?body=%5B%EB%8F%84%EA%B9%A8%EB%B9%84%EC%8B%A0%EB%8B%B9%20%EC%9E%85%EA%B8%88%20%ED%99%95%EC%9D%B8%5D%20%EC%A3%BC%EB%AC%B8%EC%9E%90%EB%AA%85%3A%20">문자(010-2582-6583)</a>로 보내주시면 만세력·리포트를 만들어 드립니다.</span></div>
+      <div class="bank-box"><b>결제 후 자동으로 리포트가 열립니다</b>결제창에서 결제를 마치면 이 브라우저가 <b>리포트 페이지</b>로 자동 이동합니다. 창이 닫혔다면 <b>리포트 페이지 열기</b> 또는 <b>리포트 링크 복사</b>로 다시 열 수 있습니다.</div>
     </div>`;
   orderDoneBox.classList.add('is-open');
   try { localStorage.setItem('dk_last_report', JSON.stringify({ orderId: result.orderId, viewUrl: result.viewUrl, productName: result.productName, at: Date.now() })); } catch (_) {}
