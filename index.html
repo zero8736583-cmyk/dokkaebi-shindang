@@ -1107,6 +1107,23 @@ h2.sec-title{
 }
 .order-form input:disabled{opacity:.4}
 .order-form .req{color:#ff9d84;margin-left:2px}
+/* 최대 관심사 입력 블록 (유료 주문 신청서 전용) */
+.ord-interest .interest-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.ord-interest .interest-chip{
+  flex:0 1 auto;padding:6px 11px;border-radius:999px;line-height:1.45;
+  font-size:13px;font-weight:700;letter-spacing:-.01em;
+  color:#f8e7c4;background:rgba(233,201,131,.08);
+  border:1px solid rgba(233,201,131,.38);
+  -webkit-tap-highlight-color:transparent;
+  transition:background .15s,border-color .15s,color .15s;
+}
+.ord-interest .interest-chip:hover{border-color:var(--gold);background:rgba(233,201,131,.16)}
+.ord-interest .interest-chip:active{transform:scale(.97)}
+.ord-interest .interest-chip.is-on{color:#2a1409;background:linear-gradient(135deg,#ffe9b6,#e3b25c);border-color:var(--gold)}
+.ord-interest textarea{min-height:108px;resize:vertical;line-height:1.65}
+.ord-interest textarea::placeholder{font-size:14px;line-height:1.65;color:#b9a594;opacity:1}
+.ord-interest .interest-help{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin:6px 0 0;font-size:12.5px;line-height:1.65;color:#d5c4b3}
+.ord-interest .interest-count{flex:0 0 auto;font-size:12px;color:#b9a594;font-variant-numeric:tabular-nums}
 .manse-preview{margin:4px 0 2px;padding:12px 14px;border-radius:12px;background:rgba(233,201,131,.08);border:1px solid var(--line);font-size:14.5px;color:#f4e8d8;line-height:1.75}
 .manse-preview b{color:var(--gold-bright)}
 .manse-preview .mp-pillars{font-family:var(--font-display);font-size:19px;letter-spacing:.08em;color:var(--gold-bright);margin-bottom:3px}
@@ -2254,9 +2271,18 @@ h2.sec-title{
         <label for="ordContact">리포트 받으실 휴대폰 번호 <span class="req">*</span></label>
         <input id="ordContact" type="tel" inputmode="tel" autocomplete="tel" placeholder="예: 010-1234-5678" required/>
       </div>
-      <div>
-        <label for="ordQuestion">가장 궁금한 고민 <span class="opt" style="color:#ddcfbf;font-weight:400">(선택)</span></label>
-        <textarea id="ordQuestion" rows="2" placeholder="예: 올해 이직운과 재물 흐름이 궁금합니다."></textarea>
+      <div class="ord-interest">
+        <label for="ordQuestion">최대 관심사 <span class="opt" style="color:#ddcfbf;font-weight:400">(선택)</span></label>
+        <div class="interest-chips" id="ordInterestChips" role="group" aria-label="최대 관심사 빠른 선택">
+          <button type="button" class="interest-chip" data-word="근심 걱정" aria-pressed="false">근심 걱정</button>
+          <button type="button" class="interest-chip" data-word="재물·돈" aria-pressed="false">재물·돈</button>
+          <button type="button" class="interest-chip" data-word="애정·연애" aria-pressed="false">애정·연애</button>
+          <button type="button" class="interest-chip" data-word="일·사업" aria-pressed="false">일·사업</button>
+          <button type="button" class="interest-chip" data-word="건강" aria-pressed="false">건강</button>
+          <button type="button" class="interest-chip" data-word="가족" aria-pressed="false">가족</button>
+        </div>
+        <textarea id="ordQuestion" rows="4" maxlength="300" placeholder="예) 요즘 가장 큰 근심 걱정, 돈·재물, 연애·결혼, 일·사업, 건강, 가족 관계… 내 삶에서 가장 궁금한 것을 편하게 적어 주세요"></textarea>
+        <p class="interest-help"><span>적어 주신 내용을 바탕으로 리포트의 마지막 조언을 더 구체적으로 맞춰 드립니다.</span><span class="interest-count" id="ordQuestionCount" aria-live="off">0 / 300</span></p>
       </div>
       <div class="consent-line">
         <label class="checkline" for="ordConsent"><input id="ordConsent" type="checkbox" required/><span>[필수] 개인정보 수집·이용에 동의합니다.</span></label>
@@ -3455,6 +3481,50 @@ if (partnerUnknownBox) {
   });
 }
 
+/* 최대 관심사: 빠른 선택 칩(누르면 입력칸에 자연스럽게 추가·중복 방지) + 글자 수 표시 */
+(function initOrdInterest() {
+  const ta = $('#ordQuestion');
+  if (!ta) return;
+  const chips = $$('#ordInterestChips .interest-chip');
+  const countEl = $('#ordQuestionCount');
+  const MAX = 300;
+  function syncInterestUI() {
+    const v = ta.value;
+    if (countEl) countEl.textContent = v.length + ' / ' + MAX;
+    chips.forEach((chip) => {
+      const word = chip.dataset.word || '';
+      const on = !!word && v.includes(word);
+      chip.classList.toggle('is-on', on);
+      chip.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  chips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const word = chip.dataset.word || '';
+      if (!word) return;
+      let v = ta.value;
+      if (v.includes(word)) {
+        showToast('이미 ‘' + word + '’가 적혀 있어요.');
+        ta.focus();
+        return;
+      }
+      const base = v.replace(/\s+$/, '');
+      const next = base === '' ? word : base + ', ' + word;
+      if (next.length > MAX) {
+        showToast('최대 관심사는 300자까지 적을 수 있어요.');
+        ta.focus();
+        return;
+      }
+      ta.value = next;
+      syncInterestUI();
+      ta.focus();
+      try { ta.setSelectionRange(next.length, next.length); } catch (_) {}
+    });
+  });
+  ta.addEventListener('input', syncInterestUI);
+  syncInterestUI();
+})();
+
 function openOrderModal(productName, price, oldPrice) {
   const info = PRODUCTS[productName] || { price: Number(price) || 0, old: Number(oldPrice) || 0, bullets: [] };
   const finalPrice = Number(price) || info.price;
@@ -3724,7 +3794,7 @@ if (orderForm) {
     const ordBirth = `${ordBirthDate} ${ordCalendar}${ordLeapMonth ? ' 윤달' : ''} / ${ordTimeUnknown ? '시간 모름' : ordBirthTime}`;
     const partnerLines = partnerOn ? `\n- 상대방 이름: ${partnerName}\n- 상대방 생년월일시: ${partnerBirth}` : '';
     const summaryText =
-`[${SHOP_CONFIG.brandName} 운세 신청]\n- 상품: ${currentProduct.name} (${fmt(currentProduct.price)}원)\n- 이름: ${ordName}\n- 생년월일시: ${ordBirth}${partnerLines}\n- 연락처: ${ordContact}\n- 질문: ${ordQuestion}`;
+`[${SHOP_CONFIG.brandName} 운세 신청]\n- 상품: ${currentProduct.name} (${fmt(currentProduct.price)}원)\n- 이름: ${ordName}\n- 생년월일시: ${ordBirth}${partnerLines}\n- 연락처: ${ordContact}\n- 최대 관심사: ${ordQuestion}`;
 
     const copied = await copyText(summaryText);
 
