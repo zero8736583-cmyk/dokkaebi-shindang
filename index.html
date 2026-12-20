@@ -2140,17 +2140,13 @@ h2.sec-title{
         <input id="ordContact" type="tel" inputmode="tel" autocomplete="tel" placeholder="예: 010-1234-5678" required/>
       </div>
       <div>
-        <label for="ordEmail">이메일 <span class="opt" style="color:#ddcfbf;font-weight:400">(선택)</span></label>
-        <input id="ordEmail" type="email" inputmode="email" autocomplete="email" placeholder="예: name@example.com"/>
-      </div>
-      <div>
         <label for="ordQuestion">가장 궁금한 고민 <span class="opt" style="color:#ddcfbf;font-weight:400">(선택)</span></label>
         <textarea id="ordQuestion" rows="2" placeholder="예: 올해 이직운과 재물 흐름이 궁금합니다."></textarea>
       </div>
       <div class="bank-box" id="bankInfoBox"></div>
       <div class="consent-line">
         <label class="checkline" for="ordConsent"><input id="ordConsent" type="checkbox" required/><span>[필수] 개인정보 수집·이용에 동의합니다.</span></label>
-        <p class="consent-detail">입력한 이름·성별·생년월일·출생시간·휴대폰 번호·이메일·상담 내용(궁합 상품은 상대방 정보)은 사주 리포트 생성·발송 목적으로 이용되며, <a href="#privacy" data-legal="privacy">개인정보처리방침</a>에 따라 처리됩니다.</p>
+        <p class="consent-detail">입력한 이름·성별·생년월일·출생시간·휴대폰 번호·상담 내용(궁합 상품은 상대방 정보)은 사주 리포트 생성·발송 목적으로 이용되며, <a href="#privacy" data-legal="privacy">개인정보처리방침</a>에 따라 처리됩니다.</p>
       </div>
       <p class="order-refund">리포트 제작·발송 전에는 결제 취소 및 <b>100% 전액 환불</b>이 가능합니다. 리포트 발송 완료 후에는 주문자 맞춤형 디지털 콘텐츠로서 단순 변심에 의한 청약철회가 제한됩니다. <a href="#refund-policy" data-legal="refund">환불·취소 규정 보기</a></p>
       <button class="btn btn-gold" style="border-radius:11px;margin-top:2px" type="submit">신청서 작성하고 결제하기 ✦</button>
@@ -3498,7 +3494,7 @@ if (orderForm) {
     const ordTimeUnknown = $('#ordTimeUnknown').checked;
     const ordBirthTime = $('#ordBirthTime').value;
     const ordContact = $('#ordContact').value.trim();
-    const ordEmail = ($('#ordEmail') && $('#ordEmail').value || '').trim();
+    const ordEmail = (($('#ordEmail')?.value) || '').trim();
     const ordQuestion = $('#ordQuestion').value.trim() || '없음';
 
     if (!ordName) { showToast('신청자 이름을 입력해 주세요.'); $('#ordName').focus(); return; }
