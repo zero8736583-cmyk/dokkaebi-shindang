@@ -314,6 +314,18 @@ h2.sec-title{
   max-width:490px;margin:0 0 30px;
 }
 .hero-sub b{color:var(--gold-bright);font-weight:700}
+/* 히어로 서재 실사 사진 — 무료 확인 버튼 바로 위 독립 배치 */
+.hero-saju{
+  position:relative;margin:0 0 24px;max-width:480px;
+  border-radius:22px;padding:6px;
+  background:linear-gradient(150deg,#ffe9a8 0%,#FFD700 24%,#c99a4e 50%,#7c1f33 74%,#FFD700 100%);
+  box-shadow:0 24px 52px rgba(0,0,0,.58),0 0 0 1px rgba(255,215,0,.16),0 0 38px rgba(255,196,0,.14),inset 0 1px 0 rgba(255,255,255,.28);
+}
+.hero-saju img{
+  display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:16px;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);
+  filter:saturate(1.06) contrast(1.04) brightness(1.04);
+}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .hero-cta .btn{flex:0 1 auto}
 .hero-note{
@@ -1190,6 +1202,7 @@ h2.sec-title{
   .product-grid{grid-template-columns:repeat(2,1fr)}
   .hero-grid{grid-template-columns:1fr;text-align:center}
   .hero-sub{margin-inline:auto}
+  .hero-saju{margin-inline:auto;max-width:480px;width:100%}
   .hero-cta{justify-content:center}
   .trust-pills{justify-content:center}
   .hero-art{min-height:0;margin-top:24px}
@@ -1341,6 +1354,9 @@ h2.sec-title{
           이름과 생년월일만 있으면 <b>10초</b>면 무료 전생풀이와 오행 밸런스를 확인할 수 있어요.
           무료 풀이로 시작해서, 다가올 전환점까지 차분히 살펴보세요.
         </p>
+        <figure class="hero-saju">
+          <img src="./assets/hero-saju.jpg" alt="촛불과 등잔 불빛 아래 펼쳐진 산수 두루마리와 도깨비 동상, 벼루와 붓이 놓인 전통 서재 책상" width="1200" height="800" decoding="async"/>
+        </figure>
         <div class="hero-cta">
           <a class="btn btn-gold" href="#reading">내 전생·기운 10초 무료 확인 ✦</a>
           <a class="btn btn-ghost" href="#products">운세 상품 보기</a>
