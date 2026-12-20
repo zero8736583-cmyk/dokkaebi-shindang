@@ -1652,8 +1652,8 @@ h2.sec-title{
             </div>
             <div class="field">
               <label for="birth">생년월일</label>
-              <input id="birth" name="birth" inputmode="numeric" maxlength="10" placeholder="예: 1978.03.23" autocomplete="bday" required/>
-              <span class="sub">숫자로 생년월일을 직접 입력해 주세요. (년.월.일)</span>
+              <input id="birth" name="birth" type="text" inputmode="numeric" maxlength="10" placeholder="예: 19780430 (숫자 8자리)" autocomplete="bday" required/>
+              <span class="sub">숫자 8자리만 입력하면 1978-04-30처럼 자동으로 하이픈이 들어갑니다.</span>
             </div>
             <div class="field">
               <span class="field-label">양력 / 음력</span>
@@ -1960,7 +1960,7 @@ h2.sec-title{
       <div class="row2">
         <div>
           <label for="ordBirthDate">생년월일 <span class="req">*</span></label>
-          <input id="ordBirthDate" type="date" required/>
+          <input id="ordBirthDate" type="text" inputmode="numeric" maxlength="10" placeholder="예: 19780430 (숫자 8자리)" autocomplete="bday" required/>
         </div>
         <div>
           <label for="ordCalendar">양력 / 음력 <span class="req">*</span></label>
@@ -1994,7 +1994,7 @@ h2.sec-title{
           <div class="row2">
             <div>
               <label for="ordPartnerBirthDate">상대방 생년월일 <span class="req">*</span></label>
-              <input id="ordPartnerBirthDate" type="date"/>
+              <input id="ordPartnerBirthDate" type="text" inputmode="numeric" maxlength="10" placeholder="예: 19780430 (숫자 8자리)" autocomplete="off"/>
             </div>
             <div>
               <label for="ordPartnerCalendar">양력 / 음력 <span class="req">*</span></label>
@@ -2690,16 +2690,76 @@ if (birthTimeUnknown) {
   });
 }
 
-if (birthInput) {
-  birthInput.addEventListener('input', () => {
-    const digits = birthInput.value.replace(/\D/g, '').slice(0, 8);
-    if (digits.length > 4) {
-      birthInput.value = digits.slice(0, 4) + '.' + digits.slice(4, 6) + (digits.length > 6 ? '.' + digits.slice(6) : '');
-    } else {
-      birthInput.value = digits;
+/* ---------------- 생년월일 직접 입력(숫자 8자리 → YYYY-MM-DD 자동 포맷) ---------------- */
+function formatBirthDigits(value) {
+  const digits = String(value || '').replace(/\D/g, '').slice(0, 8);
+  if (digits.length <= 4) return digits;
+  if (digits.length <= 6) return digits.slice(0, 4) + '-' + digits.slice(4);
+  return digits.slice(0, 4) + '-' + digits.slice(4, 6) + '-' + digits.slice(6);
+}
+function birthCaretPosition(formatted, digitCount) {
+  if (digitCount <= 0) return 0;
+  let seen = 0;
+  for (let i = 0; i < formatted.length; i++) {
+    if (/\d/.test(formatted.charAt(i))) seen++;
+    if (seen >= digitCount) return i + 1;
+  }
+  return formatted.length;
+}
+function validateBirthDigits(value) {
+  const digits = String(value || '').replace(/\D/g, '');
+  if (digits.length !== 8) {
+    return { ok: false, message: '생년월일 8자리를 입력해 주세요. 예: 19780430' };
+  }
+  const year = Number(digits.slice(0, 4));
+  const month = Number(digits.slice(4, 6));
+  const day = Number(digits.slice(6, 8));
+  const thisYear = new Date().getFullYear();
+  if (year < 1900 || year > thisYear) {
+    return { ok: false, message: `연도는 1900년부터 ${thisYear}년 사이로 입력해 주세요. 예: 19780430` };
+  }
+  if (month < 1 || month > 12) {
+    return { ok: false, message: '월은 01부터 12 사이로 입력해 주세요. 예: 19780430' };
+  }
+  const isLeap = (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+  const monthDays = [31, isLeap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  if (day < 1 || day > monthDays[month - 1]) {
+    return { ok: false, message: `${year}년 ${month}월은 ${monthDays[month - 1]}일까지입니다. 생년월일을 다시 확인해 주세요.` };
+  }
+  return {
+    ok: true,
+    message: '',
+    digits,
+    formatted: digits.slice(0, 4) + '-' + digits.slice(4, 6) + '-' + digits.slice(6, 8)
+  };
+}
+function attachBirthDateInput(el) {
+  if (!el) return;
+  el.addEventListener('input', () => {
+    const raw = el.value;
+    const caret = typeof el.selectionStart === 'number' ? el.selectionStart : raw.length;
+    const digitsBeforeCaret = (raw.slice(0, caret).match(/\d/g) || []).length;
+    const digits = raw.replace(/\D/g, '').slice(0, 8);
+    const formatted = formatBirthDigits(digits);
+    if (formatted !== raw) {
+      el.value = formatted;
+      const pos = birthCaretPosition(formatted, Math.min(digitsBeforeCaret, digits.length));
+      try { el.setSelectionRange(pos, pos); } catch (_) {}
     }
   });
+  /* 하이픈 바로 뒤에서 백스페이스를 누르면 하이픈이 다시 생겨 멈추지 않도록, 하이픈 앞으로 커서를 옮깁니다. */
+  el.addEventListener('keydown', (e) => {
+    if (e.key !== 'Backspace') return;
+    const raw = el.value;
+    const start = el.selectionStart;
+    const end = el.selectionEnd;
+    if (start == null || start !== end || start === 0) return;
+    if (raw.charAt(start - 1) !== '-') return;
+    e.preventDefault();
+    el.setSelectionRange(start - 1, start - 1);
+  });
 }
+[birthInput, $('#ordBirthDate'), $('#ordPartnerBirthDate')].forEach((el) => attachBirthDateInput(el));
 
 /* 결정적(같은 입력 → 같은 결과) 난수 */
 function hashString(str) {
@@ -2871,28 +2931,19 @@ if (fortuneForm) {
     }
     const nameInput = $('#name');
     const name = nameInput.value.trim();
-    const typed = birthInput.value.trim();
-    const digits = typed.replace(/\D/g, '');
     if (!name) {
       showToast('이름을 입력해 주세요.');
       nameInput.focus();
       return;
     }
-    if (digits.length !== 8) {
-      showToast('생년월일 8자리를 입력해 주세요. 예: 19780323');
+    const birthCheck = validateBirthDigits(birthInput.value);
+    if (!birthCheck.ok) {
+      showToast(birthCheck.message);
       birthInput.focus();
       return;
     }
-    const year = Number(digits.slice(0, 4));
-    const month = Number(digits.slice(4, 6));
-    const day = Number(digits.slice(6, 8));
-    const date = new Date(year, month - 1, day);
-    if (year < 1900 || year > new Date().getFullYear() ||
-        date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) {
-      showToast('생년월일을 다시 확인해 주세요.');
-      birthInput.focus();
-      return;
-    }
+    const digits = birthCheck.digits;
+    birthInput.value = birthCheck.formatted;
 
     const timeUnknown = !birthTimeInput.value;
     const birthTime = timeUnknown ? '' : birthTimeInput.value;
@@ -2928,7 +2979,7 @@ if (fortuneForm) {
 
     const past = ARCHETYPES[pastIndex];
     const companion = COMPANIONS[companionIndex];
-    const birth = digits.slice(0, 4) + '-' + digits.slice(4, 6) + '-' + digits.slice(6, 8);
+    const birth = birthCheck.formatted;
 
     lastUserFortune = {
       name,
@@ -3318,7 +3369,7 @@ if (orderForm) {
 
     const ordName = $('#ordName').value.trim();
     const ordGender = ($('#ordGender') && $('#ordGender').value) || '';
-    const ordBirthDate = $('#ordBirthDate').value;
+    let ordBirthDate = $('#ordBirthDate').value;
     const ordCalendar = $('#ordCalendar').value;
     const ordLeapMonth = ordCalendar === '음력' && !!($('#ordLeapMonth') && $('#ordLeapMonth').checked);
     const ordTimeUnknown = $('#ordTimeUnknown').checked;
@@ -3329,7 +3380,10 @@ if (orderForm) {
 
     if (!ordName) { showToast('신청자 이름을 입력해 주세요.'); $('#ordName').focus(); return; }
     if (!ordGender) { showToast('성별을 선택해 주세요.'); $('#ordGender').focus(); return; }
-    if (!ordBirthDate) { showToast('생년월일을 선택해 주세요.'); $('#ordBirthDate').focus(); return; }
+    const ordBirthCheck = validateBirthDigits(ordBirthDate);
+    if (!ordBirthCheck.ok) { showToast(ordBirthCheck.message); $('#ordBirthDate').focus(); return; }
+    ordBirthDate = ordBirthCheck.formatted;
+    $('#ordBirthDate').value = ordBirthDate;
     if (!ordTimeUnknown && !ordBirthTime) {
       showToast('태어난 시간을 입력하거나 ‘태어난 시간을 모릅니다’를 선택해 주세요.');
       $('#ordBirthTime').focus();
@@ -3343,13 +3397,16 @@ if (orderForm) {
     let partnerBirth = '';
     if (partnerOn) {
       partnerName = ($('#ordPartnerName').value || '').trim();
-      const pDate = $('#ordPartnerBirthDate').value;
+      let pDate = $('#ordPartnerBirthDate').value;
       const pCalendar = $('#ordPartnerCalendar').value;
       const pUnknown = $('#ordPartnerTimeUnknown').checked;
       const pTime = $('#ordPartnerBirthTime').value;
       const pLeap = pCalendar === '음력' && !!($('#ordPartnerLeapMonth') && $('#ordPartnerLeapMonth').checked);
       if (!partnerName) { showToast('상대방 이름을 입력해 주세요.'); $('#ordPartnerName').focus(); return; }
-      if (!pDate) { showToast('상대방 생년월일을 선택해 주세요.'); $('#ordPartnerBirthDate').focus(); return; }
+      const pDateCheck = validateBirthDigits(pDate);
+      if (!pDateCheck.ok) { showToast('상대방 ' + pDateCheck.message); $('#ordPartnerBirthDate').focus(); return; }
+      pDate = pDateCheck.formatted;
+      $('#ordPartnerBirthDate').value = pDate;
       if (!pUnknown && !pTime) {
         showToast('상대방 태어난 시간을 입력하거나 ‘태어난 시간을 모르겠어요’를 선택해 주세요.');
         $('#ordPartnerBirthTime').focus();
