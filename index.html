@@ -199,7 +199,7 @@ a{color:inherit}
 }
 .cat-pill:active{transform:scale(.97)}
 /* 고정 헤더 + 카테고리 바 높이를 보정해 제목이 가리지 않게 */
-#goblins,#products,#reading,#reviews,#guide,#guide-products,#pdf-save,#how,#faq,#result,#upsellBox{scroll-margin-top:54px}
+#goblins,#products,#reading,#reviews,#guide,#guide-products,#pdf-save,#how,#faq,#result,#deepHook,#upsellBox{scroll-margin-top:54px}
 
 /* ---------- 버튼 ---------- */
 .btn{
@@ -764,6 +764,74 @@ h2.sec-title{
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a1409' stroke-width='2.4' stroke-linecap='round'%3E%3Crect x='4' y='10' width='16' height='10' rx='2'/%3E%3Cpath d='M8 10V7a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/contain no-repeat;
 }
 .lock-ico.light{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e9c983' stroke-width='2.2' stroke-linecap='round'%3E%3Crect x='4' y='10' width='16' height='10' rx='2'/%3E%3Cpath d='M8 10V7a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E");width:12px;height:13px}
+
+/* 미공개 심층 포인트 — 무료 결과 마지막 유료 연결 훅 */
+.deep-hook{
+  position:relative;margin:26px 0 4px;padding:clamp(18px,3vw,26px);
+  border-radius:var(--radius-l);
+  border:1.5px solid rgba(233,201,131,.58);
+  background:
+    radial-gradient(95% 120% at 0% 0%,rgba(124,31,51,.55),transparent 58%),
+    radial-gradient(80% 100% at 100% 100%,rgba(233,201,131,.16),transparent 55%),
+    linear-gradient(155deg,#371727,#120810);
+  box-shadow:0 24px 56px rgba(0,0,0,.55),inset 0 0 50px rgba(233,201,131,.06);
+}
+.dh-head{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-bottom:10px}
+.dh-badge{
+  display:inline-flex;align-items:center;font-size:13.5px;font-weight:900;letter-spacing:.03em;
+  color:#2a1409;background:linear-gradient(135deg,#ffe9b6,#c99a4e);border-radius:6px;padding:4px 10px;
+}
+.dh-kicker{font-size:13.5px;font-weight:700;letter-spacing:.06em;color:#e9c983}
+.deep-hook h4{
+  font-family:var(--font-display);font-size:clamp(1.2rem,2.6vw,1.55rem);margin:0 0 10px;
+  color:#fff5e2;line-height:1.4;letter-spacing:-.02em;
+}
+.dh-lead{margin:0 0 14px;font-size:16px;line-height:1.85;color:#f8efe4}
+.dh-lead b{color:var(--gold-bright);font-weight:800}
+.dh-lead .dh-hit{color:#ffd98a;font-weight:900}
+.dh-locked{
+  position:relative;margin:0 0 14px;padding:15px 16px;border-radius:14px;overflow:hidden;
+  border:1px dashed rgba(233,201,131,.45);background:rgba(8,4,7,.62);
+}
+.dh-locked-lines{display:grid;gap:9px;filter:blur(5.5px);opacity:.82;user-select:none;pointer-events:none}
+.dh-locked-lines p{margin:0;font-size:15px;line-height:1.7;color:#ffe9c2;font-weight:700}
+.dh-lock-cover{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:4px;text-align:center;padding:10px;
+  background:radial-gradient(65% 110% at 50% 50%,rgba(14,7,12,.68),rgba(14,7,12,.18));
+}
+.dh-lock-cover b{display:inline-flex;align-items:center;font-size:16px;color:#ffe4ab;font-weight:900;text-shadow:0 2px 8px rgba(0,0,0,.95)}
+.dh-lock-cover span{font-size:13.5px;color:#f6ebdc;font-weight:600;text-shadow:0 1px 6px rgba(0,0,0,.95)}
+.dh-points{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:9px}
+.dh-points li{display:flex;gap:9px;font-size:15.5px;color:#f8efe3;line-height:1.72;align-items:flex-start}
+.dh-points li::before{
+  content:"";flex:0 0 12px;width:12px;height:13px;margin-top:4px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e9c983' stroke-width='2.2' stroke-linecap='round'%3E%3Crect x='4' y='10' width='16' height='10' rx='2'/%3E%3Cpath d='M8 10V7a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.dh-points b{color:var(--gold-bright);font-weight:800}
+.dh-entry{margin-top:4px;padding-top:16px;border-top:1px solid rgba(233,201,131,.24)}
+.dh-entry-title{margin:0 0 4px;font-size:16.5px;font-weight:900;color:#fff1d6;line-height:1.5}
+.dh-entry-sub{margin:0 0 12px;font-size:14px;color:#e6d8c6;line-height:1.6}
+.dh-entry-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.dh-entry-btn{
+  display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;
+  padding:14px 14px 13px;border-radius:14px;border:1px solid rgba(233,201,131,.42);
+  background:linear-gradient(155deg,rgba(76,38,55,.74),rgba(20,10,17,.92));color:var(--cream);
+  transition:border-color .2s,transform .2s var(--ease);
+}
+.dh-entry-btn:hover{border-color:var(--gold-bright);transform:translateY(-2px)}
+.dh-entry-btn .de-name{font-size:16px;color:#ffe9b8;font-weight:900;line-height:1.35}
+.dh-entry-btn .de-desc{font-size:13.5px;color:#eddfcd;line-height:1.55}
+.dh-entry-btn .de-price{margin-top:3px;font-size:17px;color:#ffe0a0;font-weight:900;line-height:1.35}
+.dh-entry-btn .de-price s{font-size:13px;color:#c9b7a4;font-weight:600;margin-right:5px}
+.dh-entry-btn .de-go{margin-top:3px;font-size:13.5px;color:#e9c983;font-weight:800}
+@media (max-width:640px){
+  .dh-entry-grid{grid-template-columns:1fr}
+  .dh-lead{font-size:15.5px}
+  .dh-points li{font-size:15px}
+  .dh-entry-btn{padding:14px 15px 13px}
+  .dh-entry-btn .de-name{font-size:16.5px}
+}
 
 /* 업셀 칩 */
 .upsell{
@@ -1376,7 +1444,7 @@ h2.sec-title{
   .cat-nav-inner{gap:6px;padding:7px 18px 9px 0}
   .cat-pill{padding:9px 13px;font-size:13.5px}
   .cat-nav::after{content:"";position:absolute;top:0;right:0;bottom:0;width:22px;background:linear-gradient(90deg,rgba(10,5,9,0),rgba(10,5,9,.92));pointer-events:none}
-  #goblins,#products,#reading,#reviews,#guide,#guide-products,#pdf-save,#how,#faq,#result,#upsellBox{scroll-margin-top:42px}
+  #goblins,#products,#reading,#reviews,#guide,#guide-products,#pdf-save,#how,#faq,#result,#deepHook,#upsellBox{scroll-margin-top:42px}
 }
 
 @media (max-width:560px){
@@ -1772,6 +1840,51 @@ h2.sec-title{
             <div class="han-title">사주 원국 <span class="mini">창작 오락 콘텐츠</span></div>
             <div class="pillars" id="pillarGrid"></div>
 
+            <div class="deep-hook" id="deepHook">
+              <div class="dh-head">
+                <span class="dh-badge"><span class="lock-ico" aria-hidden="true"></span>미공개 심층 포인트</span>
+                <span class="dh-kicker">아직 풀리지 않은 핵심 한 가지</span>
+              </div>
+              <h4 id="dhTitle">올해 돈·인연에서 딱 걸리는 한 가지</h4>
+              <p class="dh-lead" id="dhLead"></p>
+              <div class="dh-locked" aria-hidden="true">
+                <div class="dh-locked-lines" id="dhLockedLines"></div>
+                <div class="dh-lock-cover">
+                  <b><span class="lock-ico light" aria-hidden="true"></span>잠긴 핵심 내용</b>
+                  <span>정확한 시기와 해소 방법은 유료 리포트에서 열립니다</span>
+                </div>
+              </div>
+              <ul class="dh-points">
+                <li><b>막히는 달 · 트이는 달</b> — 정확한 시기와 그때 해야 할 행동</li>
+                <li><b>막힌 기운을 채우는 법</b> — 생활 · 관계 · 돈 관리에서 바꿀 한 가지</li>
+                <li><b>인연 · 재물의 전환점</b> — 다가오는 기회와 조심할 선택</li>
+              </ul>
+              <div class="dh-entry">
+                <p class="dh-entry-title">가볍게 시작하는 입문 상품으로 먼저 확인해 보세요</p>
+                <p class="dh-entry-sub">버튼을 누르면 신청서가 바로 열립니다.</p>
+                <div class="dh-entry-grid">
+                  <button type="button" class="dh-entry-btn" data-product="궁합 · 애정운" data-price="3900" data-old="14900">
+                    <b class="de-name">궁합 · 애정운</b>
+                    <span class="de-desc">인연에서 걸리는 지점 풀기</span>
+                    <strong class="de-price"><s>14,900원</s>3,900원</strong>
+                    <span class="de-go">신청서 열기 ✦</span>
+                  </button>
+                  <button type="button" class="dh-entry-btn" data-product="전생 심층 이야기" data-price="4900" data-old="9900">
+                    <b class="de-name">전생 심층 이야기</b>
+                    <span class="de-desc">무료 전생 이야기의 전체판</span>
+                    <strong class="de-price"><s>9,900원</s>4,900원</strong>
+                    <span class="de-go">신청서 열기 ✦</span>
+                  </button>
+                  <button type="button" class="dh-entry-btn" data-product="2027 신년 종합운세" data-price="6900" data-old="9900">
+                    <b class="de-name">2027 신년 종합운세</b>
+                    <span class="de-desc">올해 · 내년 돈과 인연 달력</span>
+                    <strong class="de-price"><s>9,900원</s>6,900원</strong>
+                    <span class="de-go">신청서 열기 ✦</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
             <div class="teaser">
               <div class="teaser-inner">
                 <div class="teaser-top">
@@ -1779,7 +1892,7 @@ h2.sec-title{
                   <span class="kicker">심층 리포트 미리보기</span>
                 </div>
                 <h4>다가올 전환점 &amp; 핵심 해법 (심층 리포트 미리보기)</h4>
-                <p id="teaserLead">무료 풀이는 맛보기예요. 무료로 본 전생 이야기의 전체판 — 전생의 인연과 지금 내 사람까지 — 를 심층 리포트에서 이어서 확인해 보세요.</p>
+                <p id="teaserLead">무료 풀이는 맛보기예요. 위에서 찾은 ‘올해 딱 걸리는 한 가지’를 푸는 정확한 시기와 방법, 그리고 전생의 인연과 지금 내 사람까지 — 심층 리포트에서 이어서 확인해 보세요.</p>
                 <div class="blur-lines" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
                 <ul class="teaser-points">
                   <li>앞으로 12개월, 결정을 미뤄야 할 시기와 밀어붙여야 할 시기</li>
@@ -3174,6 +3287,55 @@ function renderReadingCards(name, past, companion) {
   ).join('');
 }
 
+const HOOK_STRONG_TRAIT = {
+  木: '새로 시작하고 키워 내는 기운',
+  火: '드러내고 표현하는 기운',
+  土: '중심을 잡고 버티는 기운',
+  金: '정리하고 마무리하는 기운',
+  水: '흐름을 읽고 유연하게 움직이는 기운'
+};
+const HOOK_WEAK_SPOT = {
+  木: '새출발이나 계약처럼 시작하는 자리',
+  火: '마음을 드러내고 관계를 키우는 자리',
+  土: '돈과 관계의 중심을 잡고 버티는 자리',
+  金: '계산과 결단을 끝내는 자리',
+  水: '기회가 왔을 때 흐름을 타는 자리'
+};
+
+/* 무료 결과 마지막 '미공개 심층 포인트' — 오행·전생 데이터를 그대로 연동해 문구를 만듭니다. */
+function renderDeepHook({ name, digits, ohaeng, past, companion, focusLove }) {
+  const findEl = (key) => ELEMENTS.find((e) => e.key === key) || ELEMENTS[0];
+  const strongEl = findEl(ohaeng.strong);
+  const weakEl = findEl(ohaeng.weak);
+  const pctOf = (key) => ohaeng.values[ELEMENTS.findIndex((e) => e.key === key)];
+  const strongPct = pctOf(ohaeng.strong);
+  const weakPct = pctOf(ohaeng.weak);
+  const birthMonth = Number(digits.slice(4, 6)) || 1;
+  const birthDay = Number(digits.slice(6, 8)) || 1;
+  const blockMonth = ((birthMonth + (birthDay % 5) + 1) % 12) + 1;
+  const turnMonth = ((blockMonth + 3) % 12) + 1;
+  const focusText = focusLove
+    ? '가까워지던 인연이 한 발 물러서는 지점'
+    : '들어온 돈이 슬그머니 빠져나가는 지점';
+  const blockDetail = focusLove
+    ? '마음과 말이 어긋나기 쉬운 달'
+    : '수입과 지출이 엇갈리기 쉬운 달';
+  const keyName = focusLove ? '인연의 고리' : '돈의 흐름';
+
+  $('#dhLead').innerHTML =
+    `${name}님은 무료 풀이에서 <b>‘${past.name}’</b>의 기운, 그리고 <b>${strongEl.kr}(${strongEl.key}) ${strongPct}%</b>가 가장 강한 사주로 나왔어요. ` +
+    `그런데 <b>${weakEl.kr}(${weakEl.key}) ${weakPct}%</b>가 가장 약해서, 올해는 <span class="dh-hit">${HOOK_WEAK_SPOT[weakEl.key]}</span>에서 한 번 발이 걸립니다. ` +
+    `특히 <span class="dh-hit">앞으로 12개월 중 ${blockMonth}월 무렵</span>에는 ${focusText}이 보여요.`;
+
+  const locked = [
+    `• 막히는 달: ${blockMonth}월 — ${blockDetail}. 이 시기에 결정을 미루면 ${weakEl.kr} 기운이 더 빠져나갑니다.`,
+    `• 트이는 달: ${turnMonth}월 전후 — ${HOOK_STRONG_TRAIT[strongEl.key]}을 살리는 선택이 흐름을 바꿉니다.`,
+    `• 인연의 실마리: ‘${companion}’ 같은 유형의 사람에게서 ${keyName}을 푸는 열쇠가 나옵니다.`,
+    `• 바로 해야 할 것: ${weakEl.kr} 기운을 채우는 생활 습관 한 가지와 이번 달에 피해야 할 선택.`
+  ];
+  $('#dhLockedLines').innerHTML = locked.map((line) => `<p>${line}</p>`).join('');
+}
+
 function renderUpsell(pastName) {
   const FEATURED_PRODUCT = '전생·현생 인연 종합풀이';
   const items = [
@@ -3261,9 +3423,13 @@ function renderFreeResult({ name, digits, timeUnknown, birthTime, calendar }) {
   renderReadingCards(name, past, companion);
   renderOhaeng(ohaeng);
   renderPillars(pillars);
+  renderDeepHook({
+    name, digits, ohaeng, past, companion,
+    focusLove: (hashString(name + '|' + digits + '|hook') % 2) === 1
+  });
   renderUpsell(past.name);
   $('#teaserLead').textContent =
-    `${name}님, 무료 풀이는 여기까지예요. 무료로 본 전생 이야기의 전체판 — 전생의 인연과 지금 내 사람까지 — 를 심층 리포트에서 이어서 확인해 보세요.`;
+    `${name}님, 위에서 찾은 ‘올해 딱 걸리는 한 가지’를 푸는 정확한 시기와 방법, 그리고 전생의 인연과 지금 내 사람까지 — 심층 리포트에서 이어서 확인해 보세요.`;
 
   const submitBtn = $('#freeSubmit');
   if (submitBtn) submitBtn.textContent = '나의 전생 다시 알아보기 ✦';
@@ -3865,7 +4031,7 @@ function syncStickyCtaMode() {
     titleEl.textContent = lastUserFortune.name + '님의 심층 리포트';
     subEl.textContent = '무료 풀이의 전체판 · ' + fmt(fp.price) + '원';
     btn.textContent = '내 운명 더 보기 ✦';
-    btn.setAttribute('href', '#upsellBox');
+    btn.setAttribute('href', '#deepHook');
   } else {
     cta.classList.remove('is-paid');
     titleEl.textContent = '무료 전생풀이';
