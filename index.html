@@ -3320,7 +3320,7 @@ function renderDeepHook({ name, digits, ohaeng, past, companion, focusLove }) {
   const blockDetail = focusLove
     ? '마음과 말이 어긋나기 쉬운 달'
     : '수입과 지출이 엇갈리기 쉬운 달';
-  const keyName = focusLove ? '인연의 고리' : '돈의 흐름';
+  const keyPhrase = focusLove ? '인연의 고리를' : '돈의 흐름을';
 
   $('#dhLead').innerHTML =
     `${name}님은 무료 풀이에서 <b>‘${past.name}’</b>의 기운, 그리고 <b>${strongEl.kr}(${strongEl.key}) ${strongPct}%</b>가 가장 강한 사주로 나왔어요. ` +
@@ -3330,7 +3330,7 @@ function renderDeepHook({ name, digits, ohaeng, past, companion, focusLove }) {
   const locked = [
     `• 막히는 달: ${blockMonth}월 — ${blockDetail}. 이 시기에 결정을 미루면 ${weakEl.kr} 기운이 더 빠져나갑니다.`,
     `• 트이는 달: ${turnMonth}월 전후 — ${HOOK_STRONG_TRAIT[strongEl.key]}을 살리는 선택이 흐름을 바꿉니다.`,
-    `• 인연의 실마리: ‘${companion}’ 같은 유형의 사람에게서 ${keyName}을 푸는 열쇠가 나옵니다.`,
+    `• 인연의 실마리: ‘${companion}’ 같은 유형의 사람에게서 ${keyPhrase} 푸는 열쇠가 나옵니다.`,
     `• 바로 해야 할 것: ${weakEl.kr} 기운을 채우는 생활 습관 한 가지와 이번 달에 피해야 할 선택.`
   ];
   $('#dhLockedLines').innerHTML = locked.map((line) => `<p>${line}</p>`).join('');
