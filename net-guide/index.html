@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>내 집에 맞는 인터넷·가전렌탈, 30초 비교 | 인터넷 요금·렌탈 선택 가이드</title>
+<meta name="description" content="100메가·500메가 인터넷 요금과 속도 차이, 설치 전 체크포인트 3가지, 가전렌탈 구매 vs 렌탈 기준을 한 페이지에서 비교해 드립니다.">
+<meta name="theme-color" content="#1f5fd6">
+<meta name="robots" content="index, follow">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="인터넷·가전렌탈 선택 가이드">
+<meta property="og:title" content="내 집에 맞는 인터넷·가전렌탈, 30초 비교">
+<meta property="og:description" content="100메가·500메가 요금과 속도 차이, 설치 전 체크포인트, 가전렌탈 조건을 한눈에 비교해 보세요.">
+<meta property="og:url" content="https://zero8736583-cmyk.github.io/dokkaebi-shindang/net-guide/">
+<meta property="og:image" content="https://zero8736583-cmyk.github.io/dokkaebi-shindang/net-guide/assets/internet_compare_card.png">
+<meta property="og:image:width" content="895">
+<meta property="og:image:height" content="1120">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="내 집에 맞는 인터넷·가전렌탈, 30초 비교">
+<meta name="twitter:description" content="100메가·500메가 요금과 속도 차이, 설치 전 체크포인트, 가전렌탈 조건을 한눈에 비교해 보세요.">
+<meta name="twitter:image" content="https://zero8736583-cmyk.github.io/dokkaebi-shindang/net-guide/assets/internet_compare_card.png">
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
+<style>
+  :root{
+    --blue:#1f5fd6;
+    --blue-600:#1a52bd;
+    --blue-700:#143f95;
+    --blue-50:#eef4ff;
+    --blue-100:#dce9ff;
+    --ink:#0f1e33;
+    --ink-2:#31435e;
+    --muted:#5b6d86;
+    --line:#d9e4f5;
+    --bg:#f2f6fc;
+    --card:#ffffff;
+    --radius:22px;
+    --shadow:0 16px 38px -22px rgba(16,48,100,.40);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Roboto,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.6;
+    letter-spacing:-.01em;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;
+    padding:0 env(safe-area-inset-right) calc(86px + env(safe-area-inset-bottom)) env(safe-area-inset-left);
+  }
+  img{max-width:100%;height:auto;display:block}
+  a{color:inherit;text-decoration:none}
+  :focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
+
+  .wrap{width:100%;max-width:720px;margin:0 auto;padding:0 16px}
+
+  /* ---------- 상단 파트너스 안내 ---------- */
+  .notice-top{
+    background:#0f1e33;color:#e3edfb;font-size:13.5px;line-height:1.55;
+    padding:10px 16px;text-align:center;
+  }
+  .notice-top .wrap{padding:0}
+
+  /* ---------- 히어로 ---------- */
+  .hero{
+    background:
+      radial-gradient(520px 300px at 85% -40px, rgba(31,95,214,.20), rgba(31,95,214,0) 70%),
+      radial-gradient(420px 260px at 0% 10%, rgba(88,166,255,.20), rgba(88,166,255,0) 70%),
+      linear-gradient(180deg,#e9f2fe 0%,#f6f9ff 62%,var(--bg) 100%);
+    padding:28px 0 30px;
+  }
+  .badge{
+    display:inline-flex;align-items:center;gap:6px;
+    background:var(--blue-50);color:var(--blue-700);
+    border:1px solid #c6dbff;
+    font-size:14.5px;font-weight:700;
+    padding:6px 13px;border-radius:999px;margin-bottom:14px;
+  }
+  h1{
+    margin:0 0 14px;
+    font-size:clamp(30px,8.6vw,42px);
+    line-height:1.24;
+    font-weight:800;
+    letter-spacing:-.035em;
+    color:var(--ink);
+  }
+  h1 .em{color:var(--blue)}
+  .hero-desc{
+    margin:0 0 22px;font-size:18px;line-height:1.65;color:var(--ink-2);font-weight:500;
+  }
+  .hero-btns{display:grid;gap:10px}
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    width:100%;min-height:58px;padding:14px 18px;
+    border-radius:16px;font-size:18.5px;font-weight:800;letter-spacing:-.02em;
+    text-align:center;cursor:pointer;border:0;
+    transition:transform .12s ease, box-shadow .12s ease, background .12s ease;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn-primary{
+    background:linear-gradient(180deg,#2a6ce6 0%,#1a52bd 100%);
+    color:#fff;box-shadow:0 12px 24px -12px rgba(26,82,189,.75);
+  }
+  .btn-secondary{
+    background:#fff;color:var(--blue-700);border:2px solid #bcd3fb;
+    box-shadow:0 8px 20px -16px rgba(16,48,100,.45);
+  }
+  .btn .arrow{font-size:16px;line-height:1}
+  .hero-note{
+    margin:16px 0 0;font-size:14px;color:var(--muted);line-height:1.55;
+  }
+
+  /* ---------- 공통 섹션 ---------- */
+  main{padding:8px 0 8px}
+  section{padding:26px 0 6px}
+  .sec-kicker{
+    display:inline-block;font-size:14px;font-weight:800;color:var(--blue);
+    letter-spacing:.02em;margin:0 0 6px;
+  }
+  h2{
+    margin:0 0 8px;font-size:clamp(23px,6.3vw,30px);line-height:1.3;font-weight:800;letter-spacing:-.03em;
+  }
+  .sec-sub{margin:0 0 18px;font-size:16.5px;color:var(--ink-2);line-height:1.6}
+
+  .card{
+    background:var(--card);border-radius:var(--radius);border:1px solid var(--line);
+    box-shadow:var(--shadow);padding:20px 18px;
+  }
+
+  /* ---------- 3초 맞춤 추천 ---------- */
+  .quiz-card{padding:20px 16px 18px}
+  .q-group{margin-bottom:16px}
+  .q-label{
+    display:flex;align-items:center;gap:8px;
+    font-size:16px;font-weight:800;color:var(--ink);margin:0 0 9px;
+  }
+  .q-num{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:24px;height:24px;border-radius:8px;background:var(--blue);color:#fff;
+    font-size:13.5px;font-weight:800;flex:none;
+  }
+  .q-opts{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .opt{
+    appearance:none;border:2px solid #cddcf6;background:#f7faff;color:var(--ink-2);
+    border-radius:14px;min-height:56px;padding:10px 8px;
+    font:inherit;font-size:16.5px;font-weight:700;line-height:1.3;letter-spacing:-.02em;
+    cursor:pointer;text-align:center;
+    transition:all .14s ease;
+  }
+  .opt[aria-pressed="true"]{
+    background:var(--blue);border-color:var(--blue);color:#fff;
+    box-shadow:0 10px 20px -12px rgba(26,82,189,.75);
+  }
+  .opt:active{transform:scale(.985)}
+
+  .rec-result{
+    margin-top:6px;border-radius:18px;padding:18px 15px 16px;
+    background:linear-gradient(160deg,#1c56c2 0%,#143f95 100%);
+    color:#fff;box-shadow:0 18px 34px -20px rgba(16,48,100,.75);
+    transition:background .2s ease;
+  }
+  .rec-kicker{font-size:14px;font-weight:700;color:#cfe0ff;margin:0 0 4px;letter-spacing:.02em}
+  .rec-main{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 6px}
+  .rec-speed{font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1.15}
+  .rec-price{font-size:20px;font-weight:800;color:#ffe27a}
+  .rec-reason{margin:0 0 14px;font-size:16px;line-height:1.6;color:#e6efff}
+
+  .rec-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+  .rec-tile{
+    position:relative;border-radius:14px;padding:11px 10px 10px;
+    background:rgba(255,255,255,.10);border:1.5px solid rgba(255,255,255,.18);
+    transition:all .16s ease;
+  }
+  .rec-tile.is-pick{
+    background:#ffffff;border-color:#ffffff;color:var(--ink);
+    box-shadow:0 10px 22px -12px rgba(0,0,0,.45);
+  }
+  .rec-tile .t-name{font-size:15px;font-weight:800;letter-spacing:-.02em}
+  .rec-tile .t-price{font-size:18px;font-weight:800;margin-top:2px;letter-spacing:-.02em}
+  .rec-tile .t-tag{
+    display:none;position:absolute;top:-9px;right:8px;
+    background:#ffe27a;color:#4a3400;font-size:12px;font-weight:800;
+    padding:2px 8px;border-radius:999px;
+  }
+  .rec-tile.is-pick .t-tag{display:block}
+  .rec-tile:not(.is-pick) .t-price{color:#dbe8ff}
+
+  .rec-diff{
+    margin:0 0 14px;padding:10px 12px;border-radius:12px;
+    background:rgba(0,0,0,.18);font-size:14.5px;line-height:1.55;color:#dbe8ff;
+  }
+  .rec-diff strong{color:#ffe27a;font-weight:800}
+  .rec-cta{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    min-height:56px;border-radius:14px;background:#ffe27a;color:#1c2b45;
+    font-size:17.5px;font-weight:800;letter-spacing:-.02em;text-align:center;
+  }
+  .rec-foot{margin:10px 2px 0;font-size:13px;color:#c5d7f8;line-height:1.5}
+
+  /* ---------- 비교표 ---------- */
+  .table-card{padding:0;overflow:hidden}
+  table.compare{width:100%;border-collapse:collapse;font-size:16px}
+  table.compare th,table.compare td{padding:13px 10px;text-align:center;vertical-align:middle;border-bottom:1px solid var(--line)}
+  table.compare thead th{background:var(--blue-50);font-size:16.5px;font-weight:800;color:var(--ink)}
+  table.compare thead th:first-child{font-size:14px;color:var(--muted);font-weight:700;background:#f7faff}
+  table.compare tbody th{font-size:14.5px;font-weight:700;color:var(--muted);background:#f7faff;text-align:left;padding-left:12px}
+  table.compare td{font-weight:700;color:var(--ink);line-height:1.45}
+  table.compare td .big{display:block;font-size:19px;font-weight:800;letter-spacing:-.02em}
+  table.compare td .sub{display:block;font-size:14px;font-weight:600;color:var(--ink-2)}
+  table.compare tbody tr:last-child th,table.compare tbody tr:last-child td{border-bottom:0}
+  .table-cap{margin:10px 2px 0;font-size:13.5px;color:var(--muted);line-height:1.55}
+  .giga-line{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    margin:12px 0 0;background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:12px 14px;font-size:15.5px;font-weight:700;color:var(--ink-2);
+  }
+  .giga-line b{font-size:18px;color:var(--ink);font-weight:800}
+
+  .benefit{
+    margin:18px 0 0;border-radius:20px;padding:20px 16px 18px;
+    background:linear-gradient(135deg,#2a6ce6 0%,#1747a3 100%);
+    color:#fff;box-shadow:0 18px 34px -20px rgba(16,48,100,.75);
+    text-align:center;
+  }
+  .benefit .b-title{font-size:24px;font-weight:800;letter-spacing:-.03em;line-height:1.3;margin:0 0 6px}
+  .benefit .b-line{font-size:15.5px;font-weight:600;color:#dbe8ff;margin:0 0 4px;line-height:1.55}
+  .benefit .b-cap{font-size:13px;color:#bcd2f8;margin:0 0 14px;line-height:1.5}
+  .benefit .btn{background:#fff;color:var(--blue-700);box-shadow:0 10px 22px -14px rgba(0,0,0,.5)}
+
+  figure.compare-fig{margin:18px 0 0}
+  figure.compare-fig img{
+    width:100%;border-radius:18px;border:1px solid var(--line);
+    box-shadow:var(--shadow);background:#fff;
+  }
+  figure.compare-fig figcaption{margin-top:9px;font-size:13.5px;color:var(--muted);text-align:center}
+
+  /* ---------- 체크 3가지 ---------- */
+  .check-list{display:grid;gap:12px}
+  .check-card{display:flex;gap:13px;align-items:flex-start}
+  .check-num{
+    flex:none;width:42px;height:42px;border-radius:13px;
+    background:var(--blue-50);border:1px solid #c6dbff;color:var(--blue-700);
+    display:flex;align-items:center;justify-content:center;
+    font-size:16px;font-weight:800;letter-spacing:-.02em;
+  }
+  .check-card h3{margin:2px 0 5px;font-size:18px;font-weight:800;letter-spacing:-.025em;line-height:1.35}
+  .check-card p{margin:0;font-size:15.5px;color:var(--ink-2);line-height:1.65}
+  .check-card p b{color:var(--ink);font-weight:800}
+  .check-card .src{display:inline-block;margin-top:6px;font-size:12.5px;color:var(--muted)}
+
+  /* ---------- 가전렌탈 ---------- */
+  .vs-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+  .vs-col{border-radius:16px;padding:14px 13px;border:1px solid var(--line);background:#f8fbff}
+  .vs-col h3{margin:0 0 8px;font-size:17.5px;font-weight:800;display:flex;align-items:center;gap:6px}
+  .vs-col ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+  .vs-col li{position:relative;padding-left:14px;font-size:14.5px;line-height:1.5;color:var(--ink-2);font-weight:600}
+  .vs-col li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:#9fb9e5}
+  .vs-col.buy{background:#fff}
+  .vs-col.rent{background:var(--blue-50);border-color:#bfd5fb}
+  .vs-col.rent h3{color:var(--blue-700)}
+  .vs-col.rent li::before{background:var(--blue)}
+
+  .terms-band{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:6px 8px;
+    margin:0 0 14px;padding:12px 10px;border-radius:14px;
+    background:#0f1e33;color:#e6efff;font-size:14.5px;font-weight:700;text-align:center;
+  }
+  .terms-band span{white-space:nowrap}
+  .terms-band .dot{color:#5b86d8}
+
+  .rent-checks{display:grid;gap:9px;margin:0;padding:0;list-style:none}
+  .rent-checks li{display:flex;gap:9px;font-size:15.5px;line-height:1.6;color:var(--ink-2)}
+  .rent-checks .tick{flex:none;color:var(--blue);font-weight:800;margin-top:1px}
+  .rent-checks b{color:var(--ink);font-weight:800}
+
+  .rent-benefit{margin-top:16px}
+  .rent-benefit .b-title{font-size:22px}
+
+  /* ---------- FAQ ---------- */
+  .faq{display:grid;gap:10px}
+  .faq details{
+    background:#fff;border:1px solid var(--line);border-radius:16px;
+    box-shadow:0 10px 26px -22px rgba(16,48,100,.4);
+    overflow:hidden;
+  }
+  .faq summary{
+    list-style:none;cursor:pointer;display:flex;align-items:flex-start;gap:10px;
+    padding:16px 15px;font-size:16.5px;font-weight:800;line-height:1.45;letter-spacing:-.02em;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary .q{flex:none;color:var(--blue);font-weight:800}
+  .faq summary .chev{margin-left:auto;flex:none;color:var(--muted);font-size:18px;transition:transform .16s ease;line-height:1.3}
+  .faq details[open] summary .chev{transform:rotate(180deg)}
+  .faq .a{
+    margin:0;padding:0 15px 16px 15px;font-size:15.5px;line-height:1.7;color:var(--ink-2);
+  }
+  .faq .a b{color:var(--ink);font-weight:800}
+
+  /* ---------- 푸터 ---------- */
+  footer{margin-top:26px;background:#0f1e33;color:#c9d6e8;padding:26px 0 28px;font-size:13.5px;line-height:1.7}
+  footer .disc{
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;
+    padding:14px 14px;color:#e8f0fb;font-size:14px;font-weight:600;line-height:1.65;
+  }
+  footer .disc b{color:#ffe27a;font-weight:800}
+  footer p{margin:12px 0 0}
+  footer .biz{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.13);color:#9fb2cc}
+  footer .biz b{color:#dbe8ff;font-weight:700}
+  footer .top-link{display:inline-block;margin-top:14px;color:#bcd2f8;text-decoration:underline;text-underline-offset:3px}
+
+  /* ---------- 하단 고정 CTA ---------- */
+  .cta-bar{
+    position:fixed;left:0;right:0;bottom:0;z-index:50;
+    padding:10px 12px calc(10px + env(safe-area-inset-bottom)) 12px;
+    background:rgba(255,255,255,.96);
+    border-top:1px solid var(--line);
+    box-shadow:0 -10px 28px -18px rgba(16,48,100,.35);
+    backdrop-filter:blur(8px);
+  }
+  .cta-bar a{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    width:100%;max-width:720px;margin:0 auto;min-height:56px;
+    border-radius:15px;background:linear-gradient(180deg,#2a6ce6 0%,#1a52bd 100%);
+    color:#fff;font-size:17.5px;font-weight:800;letter-spacing:-.02em;
+    box-shadow:0 12px 24px -14px rgba(26,82,189,.8);
+  }
+  .cta-bar a:active{transform:scale(.99)}
+
+  @media (min-width:560px){
+    .hero-btns{grid-template-columns:1fr 1fr}
+    section{padding:34px 0 8px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important;scroll-behavior:auto !important}
+  }
+</style>
+</head>
+<body>
+
+<div class="notice-top" role="note">
+  <div class="wrap"><b>파트너스 활동 안내</b> · 이 콘텐츠는 아정당 파트너스 활동의 일환으로, 링크를 통해 구매가 발생할 경우 파트너스와 구매자 모두에게 일정의 수수료와 리워드가 제공됩니다.</div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">인터넷 · 가전렌탈 선택 가이드</span>
+    <h1>내 집에 맞는<br>인터넷·가전렌탈,<br><span class="em">30초 비교</span></h1>
+    <p class="hero-desc">100메가·500메가 요금과 속도 차이, 설치 전에 꼭 봐야 할 3가지, 가전렌탈 조건까지 한 페이지에서 정리했습니다.</p>
+    <div class="hero-btns">
+      <a class="btn btn-primary" href="https://partners.apps.ajd.co.kr/lead/internet?partnerId=GNO8FYHH" target="_blank" rel="noopener">인터넷 요금·혜택 확인 <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn btn-secondary" href="https://partners.apps.ajd.co.kr/lead/rental?partnerId=GNO8FYHH" target="_blank" rel="noopener">가전렌탈 조건 확인 <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+    <p class="hero-note">아래 요금과 혜택은 공식 안내 기준이며, 결합·약정·카드 조건에 따라 실제 금액은 달라질 수 있습니다.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 1. 3초 맞춤 추천 -->
+  <section id="recommend" aria-labelledby="rec-title">
+    <p class="sec-kicker">3초 맞춤 추천</p>
+    <h2 id="rec-title">두 가지만 눌러 보세요</h2>
+    <p class="sec-sub">가구 수와 주로 쓰는 용도를 고르면 맞는 속도를 바로 알려드려요.</p>
+
+    <div class="card quiz-card">
+      <div class="q-group">
+        <p class="q-label" id="q1-label"><span class="q-num" aria-hidden="true">1</span>가구 수</p>
+        <div class="q-opts" role="group" aria-labelledby="q1-label">
+          <button type="button" class="opt" data-household="small" aria-pressed="true">1~2인</button>
+          <button type="button" class="opt" data-household="large" aria-pressed="false">3~4인 이상</button>
+        </div>
+      </div>
+      <div class="q-group">
+        <p class="q-label" id="q2-label"><span class="q-num" aria-hidden="true">2</span>주로 쓰는 용도</p>
+        <div class="q-opts" role="group" aria-labelledby="q2-label">
+          <button type="button" class="opt" data-usage="video" aria-pressed="true">영상·웹서핑</button>
+          <button type="button" class="opt" data-usage="game" aria-pressed="false">게임·대용량 파일</button>
+        </div>
+      </div>
+
+      <div class="rec-result" aria-live="polite">
+        <p class="rec-kicker">내 조건에 맞는 추천 요금제</p>
+        <p class="rec-main"><span class="rec-speed" id="recSpeed">100메가</span><span class="rec-price" id="recPrice">월 22,000원</span></p>
+        <p class="rec-reason" id="recReason">1~2인 가구, 유튜브·넷플릭스 같은 영상 시청은 공식 추천 환경이 100메가예요. 웹서핑·영상 시청·쇼핑에서는 약 1초 차이 수준이에요.</p>
+
+        <div class="rec-tiles">
+          <div class="rec-tile is-pick" id="tile100">
+            <span class="t-tag">추천</span>
+            <div class="t-name">100메가</div>
+            <div class="t-price">월 22,000원</div>
+          </div>
+          <div class="rec-tile" id="tile500">
+            <span class="t-tag">추천</span>
+            <div class="t-name">500메가</div>
+            <div class="t-price">월 33,000원</div>
+          </div>
+        </div>
+
+        <p class="rec-diff">3년(36개월) 요금 차이 · 월 11,000원 × 36개월 = <strong>396,000원</strong> (공식 월 요금으로 단순 계산)</p>
+
+        <a class="rec-cta" id="recCta" href="https://partners.apps.ajd.co.kr/lead/internet?partnerId=GNO8FYHH" target="_blank" rel="noopener"><span id="recCtaText">100메가 추천 · 혜택 확인하기</span> <span aria-hidden="true">→</span></a>
+        <p class="rec-foot">요금은 공식 안내 기준(100메가 22,000원 / 500메가 33,000원)이며 실제 요금은 결합·약정 조건에 따라 달라질 수 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 공식 요금·속도 비교 -->
+  <section id="compare" aria-labelledby="cmp-title">
+    <p class="sec-kicker">공식 안내 기준</p>
+    <h2 id="cmp-title">100메가 vs 500메가 요금·속도 비교</h2>
+    <p class="sec-sub">같은 통신 요금이라도 속도와 용도에 따라 고르는 기준이 달라집니다.</p>
+
+    <div class="card table-card">
+      <table class="compare">
+        <thead>
+          <tr>
+            <th scope="col">구분</th>
+            <th scope="col">100메가</th>
+            <th scope="col">500메가</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">월 요금</th>
+            <td><span class="big">22,000원</span><span class="sub">공식 안내 기준</span></td>
+            <td><span class="big">33,000원</span><span class="sub">공식 안내 기준</span></td>
+          </tr>
+          <tr>
+            <th scope="row">10GB 영상<br>다운로드</th>
+            <td>약 17분</td>
+            <td>약 9분</td>
+          </tr>
+          <tr>
+            <th scope="row">추천 환경</th>
+            <td>1~2인 가구<br>영상 시청</td>
+            <td>3~4인 가구<br>온라인 게임·파일 다운로드</td>
+          </tr>
+          <tr>
+            <th scope="row">웹서핑·영상 시청·<br>쇼핑 체감</th>
+            <td colspan="2">약 1초 차이</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="giga-line"><span>1기가 요금</span><b>월 38,500원</b></div>
+    <p class="table-cap">공식 FAQ 안내 수치(2026년 12월 확인). 요금은 통신 요금제 공식 안내 기준이며 실제 요금은 결합·약정 조건에 따라 달라질 수 있습니다.</p>
+
+    <div class="benefit">
+      <p class="b-title">추천 고객 전용 최대 51만원 지원</p>
+      <p class="b-line">아정당 지원금 최대 49만원 + 파트너 링크 추가 지원금 2만원</p>
+      <p class="b-cap">인터넷+가전렌탈 함께 신청 시 최대 82만원 · 공식 안내 기준이며 조건에 따라 달라질 수 있습니다.</p>
+      <a class="btn" href="https://partners.apps.ajd.co.kr/lead/internet?partnerId=GNO8FYHH" target="_blank" rel="noopener">인터넷 요금·혜택 확인 <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+
+    <figure class="compare-fig">
+      <img src="assets/internet_compare_card.png" alt="100메가와 500메가 인터넷 선택 기준 비교 인포그래픽 — 100메가 월 22,000원, 500메가 월 33,000원, 추천 링크로 상담 시 최대 51만원 지원" width="895" height="1120" loading="lazy" decoding="async">
+      <figcaption>100메가 vs 500메가 인터넷 선택 기준 · 공식 안내 기준(조건에 따라 달라질 수 있음)</figcaption>
+    </figure>
+  </section>
+
+  <!-- 3. 설치·약정 전 꼭 체크할 3가지 -->
+  <section id="check3" aria-labelledby="chk-title">
+    <p class="sec-kicker">설치 전 체크리스트</p>
+    <h2 id="chk-title">설치·약정 전 꼭 체크할 3가지</h2>
+    <p class="sec-sub">가입하기 전에 이 세 가지만 확인하면 놓치는 금액을 줄일 수 있어요.</p>
+
+    <div class="check-list">
+      <div class="card check-card">
+        <span class="check-num" aria-hidden="true">01</span>
+        <div>
+          <h3>설치비는 평일·주말 요금이 달라요</h3>
+          <p>인터넷 단독 설치비는 <b>평일 36,000~36,300원</b>, <b>주말 45,000~45,375원</b>이에요. 인터넷+TV 함께 설치하면 평일 56,100~56,200원, 주말 70,125~71,250원이에요.</p>
+          <span class="src">공식 FAQ 기준 · 통신 요금제에 따라 다름</span>
+        </div>
+      </div>
+
+      <div class="card check-card">
+        <span class="check-num" aria-hidden="true">02</span>
+        <div>
+          <h3>약정 만료일과 위약금을 먼저 확인하세요</h3>
+          <p>기존 약정이 남아 있는데 갈아타면 <b>위약금이 발생할 수 있어요.</b> 새로 신청하기 전에 기존 통신사에 <b>약정 만료일과 예상 위약금</b>을 확인해 두고, 남은 약정 기간과 받을 수 있는 혜택을 비교해 보세요.</p>
+          <span class="src">약정 기간·요금 조건에 따라 위약금은 달라질 수 있음</span>
+        </div>
+      </div>
+
+      <div class="card check-card">
+        <span class="check-num" aria-hidden="true">03</span>
+        <div>
+          <h3>15시 이전 설치 + 당일 요청이면 당일 입금</h3>
+          <p>사은품은 설치 후 <b>요청 절차(유튜브 댓글 또는 1833-3504 전화)</b>를 거쳐 지급돼요. <b>15시 이전에 설치를 마치고 당일 요청</b>하면 당일 입금이 가능하며, 요청이 없으면 당일 입금이 어려울 수 있어요.</p>
+          <span class="src">공식 FAQ 기준</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 가전렌탈 구매 vs 렌탈 -->
+  <section id="rental" aria-labelledby="rent-title">
+    <p class="sec-kicker">가전렌탈 체크리스트</p>
+    <h2 id="rent-title">가전렌탈, 구매 vs 렌탈 비교</h2>
+    <p class="sec-sub">정수기·공기청정기·비데 같은 생활 가전을 살지, 렌탈할지 고를 때 확인할 기준이에요.</p>
+
+    <div class="card">
+      <div class="vs-grid">
+        <div class="vs-col buy">
+          <h3>구매</h3>
+          <ul>
+            <li>초기 목돈이 필요해요</li>
+            <li>소유권이 내게 있어요</li>
+            <li>관리·수리는 직접 맡아요</li>
+          </ul>
+        </div>
+        <div class="vs-col rent">
+          <h3>렌탈</h3>
+          <ul>
+            <li>초기 비용 부담이 적어요</li>
+            <li>매달 렌탈료를 내요</li>
+            <li>설치·A/S는 본사에서 진행해요</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="terms-band" aria-label="가전렌탈 확인 항목">
+        <span>월 요금 비교</span><span class="dot" aria-hidden="true">·</span>
+        <span>제휴 카드 조건</span><span class="dot" aria-hidden="true">·</span>
+        <span>해지 위약금 기준</span>
+      </div>
+
+      <ul class="rent-checks">
+        <li><span class="tick" aria-hidden="true">✓</span><span><b>월 요금은 본사에서 정한 금액</b>이라 어디서 신청해도 같아요. 품질·설치·A/S도 본사에서 진행해요.</span></li>
+        <li><span class="tick" aria-hidden="true">✓</span><span><b>약정 안에 해지하면 위약금</b>이 생겨요. 남은 렌탈료의 10% + 면제받은 등록비·설치비가 기준이며 브랜드마다 달라요.</span></li>
+        <li><span class="tick" aria-hidden="true">✓</span><span><b>3년 약정 후 소유권 이전 전에 해지</b>하면 위약금은 없지만, 철거비용이 발생할 수 있어요.</span></li>
+        <li><span class="tick" aria-hidden="true">✓</span><span><b>제휴 카드 조건</b>에 따라 월 요금이 크게 달라질 수 있으니 카드 할인 조건을 꼭 확인하세요.</span></li>
+      </ul>
+    </div>
+
+    <div class="benefit rent-benefit">
+      <p class="b-title">추천 고객 전용 가전렌탈 최대 31만원 지원</p>
+      <p class="b-line">아정당 지원금 최대 30만원 + 파트너 링크 추가 지원금 1만원</p>
+      <p class="b-cap">공식 안내 기준이며 조건에 따라 달라질 수 있습니다 · 66종 생활 가전 비교 · 연중무휴 24시간(365일) 상담</p>
+      <a class="btn" href="https://partners.apps.ajd.co.kr/lead/rental?partnerId=GNO8FYHH" target="_blank" rel="noopener">가전렌탈 조건 확인 <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <!-- 5. FAQ -->
+  <section id="faq" aria-labelledby="faq-title">
+    <p class="sec-kicker">자주 묻는 질문</p>
+    <h2 id="faq-title">FAQ</h2>
+    <p class="sec-sub">가장 많이 궁금해하시는 것만 골라 담았어요.</p>
+
+    <div class="faq">
+      <details>
+        <summary><span class="q">Q.</span><span>인터넷 요금은 정말 월 22,000원인가요?</span><span class="chev" aria-hidden="true">▾</span></summary>
+        <p class="a">100메가의 <b>공식 안내 기준 월 요금은 22,000원</b>입니다. 500메가는 월 33,000원, 1기가는 월 38,500원이에요. 실제 요금은 통신사 결합·약정 조건에 따라 달라질 수 있습니다.</p>
+      </details>
+      <details>
+        <summary><span class="q">Q.</span><span>100메가와 500메가는 체감 차이가 큰가요?</span><span class="chev" aria-hidden="true">▾</span></summary>
+        <p class="a">공식 FAQ 기준으로 <b>10GB 영상 다운로드에 100메가는 약 17분, 500메가는 약 9분</b>이 걸립니다. 반면 웹서핑·영상 시청·쇼핑에서는 <b>약 1초 차이</b>입니다. 게임이나 대용량 파일을 자주 받는다면 500메가가 유리해요.</p>
+      </details>
+      <details>
+        <summary><span class="q">Q.</span><span>추천 링크로 신청하면 혜택이 달라지나요?</span><span class="chev" aria-hidden="true">▾</span></summary>
+        <p class="a">공식 안내 기준으로 <b>추천 고객 전용 최대 51만원 지원</b>(아정당 지원금 최대 49만원 + 파트너 링크 추가 지원금 2만원) 안내를 받을 수 있어요. 사은품은 설치 후 요청 절차를 거쳐 지급되며, <b>15시 이전 설치와 당일 요청</b>이 확인되면 당일 입금이 가능합니다. 금액은 공식 안내 기준이며 조건에 따라 달라질 수 있습니다.</p>
+      </details>
+      <details>
+        <summary><span class="q">Q.</span><span>가전렌탈을 중간에 해지하면 위약금이 있나요?</span><span class="chev" aria-hidden="true">▾</span></summary>
+        <p class="a">공식 FAQ 기준으로 약정 내 해지 위약금은 <b>남은 렌탈료의 10% + 면제받은 등록비·설치비</b>입니다(브랜드마다 다름). <b>3년 약정 후 소유권 이전 전에 해지</b>하면 위약금은 없지만 철거비용이 발생할 수 있어요.</p>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="disc">
+      <b>파트너스 활동 안내</b><br>
+      이 콘텐츠는 아정당 파트너스 활동의 일환으로, 링크를 통해 구매가 발생할 경우 파트너스와 구매자 모두에게 일정의 수수료와 리워드가 제공됩니다.
+    </div>
+    <p>본 페이지는 정보 비교 안내용이며 실제 상담·가입·결제는 연결된 공식 신청 페이지에서 진행됩니다. 본 페이지는 아정당 공식 사이트가 아니며, 직원·공식 대리인이 아닌 파트너가 운영합니다.</p>
+    <p>페이지의 요금·혜택 수치는 공식 안내 기준(2026년 12월 확인)이며, 통신사·약정·결합·제휴 카드 조건에 따라 실제 금액은 달라질 수 있습니다.</p>
+    <div class="biz">
+      <b>다온컴퍼니</b> · 대표 안종호 · 사업자등록번호 872-21-02392
+    </div>
+    <a class="top-link" href="#recommend">맨 위로 돌아가기 ↑</a>
+  </div>
+</footer>
+
+<div class="cta-bar" role="complementary" aria-label="인터넷 혜택 바로가기">
+  <a href="https://partners.apps.ajd.co.kr/lead/internet?partnerId=GNO8FYHH" target="_blank" rel="noopener">내 조건에 맞는 인터넷 혜택 보기 <span aria-hidden="true">→</span></a>
+</div>
+
+<script>
+(function(){
+  var state = { household: 'small', usage: 'video' };
+
+  var speedEl   = document.getElementById('recSpeed');
+  var priceEl   = document.getElementById('recPrice');
+  var reasonEl  = document.getElementById('recReason');
+  var ctaTextEl = document.getElementById('recCtaText');
+  var tile100   = document.getElementById('tile100');
+  var tile500   = document.getElementById('tile500');
+
+  var COPY = {
+    '100': {
+      speed: '100메가',
+      price: '월 22,000원',
+      cta: '100메가 추천 · 혜택 확인하기'
+    },
+    '500': {
+      speed: '500메가',
+      price: '월 33,000원',
+      cta: '500메가 추천 · 혜택 확인하기'
+    }
+  };
+
+  var REASONS = {
+    'small|video': '1~2인 가구, 유튜브·넷플릭스 같은 영상 시청은 공식 추천 환경이 100메가예요. 웹서핑·영상 시청·쇼핑에서는 약 1초 차이 수준이에요.',
+    'small|game': '1~2인이어도 온라인 게임과 대용량 파일 다운로드를 즐긴다면 500메가가 여유로워요. 10GB 영상 다운로드도 약 9분이면 끝나요.',
+    'large|video': '3~4인 가구는 공식 FAQ의 500메가 추천 환경에 해당해요. 여러 기기를 함께 쓰는 집이라면 500메가를 추천해요.',
+    'large|game': '3~4인 가구이면서 온라인 게임·대용량 파일을 자주 쓴다면 공식 추천 환경에 딱 맞는 500메가예요.'
+  };
+
+  function recommend(){
+    // 공식 FAQ 기준: 100메가 = 1~2인 가구·영상 시청 / 500메가 = 3~4인 가구·온라인 게임·파일 다운로드
+    return (state.household === 'large' || state.usage === 'game') ? '500' : '100';
+  }
+
+  function render(){
+    var pick = recommend();
+    var copy = COPY[pick];
+
+    speedEl.textContent = copy.speed;
+    priceEl.textContent = copy.price;
+    ctaTextEl.textContent = copy.cta;
+    reasonEl.textContent = REASONS[state.household + '|' + state.usage];
+
+    tile100.classList.toggle('is-pick', pick === '100');
+    tile500.classList.toggle('is-pick', pick === '500');
+  }
+
+  function bindGroup(attr){
+    var btns = document.querySelectorAll('.opt[data-' + attr + ']');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener('click', function(){
+        state[attr] = this.getAttribute('data-' + attr);
+        for (var j = 0; j < btns.length; j++) {
+          btns[j].setAttribute('aria-pressed', btns[j] === this ? 'true' : 'false');
+        }
+        render();
+      });
+    }
+  }
+
+  bindGroup('household');
+  bindGroup('usage');
+  render();
+})();
+</script>
+</body>
+</html>
