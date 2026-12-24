@@ -1246,6 +1246,14 @@ h2.sec-title{
 }
 .order-refund a{display:inline-block;margin-top:3px;color:var(--gold-bright);font-weight:700;text-decoration:underline;text-underline-offset:2px}
 .order-refund a:hover{color:#fff6e3}
+.order-easypay{
+  display:flex;align-items:flex-start;gap:9px;margin:0;padding:11px 13px;
+  font-size:14px;line-height:1.72;font-weight:600;color:#f6ead6;letter-spacing:-.01em;
+  border-radius:11px;border:1px solid rgba(233,201,131,.34);
+  background:linear-gradient(160deg,rgba(233,201,131,.14),rgba(233,201,131,.05));
+}
+.order-easypay .ep-ico{flex:0 0 auto;font-size:16px;line-height:1.55}
+.order-easypay b{color:var(--gold-bright);font-weight:800}
 /* 상대방(궁합 대상) 정보 블록 */
 .partner-wrap{
   display:grid;gap:11px;padding:13px 13px 14px;
@@ -2388,6 +2396,7 @@ h2.sec-title{
         <p class="consent-detail">입력한 이름·성별·생년월일·출생시간·휴대폰 번호·상담 내용(궁합 상품은 상대방 정보)은 사주 리포트 생성·발송 목적으로 이용되며, <a href="#privacy" data-legal="privacy">개인정보처리방침</a>에 따라 처리됩니다.</p>
       </div>
       <p class="order-refund">리포트 제작·발송 전에는 결제 취소 및 <b>100% 전액 환불</b>이 가능합니다. 리포트 발송 완료 후에는 주문자 맞춤형 디지털 콘텐츠로서 단순 변심에 의한 청약철회가 제한됩니다. <a href="#refund-policy" data-legal="refund">환불·취소 규정 보기</a></p>
+      <p class="order-easypay"><span class="ep-ico" aria-hidden="true">💡</span><span>카드 인증이 번거로우시면 페이앱 결제창에서 <b>토스페이·카카오페이</b> 간편결제를 선택해 보세요. 더 빠르게 결제할 수 있어요.</span></p>
       <button class="btn btn-gold" style="border-radius:11px;margin-top:2px" type="submit">신청서 작성하고 결제하기 ✦</button>
       <button class="btn btn-wine" id="payLinkBtn" style="border-radius:11px;display:none" type="button">카드 / 간편결제 페이지로 이동</button>
     </form>
