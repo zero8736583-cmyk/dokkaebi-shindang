@@ -2322,8 +2322,9 @@ h2.sec-title{
       <b>🔒 현재 서비스 점검 중으로 유료 결제가 일시 중단되었습니다.</b>
       <span>무료 오늘의 운세는 정상 이용하실 수 있습니다. 유료 결제는 점검 후 다시 열립니다.</span>
     </div>
+    <button class="btn btn-gold" id="payPausedBtn" style="border-radius:11px;margin-top:2px;width:100%" type="button" disabled aria-disabled="true">결제 일시 중단</button>
 
-    <form class="order-form" id="orderForm" novalidate>
+    <form class="order-form" id="orderForm" novalidate style="display:none">
       <div>
         <label for="ordName">신청자 이름 <span class="req">*</span></label>
         <input id="ordName" placeholder="예: 홍길동" autocomplete="name" required/>
@@ -2419,7 +2420,6 @@ h2.sec-title{
         <p class="consent-detail">입력한 이름·성별·생년월일·출생시간·휴대폰 번호·상담 내용(궁합 상품은 상대방 정보)은 사주 리포트 생성·발송 목적으로 이용되며, <a href="#privacy" data-legal="privacy">개인정보처리방침</a>에 따라 처리됩니다.</p>
       </div>
       <p class="order-refund">리포트 제작·발송 전에는 결제 취소 및 <b>100% 전액 환불</b>이 가능합니다. 리포트 발송 완료 후에는 주문자 맞춤형 디지털 콘텐츠로서 단순 변심에 의한 청약철회가 제한됩니다. <a href="#refund-policy" data-legal="refund">환불·취소 규정 보기</a></p>
-      <button class="btn btn-gold" id="payPausedBtn" style="border-radius:11px;margin-top:2px" type="button" disabled aria-disabled="true">결제 일시 중단</button>
     </form>
 
     <div class="order-done" id="orderDoneBox"></div>
@@ -3479,6 +3479,15 @@ const payLinkBtn = $('#payLinkBtn');
 let currentProduct = { name: '', price: 0, old: 0 };
 let lastFocused = null;
 
+/* 유료 결제 일시 중단 상태를 UI에 반영 (재개 시 SHOP_CONFIG.checkoutPaused=false면 안내·중단 버튼이 숨고 신청서가 되살아난다) */
+(function syncCheckoutPausedUI() {
+  const paused = !!SHOP_CONFIG.checkoutPaused;
+  const note = $('#payPausedNote');
+  const pausedBtn = $('#payPausedBtn');
+  if (note) note.style.display = paused ? '' : 'none';
+  if (pausedBtn) pausedBtn.style.display = paused ? '' : 'none';
+})();
+
 function setModalOpen(open) {
   if (!modal) return;
   modal.classList.toggle('is-open', open);
@@ -3486,7 +3495,7 @@ function setModalOpen(open) {
   document.body.style.overflow = open ? 'hidden' : '';
   if (open) {
     lastFocused = document.activeElement;
-    setTimeout(() => { const f = $('#ordName'); if (f) f.focus({ preventScroll: true }); }, 120);
+    setTimeout(() => { const f = $('#ordName'); if (f && f.offsetParent) f.focus({ preventScroll: true }); }, 120);
   } else if (lastFocused && typeof lastFocused.focus === 'function') {
     lastFocused.focus({ preventScroll: true });
   }
@@ -3687,7 +3696,7 @@ function openOrderModal(productName, price, oldPrice) {
 
   orderDoneBox.classList.remove('is-open');
   orderDoneBox.innerHTML = '';
-  orderForm.style.display = 'grid';
+  orderForm.style.display = SHOP_CONFIG.checkoutPaused ? 'none' : 'grid';
   setModalOpen(true);
 }
 
@@ -3775,7 +3784,7 @@ function showOrderFallback(message, summaryText) {
   if (payUrl) $('#fallbackPayBtn').addEventListener('click', () => window.open(payUrl, '_blank', 'noopener'));
   $('#retryOrderBtn').addEventListener('click', () => {
     orderDoneBox.classList.remove('is-open'); orderDoneBox.innerHTML = '';
-    orderForm.style.display = 'grid';
+    orderForm.style.display = SHOP_CONFIG.checkoutPaused ? 'none' : 'grid';
   });
   $('#recopyBtn').addEventListener('click', async () => {
     const ok = await copyText(summaryText);
