@@ -2420,6 +2420,8 @@ h2.sec-title{
         <p class="consent-detail">입력한 이름·성별·생년월일·출생시간·휴대폰 번호·상담 내용(궁합 상품은 상대방 정보)은 사주 리포트 생성·발송 목적으로 이용되며, <a href="#privacy" data-legal="privacy">개인정보처리방침</a>에 따라 처리됩니다.</p>
       </div>
       <p class="order-refund">리포트 제작·발송 전에는 결제 취소 및 <b>100% 전액 환불</b>이 가능합니다. 리포트 발송 완료 후에는 주문자 맞춤형 디지털 콘텐츠로서 단순 변심에 의한 청약철회가 제한됩니다. <a href="#refund-policy" data-legal="refund">환불·취소 규정 보기</a></p>
+      <!-- 유료 결제 일시 중단 중에는 #orderForm 자체가 display:none으로 숨겨져 이 버튼은 노출되지 않는다. 재개 시 SHOP_CONFIG.checkoutPaused=false만 바꾸면 된다. -->
+      <button class="btn btn-gold" style="border-radius:11px;margin-top:2px" type="submit">신청서 작성하고 결제하기 ✦</button>
     </form>
 
     <div class="order-done" id="orderDoneBox"></div>
