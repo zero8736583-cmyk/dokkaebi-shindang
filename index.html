@@ -108,6 +108,23 @@ a{color:inherit}
 .topbar b{color:#ffe6b6}
 .topbar .dot{opacity:.55;margin:0 8px}
 
+/* ---------- 유료 결제 일시 중단 안내 바 ---------- */
+.pay-paused-bar{
+  position:relative;z-index:31;
+  background:linear-gradient(90deg,#1c1208,#3b2a10 50%,#1c1208);
+  border-bottom:1px solid rgba(255,215,110,.5);
+  text-align:center;font-size:13px;font-weight:700;letter-spacing:.01em;color:#ffe6b6;
+  padding:7px 12px;line-height:1.45;
+}
+.pay-paused-note{
+  margin:4px 0 14px;padding:12px 14px;border-radius:12px;
+  border:1px solid rgba(255,215,110,.5);background:rgba(255,215,110,.08);
+  color:#ffe6b6;font-size:13.5px;line-height:1.55;text-align:left;
+}
+.pay-paused-note b{display:block;font-size:14.5px;color:#FFD700;margin-bottom:4px}
+.pay-paused-note span{display:block;color:#f0e4d7;font-weight:500}
+.btn:disabled,.btn[disabled]{opacity:.55;filter:grayscale(.35);cursor:not-allowed;box-shadow:none}
+
 /* ---------- 헤더 ---------- */
 .site-header{
   position:sticky;top:0;z-index:40;
@@ -1544,6 +1561,7 @@ h2.sec-title{
 <div class="topbar">
   <b>✦ 내 사주에 숨은 전생의 기운</b><span class="dot">·</span>오늘의 운세부터 무료로 확인하세요
 </div>
+<div class="pay-paused-bar" role="status">🔒 현재 유료 사주 리포트 결제는 일시 중단 중입니다 (무료 오늘의 운세는 이용 가능)</div>
 
 <header class="site-header" id="siteHeader">
   <div class="container nav">
@@ -2300,6 +2318,11 @@ h2.sec-title{
     </div>
     <ul class="modal-list" id="modalBullets"></ul>
 
+    <div class="pay-paused-note" id="payPausedNote" role="status">
+      <b>🔒 현재 서비스 점검 중으로 유료 결제가 일시 중단되었습니다.</b>
+      <span>무료 오늘의 운세는 정상 이용하실 수 있습니다. 유료 결제는 점검 후 다시 열립니다.</span>
+    </div>
+
     <form class="order-form" id="orderForm" novalidate>
       <div>
         <label for="ordName">신청자 이름 <span class="req">*</span></label>
@@ -2396,9 +2419,7 @@ h2.sec-title{
         <p class="consent-detail">입력한 이름·성별·생년월일·출생시간·휴대폰 번호·상담 내용(궁합 상품은 상대방 정보)은 사주 리포트 생성·발송 목적으로 이용되며, <a href="#privacy" data-legal="privacy">개인정보처리방침</a>에 따라 처리됩니다.</p>
       </div>
       <p class="order-refund">리포트 제작·발송 전에는 결제 취소 및 <b>100% 전액 환불</b>이 가능합니다. 리포트 발송 완료 후에는 주문자 맞춤형 디지털 콘텐츠로서 단순 변심에 의한 청약철회가 제한됩니다. <a href="#refund-policy" data-legal="refund">환불·취소 규정 보기</a></p>
-      <p class="order-easypay"><span class="ep-ico" aria-hidden="true">💡</span><span>카드 인증이 번거로우시면 페이앱 결제창에서 <b>토스페이·카카오페이</b> 간편결제로 더 빠르게 결제할 수 있어요.</span></p>
-      <button class="btn btn-gold" style="border-radius:11px;margin-top:2px" type="submit">신청서 작성하고 결제하기 ✦</button>
-      <button class="btn btn-wine" id="payLinkBtn" style="border-radius:11px;display:none" type="button">카드 / 간편결제 페이지로 이동</button>
+      <button class="btn btn-gold" id="payPausedBtn" style="border-radius:11px;margin-top:2px" type="button" disabled aria-disabled="true">결제 일시 중단</button>
     </form>
 
     <div class="order-done" id="orderDoneBox"></div>
@@ -2717,6 +2738,7 @@ const SHOP_CONFIG = {
   brandName: '도깨비신당',
   paymentUrl: 'https://www.payapp.kr/L/z4qg88',  // 기본 결제 링크(페이앱) — 상품별 payUrl이 있으면 그쪽이 우선(비상용)
   apiBase: 'https://dokkaebi-shindang-api.vercel.app',  // 만세력·AI 리포트 백엔드 API
+  checkoutPaused: true,  // 2026-12-27 유료 결제 일시 중단(운영 중단) — true인 동안 신청서 제출·페이앱 이동을 모두 막는다
 };
 
 /* 상품 정보 — 카드의 가격·혜택 문구와 모달 내용을 한 곳에서 관리합니다. */
@@ -3606,7 +3628,7 @@ function openOrderModal(productName, price, oldPrice) {
   const info = PRODUCTS[productName] || { price: Number(price) || 0, old: Number(oldPrice) || 0, bullets: [] };
   const finalPrice = Number(price) || info.price;
   const finalOld = Number(oldPrice) || info.old || 0;
-  const targetPayUrl = info.payUrl || SHOP_CONFIG.paymentUrl || '';
+  const targetPayUrl = SHOP_CONFIG.checkoutPaused ? '' : (info.payUrl || SHOP_CONFIG.paymentUrl || '');
   currentProduct = { name: productName, price: finalPrice, old: finalOld, payUrl: targetPayUrl };
 
   $('#modalTitle').textContent = productName;
@@ -3736,7 +3758,7 @@ function normalizePhoneClient(v) {
 
 function showOrderFallback(message, summaryText) {
   orderForm.style.display = 'none';
-  const payUrl = (currentProduct && currentProduct.payUrl) || SHOP_CONFIG.paymentUrl || '';
+  const payUrl = SHOP_CONFIG.checkoutPaused ? '' : ((currentProduct && currentProduct.payUrl) || SHOP_CONFIG.paymentUrl || '');
   orderDoneBox.innerHTML = `
     <div class="done-box">
       <b>⚠️ 자동 결제 연결이 잠시 막혀 있습니다</b>
@@ -3787,7 +3809,12 @@ function showOrderReady(result, summaryText, copied) {
     </div>`;
   orderDoneBox.classList.add('is-open');
   try { localStorage.setItem('dk_last_report', JSON.stringify({ orderId: result.orderId, viewUrl: result.viewUrl, productName: result.productName, at: Date.now() })); } catch (_) {}
-  $('#donePayBtn').addEventListener('click', () => { window.location.href = result.payUrl; });
+  if (SHOP_CONFIG.checkoutPaused) {
+    $('#donePayBtn').disabled = true;
+    $('#donePayBtn').textContent = '결제 일시 중단';
+  } else {
+    $('#donePayBtn').addEventListener('click', () => { window.location.href = result.payUrl; });
+  }
   $('#openReportBtn').addEventListener('click', () => window.open(result.viewUrl, '_blank', 'noopener'));
   $('#copyReportLinkBtn').addEventListener('click', async () => {
     const ok = await copyText(result.viewUrl);
@@ -3803,6 +3830,10 @@ function showOrderReady(result, summaryText, copied) {
 if (orderForm) {
   orderForm.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (SHOP_CONFIG.checkoutPaused) {
+      showToast('현재 서비스 점검 중으로 유료 결제가 일시 중단되었습니다.');
+      return;
+    }
     if (orderSubmitting) return;
     const ordConsent = $('#ordConsent');
     if (ordConsent && !ordConsent.checked) {
