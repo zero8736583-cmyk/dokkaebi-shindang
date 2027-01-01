@@ -695,6 +695,19 @@ main,.site-footer{position:relative;z-index:1}
   border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:700;
 }
 .interest-chip.is-on{background:var(--gold);color:var(--gold-text);border-color:transparent}
+.blood-type{display:flex;flex-direction:column;gap:7px}
+.blood-head{display:flex;align-items:center;gap:2px;font-size:14.5px;font-weight:800;color:var(--moon)}
+.blood-head .opt{font-weight:600;color:var(--muted-2);font-size:13px}
+.blood-chips{display:flex;flex-wrap:wrap;gap:7px}
+.blood-chip{
+  background:rgba(255,255,255,.07);border:1px solid var(--line-soft);color:var(--moon-dim);
+  border-radius:999px;padding:8px 15px;font-size:14px;font-weight:800;min-width:50px;text-align:center;
+  transition:background .2s,color .2s,border-color .2s;line-height:1.2;
+}
+.blood-chip.is-on{background:var(--gold);color:var(--gold-text);border-color:transparent}
+.pay-paused-note .blood-type{margin:11px 0 2px;padding:10px 12px 11px;border-radius:12px;background:rgba(6,10,32,.42);border:1px solid var(--line-soft)}
+.pay-paused-note .blood-head{font-size:13.5px}
+.pay-paused-note .blood-chip{padding:7px 13px;font-size:13.5px;min-width:46px}
 .interest-help{display:flex;justify-content:space-between;gap:10px;margin:0;font-size:12.5px;color:var(--muted-2);line-height:1.5}
 .interest-count{white-space:nowrap;font-weight:700}
 .order-refund{font-size:12.5px;color:var(--muted);line-height:1.65;margin:0;background:rgba(255,255,255,.05);border-radius:12px;padding:10px 12px}
@@ -1641,6 +1654,16 @@ main,.site-footer{position:relative;z-index:1}
     <div class="pay-paused-note" id="payPausedNote" role="status">
       <b>☾ 지금은 유료 결제 오픈 준비 중이에요</b>
       <span>무료 오늘의 운세는 바로 볼 수 있어요. 이 사주를 먼저 받아보고 싶다면 문자로 신청해 주세요 — 오픈되는 대로 순서대로 안내드려요.</span>
+      <div class="blood-type" id="pausedBloodType">
+        <div class="blood-head">혈액형 <small class="opt">(선택)</small></div>
+        <div class="blood-chips" data-blood-group="main" role="group" aria-label="혈액형 선택 (선택)">
+          <button type="button" class="blood-chip" data-blood="A" aria-pressed="false">A형</button>
+          <button type="button" class="blood-chip" data-blood="B" aria-pressed="false">B형</button>
+          <button type="button" class="blood-chip" data-blood="O" aria-pressed="false">O형</button>
+          <button type="button" class="blood-chip" data-blood="AB" aria-pressed="false">AB형</button>
+          <button type="button" class="blood-chip" data-blood="모름" aria-pressed="false">모름</button>
+        </div>
+      </div>
       <a class="btn btn-ghost btn-sm pay-sms-btn" id="paySmsBtn" href="sms:01025826583?body=%5B%EB%8B%AC%EB%B9%9B%EC%84%9C%EB%8B%B9%20%EC%8B%A0%EC%B2%AD%5D%20">문자로 먼저 신청하기</a>
     </div>
     <button class="btn btn-gold btn-block" id="payPausedBtn" type="button" disabled aria-disabled="true">결제 오픈 준비 중</button>
@@ -1682,6 +1705,16 @@ main,.site-footer{position:relative;z-index:1}
         <input id="ordBirthTime" type="time" value="12:00"/>
         <label class="checkline" for="ordTimeUnknown" style="margin-top:4px"><input id="ordTimeUnknown" type="checkbox"/>태어난 시간을 모릅니다</label>
       </div>
+      <div class="blood-type" id="ordBloodType">
+        <div class="blood-head"><span class="blood-label">혈액형 <span class="opt">(선택)</span></span></div>
+        <div class="blood-chips" data-blood-group="main" role="group" aria-label="혈액형 선택 (선택)">
+          <button type="button" class="blood-chip" data-blood="A" aria-pressed="false">A형</button>
+          <button type="button" class="blood-chip" data-blood="B" aria-pressed="false">B형</button>
+          <button type="button" class="blood-chip" data-blood="O" aria-pressed="false">O형</button>
+          <button type="button" class="blood-chip" data-blood="AB" aria-pressed="false">AB형</button>
+          <button type="button" class="blood-chip" data-blood="모름" aria-pressed="false">모름</button>
+        </div>
+      </div>
       <!-- 상대방 정보: 우리 둘 속궁합·끌림 분석은 필수, 그 사람 속마음·연락 올까 / 재회 가능성·헤어진 인연은 선택 -->
       <div class="partner-wrap" id="partnerWrap" hidden>
         <label class="partner-note" for="ordPartnerOptIn">
@@ -1717,6 +1750,16 @@ main,.site-footer{position:relative;z-index:1}
             <input id="ordPartnerBirthTime" type="time" value="12:00"/>
             <label class="checkline" for="ordPartnerTimeUnknown" style="margin-top:4px"><input id="ordPartnerTimeUnknown" type="checkbox"/>태어난 시간을 모르겠어요</label>
           </div>
+          <div class="blood-type" id="ordPartnerBloodType">
+            <div class="blood-head"><span class="blood-label">상대방 혈액형 <span class="opt">(선택)</span></span></div>
+            <div class="blood-chips" data-blood-group="partner" role="group" aria-label="상대방 혈액형 선택 (선택)">
+              <button type="button" class="blood-chip" data-blood="A" aria-pressed="false">A형</button>
+              <button type="button" class="blood-chip" data-blood="B" aria-pressed="false">B형</button>
+              <button type="button" class="blood-chip" data-blood="O" aria-pressed="false">O형</button>
+              <button type="button" class="blood-chip" data-blood="AB" aria-pressed="false">AB형</button>
+              <button type="button" class="blood-chip" data-blood="모름" aria-pressed="false">모름</button>
+            </div>
+          </div>
         </div>
       </div>
       <div>
@@ -1738,7 +1781,7 @@ main,.site-footer{position:relative;z-index:1}
       </div>
       <div class="consent-line">
         <label class="checkline" for="ordConsent"><input id="ordConsent" type="checkbox" required/><span>[필수] 개인정보 수집·이용에 동의합니다.</span></label>
-        <p class="consent-detail">입력한 이름·성별·생년월일·출생시간·휴대폰 번호·상담 내용(상대방 정보를 입력한 경우 상대방 정보 포함)은 사주 리포트 생성·발송 목적으로 이용되며, <a href="#privacy" data-legal="privacy">개인정보처리방침</a>에 따라 처리됩니다.</p>
+        <p class="consent-detail">입력한 이름·성별·생년월일·출생시간·휴대폰 번호·상담 내용(선택 입력한 혈액형·상대방 정보 포함)은 사주 리포트 생성·발송 목적으로 이용되며, <a href="#privacy" data-legal="privacy">개인정보처리방침</a>에 따라 처리됩니다.</p>
       </div>
       <p class="order-refund">리포트 제작·발송 전에는 결제 취소 및 <b>100% 전액 환불</b>이 가능합니다. 리포트 발송 완료 후에는 주문자 맞춤형 디지털 콘텐츠로서 단순 변심에 의한 청약철회가 제한됩니다. <a href="#refund-policy" data-legal="refund">환불·취소 규정 보기</a></p>
       <!-- 유료 결제 오픈 준비 중에는 #orderForm이 display:none으로 숨겨져 이 버튼은 노출되지 않는다. 오픈 시 SHOP_CONFIG.checkoutPaused=false만 바꾸면 된다. -->
@@ -2873,6 +2916,51 @@ if (partnerUnknownBox) {
   syncInterestUI();
 })();
 
+/* 혈액형 (선택): 토글 칩 — 누르면 선택, 다시 누르면 해제. 모달(일시중단 안내)과 신청서 두 곳이 같은 값을 공유한다. */
+let bloodType = '';
+let partnerBloodType = '';
+
+function syncBloodChips() {
+  $$('[data-blood-group]').forEach((group) => {
+    const isPartner = group.dataset.bloodGroup === 'partner';
+    const cur = isPartner ? partnerBloodType : bloodType;
+    group.querySelectorAll('.blood-chip').forEach((chip) => {
+      const on = chip.dataset.blood === cur;
+      chip.classList.toggle('is-on', on);
+      chip.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  });
+  updatePaySmsHref();
+}
+
+function updatePaySmsHref() {
+  const smsBtn = $('#paySmsBtn');
+  if (!smsBtn || !currentProduct || !currentProduct.name) return;
+  const bloodPart = bloodType ? ' / 혈액형: ' + bloodType : '';
+  smsBtn.href = 'sms:01025826583?body=' + encodeURIComponent('[달빛서당 신청] ' + currentProduct.name + ' (' + fmt(currentProduct.price) + '원)' + bloodPart + ' / 이름: ');
+}
+
+$$('[data-blood-group]').forEach((group) => {
+  group.addEventListener('click', (e) => {
+    const chip = e.target.closest ? e.target.closest('.blood-chip') : null;
+    if (!chip || !group.contains(chip)) return;
+    const val = chip.dataset.blood || '';
+    if (!val) return;
+    if (group.dataset.bloodGroup === 'partner') {
+      partnerBloodType = partnerBloodType === val ? '' : val;
+    } else {
+      bloodType = bloodType === val ? '' : val;
+    }
+    syncBloodChips();
+  });
+});
+
+function resetBloodTypes() {
+  bloodType = '';
+  partnerBloodType = '';
+  syncBloodChips();
+}
+
 function openOrderModal(productName, price, oldPrice) {
   const info = PRODUCTS[productName] || { price: Number(price) || 0, old: Number(oldPrice) || 0, bullets: [] };
   const finalPrice = Number(price) || info.price;
@@ -2881,8 +2969,6 @@ function openOrderModal(productName, price, oldPrice) {
   currentProduct = { name: productName, price: finalPrice, old: finalOld, payUrl: targetPayUrl };
 
   $('#modalTitle').textContent = productName;
-  const smsBtn = $('#paySmsBtn');
-  if (smsBtn) smsBtn.href = 'sms:01025826583?body=' + encodeURIComponent('[달빛서당 신청] ' + productName + ' (1,900원) / 이름: ');
   $('#modalPrice').textContent = fmt(finalPrice) + '원';
   const oldEl = $('#modalOld');
   const dcEl = $('#modalDc');
@@ -2935,6 +3021,7 @@ function openOrderModal(productName, price, oldPrice) {
   /* 상품에 따라 상대방(그 사람) 정보 입력칸을 보이거나 감춥니다. */
   resetPartnerFields();
   setPartnerMode(partnerProductMode(productName));
+  resetBloodTypes();
 
   orderDoneBox.classList.remove('is-open');
   orderDoneBox.innerHTML = '';
@@ -3117,6 +3204,8 @@ if (orderForm) {
 
     /* 상대방 정보 검사 */
     const partnerOn = isPartnerActive();
+    const ordBloodType = bloodType || '';
+    const ordPartnerBloodType = partnerOn ? (partnerBloodType || '') : '';
     let partnerPayload = null;
     let partnerName = '';
     let partnerBirth = '';
@@ -3140,7 +3229,8 @@ if (orderForm) {
       partnerBirth = `${pDate} ${pCalendar}${pLeap ? ' 윤달' : ''} / ${pUnknown ? '시간 모름' : pTime}`;
       partnerPayload = {
         name: partnerName, birthDate: pDate, calendar: pCalendar, leapMonth: pLeap,
-        time: pUnknown ? null : pTime, timeUnknown: pUnknown
+        time: pUnknown ? null : pTime, timeUnknown: pUnknown,
+        bloodType: partnerBloodType || null
       };
     }
     if (!ordContact) { showToast('리포트 받으실 휴대폰 번호를 입력해 주세요.'); $('#ordContact').focus(); return; }
@@ -3150,9 +3240,9 @@ if (orderForm) {
       return;
     }
     const ordBirth = `${ordBirthDate} ${ordCalendar}${ordLeapMonth ? ' 윤달' : ''} / ${ordTimeUnknown ? '시간 모름' : ordBirthTime}`;
-    const partnerLines = partnerOn ? `\n- 상대방 이름: ${partnerName}\n- 상대방 생년월일시: ${partnerBirth}` : '';
+    const partnerLines = partnerOn ? `\n- 상대방 이름: ${partnerName}\n- 상대방 생년월일시: ${partnerBirth}${ordPartnerBloodType ? `\n- 상대방 혈액형: ${ordPartnerBloodType}` : ''}` : '';
     const summaryText =
-`[${SHOP_CONFIG.brandName} 운세 신청]\n- 상품: ${currentProduct.name} (${fmt(currentProduct.price)}원)\n- 이름: ${ordName}\n- 생년월일시: ${ordBirth}${partnerLines}\n- 연락처: ${ordContact}\n- 최대 관심사: ${ordQuestion}`;
+`[${SHOP_CONFIG.brandName} 운세 신청]\n- 상품: ${currentProduct.name} (${fmt(currentProduct.price)}원)\n- 이름: ${ordName}${ordBloodType ? `\n- 혈액형: ${ordBloodType}` : ''}\n- 생년월일시: ${ordBirth}${partnerLines}\n- 연락처: ${ordContact}\n- 최대 관심사: ${ordQuestion}`;
 
     const copied = await copyText(summaryText);
 
@@ -3160,6 +3250,7 @@ if (orderForm) {
       product: currentProduct.name,
       name: ordName,
       gender: ordGender,
+      bloodType: ordBloodType || null,
       birthDate: ordBirthDate,
       calendar: ordCalendar,
       leapMonth: ordLeapMonth,
@@ -3167,7 +3258,8 @@ if (orderForm) {
       timeUnknown: ordTimeUnknown,
       contact: ordContact,
       question: ordQuestion,
-      partner: partnerPayload
+      partner: partnerPayload,
+      partnerBloodType: ordPartnerBloodType || null
     };
 
     const submitBtn = orderForm.querySelector('button[type="submit"]');
