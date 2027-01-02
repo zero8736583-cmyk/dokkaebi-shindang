@@ -2134,7 +2134,6 @@ const SHOP_CONFIG = {
    이름·전화번호·생년월일 등 개인정보는 보내지 않으며, 전송이 실패해도 사이트 동작에는 영향이 없습니다. */
 const TRACK = (() => {
   const base = ((SHOP_CONFIG.apiBase || '').replace(/\/+$/, ''));
-  const mem = {};
   let sid = '';
   try {
     sid = sessionStorage.getItem('dalbit_sid') || '';
