@@ -9,6 +9,15 @@
 <meta property="og:type" content="website"/>
 <meta property="og:title" content="달빛서당 | 오늘의 운세 무료 · 여심 저격 사주 7종 1,900원"/>
 <meta property="og:description" content="썸·재회·결혼·도화살·돈복까지, 여자가 진짜 궁금한 사주만 모았어요. 무료 오늘의 운세부터 가볍게, 사주 7종은 모두 1,900원."/>
+<meta property="og:url" content="https://zero8736583-cmyk.github.io/dokkaebi-shindang/"/>
+<meta property="og:image" content="https://zero8736583-cmyk.github.io/dokkaebi-shindang/assets/v4/prod-secret.jpg"/>
+<meta property="og:image:width" content="1024"/>
+<meta property="og:image:height" content="1024"/>
+<meta property="og:image:alt" content="달빛 한옥 툇마루에서 붉은 매듭을 들고 보름달을 올려다보는 분홍 한복 아씨"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="달빛서당 | 오늘의 운세 무료 · 여심 저격 사주 7종 1,900원"/>
+<meta name="twitter:description" content="썸·재회·결혼·도화살·돈복까지, 여자가 진짜 궁금한 사주만 모았어요. 무료 오늘의 운세부터 가볍게, 사주 7종은 모두 1,900원."/>
+<meta name="twitter:image" content="https://zero8736583-cmyk.github.io/dokkaebi-shindang/assets/v4/prod-secret.jpg"/>
 <title>달빛서당 | 오늘의 운세 무료 · 여심 저격 사주 7종 1,900원</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d1338'/%3E%3Cpath d='M41 13a21 21 0 1 0 0 38 23 23 0 0 1 0-38z' fill='%23ffd27a'/%3E%3Ccircle cx='23' cy='22' r='2.2' fill='%23ffd27a'/%3E%3Ccircle cx='17' cy='34' r='1.4' fill='%23ffd27a'/%3E%3C/svg%3E"/>
 <style>
@@ -230,17 +239,22 @@ main,.site-footer{position:relative;z-index:1}
 
 .hero-art{position:relative}
 .hero-frame{
-  margin:0;border-radius:28px;overflow:hidden;border:1px solid var(--line-strong);
+  position:relative;margin:0;border-radius:28px;overflow:hidden;border:1px solid var(--line-strong);
   box-shadow:var(--shadow-2),0 0 0 6px rgba(255,210,122,.05);
   aspect-ratio:3/2;background:#101740;
 }
-.hero-frame img{width:100%;height:100%;object-fit:cover;object-position:50% 46%}
+.hero-frame img{width:100%;height:100%;object-fit:cover;object-position:50% 10%}
+.hero-frame::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:linear-gradient(to top,rgba(7,11,34,.82) 0%,rgba(7,11,34,.42) 17%,rgba(7,11,34,.06) 40%,rgba(7,11,34,0) 58%);
+  box-shadow:inset 0 0 90px rgba(7,11,34,.34);
+}
 .hero-art::before{
   content:"";position:absolute;inset:-8% -6% auto auto;width:58%;aspect-ratio:1;border-radius:50%;
   background:radial-gradient(circle,rgba(255,226,160,.34),transparent 68%);filter:blur(8px);z-index:-1;pointer-events:none;
 }
 .hero-tag{
-  position:absolute;left:16px;bottom:16px;
+  position:absolute;left:16px;bottom:16px;z-index:2;
   background:rgba(9,13,40,.72);border:1px solid var(--line);border-radius:999px;
   padding:7px 14px;font-size:13.5px;font-weight:700;color:var(--gold-bright);
   backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
@@ -309,10 +323,10 @@ main,.site-footer{position:relative;z-index:1}
 .product.is-featured{grid-column:1 / -1;flex-direction:row;align-items:stretch;border-color:var(--line-strong);box-shadow:0 22px 54px rgba(2,4,20,.55),0 0 0 1.5px rgba(255,210,122,.34)}
 @media (min-width:981px){.product.is-featured .buy{min-height:70px;font-size:24px}}
 .product-media{position:relative;overflow:hidden;background:#0c1238}
-.product-img{width:100%;height:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 30%;transition:transform .6s var(--ease)}
+.product-img{width:100%;height:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 12%;transition:transform .6s var(--ease)}
 .product:hover .product-img{transform:scale(1.035)}
 .product.is-featured .product-media{flex:0 0 46%;min-height:100%}
-.product.is-featured .product-img{aspect-ratio:auto;height:100%;min-height:330px;object-position:50% 34%}
+.product.is-featured .product-img{aspect-ratio:auto;height:100%;min-height:330px;object-position:50% 6%}
 .product-body{display:flex;flex-direction:column;flex:1;padding:22px 24px 24px}
 .product-badges{position:absolute;top:14px;left:14px;display:flex;gap:6px;z-index:2}
 .badge{
@@ -974,7 +988,7 @@ main,.site-footer{position:relative;z-index:1}
       </div>
       <div class="hero-art">
         <figure class="hero-frame">
-          <img src="./assets/v2/hero-hanok-moon.jpg" width="1344" height="756" fetchpriority="high" alt="달빛 아래 한옥 마당에서 마루에 나란히 앉아 웃는 도령과 아씨, 따뜻한 등불과 감나무, 보름달이 걸린 밤 풍경"/>
+          <img src="./assets/v4/hero-hanok-moon.jpg" width="1536" height="1024" fetchpriority="high" alt="달빛 아래 감나무와 등불이 어우러진 한옥 툇마루에서 마주 보고 웃는 남청색 한복 도령과 분홍 한복 아씨, 보름달이 걸린 밤 풍경"/>
         </figure>
         <span class="hero-tag">달빛서당 안내자 · 달빛 도령과 홍실 아씨</span>
       </div>
@@ -1003,7 +1017,7 @@ main,.site-footer{position:relative;z-index:1}
         <article class="product is-featured reveal" id="prod-secret">
           <div class="product-media">
             <div class="product-badges"><span class="badge badge-gold">대표 상품</span></div>
-            <img class="product-img" src="./assets/v3/prod-secret.jpg" width="1024" height="1024" alt="달빛 한옥 마루에서 등불 옆에 앉아 붉은 매듭을 만지며 보름달을 올려다보는 분홍 한복 아씨" loading="lazy"/>
+            <img class="product-img" src="./assets/v4/prod-secret.jpg" width="1024" height="1024" alt="달빛 한옥 툇마루에서 등불 옆에 앉아 붉은 매듭을 만지며 보름달을 올려다보는 분홍 한복 아씨" loading="lazy"/>
           </div>
           <div class="product-body">
             <span class="char-chip">홍실 아씨</span>
@@ -1030,7 +1044,7 @@ main,.site-footer{position:relative;z-index:1}
 
         <article class="product reveal" id="prod-reunion">
           <div class="product-media">
-            <img class="product-img" src="./assets/v3/prod-reunion.jpg" width="1024" height="1024" alt="달빛 아래 한옥 대문 앞에서 뒤돌아보는 연보라 한복 아씨와 붉은 실로 이어진 저편의 푸른 한복 도령" loading="lazy"/>
+            <img class="product-img" src="./assets/v4/prod-reunion.jpg" width="1024" height="640" alt="달빛 아래 한옥 대문 앞에서 뒤돌아보는 연보라 한복 아씨와 그 너머 멀리 서 있는 남청색 한복 도령" loading="lazy"/>
           </div>
           <div class="product-body">
             <span class="char-chip">달빛 아씨</span>
@@ -1056,7 +1070,7 @@ main,.site-footer{position:relative;z-index:1}
 
         <article class="product reveal" id="prod-marriage">
           <div class="product-media">
-            <img class="product-img" src="./assets/v3/prod-marriage.jpg" width="1024" height="1024" alt="벚꽃 핀 달빛 한옥 길을 붉은 혼례 실로 손을 잡고 걸어가는 분홍 한복 아씨와 남청색 한복 도령" loading="lazy"/>
+            <img class="product-img" src="./assets/v4/prod-marriage.jpg" width="1024" height="640" alt="벚꽃 핀 달빛 한옥 마을 길에서 서로 마주 보며 환하게 웃는 연보라 한복 아씨와 남청색 한복 도령" loading="lazy"/>
           </div>
           <div class="product-body">
             <span class="char-chip">달빛 신랑 &amp; 아씨</span>
@@ -1082,7 +1096,7 @@ main,.site-footer{position:relative;z-index:1}
 
         <article class="product reveal" id="prod-chemistry">
           <div class="product-media">
-            <img class="product-img" src="./assets/v3/prod-chemistry.jpg" width="1024" height="1024" alt="달빛 한옥 마루에서 이마를 맞댈 듯 마주 보며 손끝에 붉은 실이 감긴 분홍 한복 아씨와 남청색 한복 도령" loading="lazy"/>
+            <img class="product-img" src="./assets/v4/prod-chemistry.jpg" width="1024" height="640" alt="따뜻한 등불 아래 이마를 맞댈 듯 가까이 마주 보며 웃는 분홍 한복 아씨와 남청색 한복 도령" loading="lazy"/>
           </div>
           <div class="product-body">
             <span class="char-chip">달빛 도령 &amp; 홍실 아씨</span>
@@ -1109,7 +1123,7 @@ main,.site-footer{position:relative;z-index:1}
 
         <article class="product reveal" id="prod-charm">
           <div class="product-media">
-            <img class="product-img" src="./assets/v3/prod-charm.jpg" width="1024" height="1024" alt="보름달과 모란·복숭아꽃 사이에서 윙크하듯 웃는 붉은 한복 아씨" loading="lazy"/>
+            <img class="product-img" src="./assets/v4/prod-charm.jpg" width="1024" height="640" alt="보름달과 모란·복숭아꽃 사이에서 윙크하듯 웃는 붉은 한복 아씨" loading="lazy"/>
           </div>
           <div class="product-body">
             <span class="char-chip">도화 아씨</span>
@@ -1134,7 +1148,7 @@ main,.site-footer{position:relative;z-index:1}
 
         <article class="product reveal" id="prod-highlight">
           <div class="product-media">
-            <img class="product-img" src="./assets/v3/prod-highlight.jpg" width="1024" height="1024" alt="달빛 아래 한옥 돌다리에서 소원등을 함께 띄우며 환하게 웃는 분홍 한복 아씨와 남청색 한복 도령" loading="lazy"/>
+            <img class="product-img" src="./assets/v4/prod-highlight.jpg" width="1024" height="640" alt="달빛과 풍등이 뜬 한옥 마을에서 소원등을 함께 들어 올리며 환하게 웃는 분홍 한복 아씨와 남청색 한복 도령" loading="lazy"/>
           </div>
           <div class="product-body">
             <span class="char-chip">소원등 커플</span>
@@ -1160,7 +1174,7 @@ main,.site-footer{position:relative;z-index:1}
 
         <article class="product reveal" id="prod-money">
           <div class="product-media">
-            <img class="product-img" src="./assets/v3/prod-money.jpg" width="1024" height="1024" alt="달빛 아래 감나무 옆에서 금화가 넘치는 붉은 복주머니를 안고 환하게 웃는 노란 한복 아씨" loading="lazy"/>
+            <img class="product-img" src="./assets/v4/prod-money.jpg" width="1024" height="1024" alt="달빛 아래 감나무 옆에서 금화가 넘치는 붉은 복주머니를 안고 환하게 웃는 노란 한복 아씨" loading="lazy"/>
           </div>
           <div class="product-body">
             <span class="char-chip">복주머니 아씨</span>
