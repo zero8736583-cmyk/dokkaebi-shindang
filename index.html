@@ -2129,6 +2129,76 @@ const SHOP_CONFIG = {
   checkoutPaused: false,  // 2027-01-02 결제 오픈 — true로 바꾸면 신청서·페이앱 이동이 다시 막힌다
 };
 
+/* ---------------- 방문·전환 기록 (퍼널 계측) ----------------
+   페이지 도착 → 상품 보기 → 주문 모달 → 신청서 입력 시작 → 결제 버튼 → 결제창 이동을 익명 세션 ID로만 보냅니다.
+   이름·전화번호·생년월일 등 개인정보는 보내지 않으며, 전송이 실패해도 사이트 동작에는 영향이 없습니다. */
+const TRACK = (() => {
+  const base = ((SHOP_CONFIG.apiBase || '').replace(/\/+$/, ''));
+  const mem = {};
+  let sid = '';
+  try {
+    sid = sessionStorage.getItem('dalbit_sid') || '';
+    if (!/^[A-Za-z0-9_-]{8,40}$/.test(sid)) {
+      sid = 'v' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+      sessionStorage.setItem('dalbit_sid', sid);
+    }
+  } catch (_) {
+    sid = 'v' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+  }
+  const isTest = /[?&]dalbit_test=1(?:&|$)/.test(location.search || '');
+  const sent = {};
+  function send(event, extra) {
+    if (!base) return;
+    try {
+      const q = new URLSearchParams(location.search || '');
+      const payload = {
+        event: event,
+        session_id: sid,
+        product: (extra && extra.product) || '',
+        referrer: document.referrer || '',
+        utm_source: q.get('utm_source') || '',
+        utm_medium: q.get('utm_medium') || '',
+        utm_campaign: q.get('utm_campaign') || '',
+        path: location.pathname || ''
+      };
+      if (isTest) payload.test = 1;
+      const body = JSON.stringify(payload);
+      const url = base + '/api/track';
+      /* text/plain 으로 보내 CORS 사전요청(preflight) 없이 보내고, 실패해도 조용히 무시 */
+      try {
+        if (navigator.sendBeacon && navigator.sendBeacon(url, new Blob([body], { type: 'text/plain;charset=UTF-8' }))) return;
+      } catch (_) { /* 아래 fetch 로 재시도 */ }
+      fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: body, keepalive: true, mode: 'cors' }).catch(() => {});
+    } catch (_) { /* 기록 실패는 사이트 동작을 막지 않는다 */ }
+  }
+  function once(event, extra) {
+    if (sent[event]) return;
+    sent[event] = true;
+    send(event, extra);
+  }
+  return { send: send, once: once };
+})();
+TRACK.once('page_view');
+
+/* 상품 보기: 상품 섹션(#products)이 화면에 처음 나타날 때 1회 */
+(function trackProductView() {
+  const section = document.getElementById('products');
+  if (!section) return;
+  if ('IntersectionObserver' in window) {
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          TRACK.once('view_product', { product: '' });
+          obs.disconnect();
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+    obs.observe(section);
+  } else {
+    TRACK.once('view_product', { product: '' });
+  }
+})();
+
 /* 상품 정보 — 카드의 가격·구성 문구와 모달 내용을 한 곳에서 관리합니다. 전 상품 1,900원 균일가. */
 const PRODUCTS = {
   '그 사람 속마음 · 연락 올까': {
@@ -2716,6 +2786,7 @@ if (fortuneForm) {
       return;
     }
     birthInput.value = birthCheck.formatted;
+    TRACK.once('click_free_fortune', { product: '' });
     renderTodayResult({ name, digits: birthCheck.digits });
     scrollToResult();
   });
@@ -2975,6 +3046,7 @@ function openOrderModal(productName, price, oldPrice) {
   const finalOld = Number(oldPrice) || info.old || 0;
   const targetPayUrl = SHOP_CONFIG.checkoutPaused ? '' : (info.payUrl || SHOP_CONFIG.paymentUrl || '');
   currentProduct = { name: productName, price: finalPrice, old: finalOld, payUrl: targetPayUrl };
+  TRACK.send('open_order', { product: productName });
 
   $('#modalTitle').textContent = productName;
   $('#modalPrice').textContent = fmt(finalPrice) + '원';
@@ -3154,7 +3226,7 @@ function showOrderReady(result, summaryText, copied) {
     $('#donePayBtn').disabled = true;
     $('#donePayBtn').textContent = '결제 오픈 준비 중';
   } else {
-    $('#donePayBtn').addEventListener('click', () => { window.location.href = result.payUrl; });
+    $('#donePayBtn').addEventListener('click', () => { TRACK.send('click_pay', { product: currentProduct && currentProduct.name }); window.location.href = result.payUrl; });
   }
   $('#openReportBtn').addEventListener('click', () => window.open(result.viewUrl, '_blank', 'noopener'));
   $('#copyReportLinkBtn').addEventListener('click', async () => {
@@ -3176,6 +3248,7 @@ if (orderForm) {
       return;
     }
     if (orderSubmitting) return;
+    TRACK.send('submit_order', { product: currentProduct && currentProduct.name });
     const ordConsent = $('#ordConsent');
     if (ordConsent && !ordConsent.checked) {
       showToast('신청서 제출을 위해 개인정보 수집·이용에 동의해 주세요.');
@@ -3498,6 +3571,13 @@ $$('[data-lookup-open]').forEach((el) => {
 
 bindBuyButtons();
 restoreOpenResult();
+
+/* 신청서 첫 입력 → start_form (한 번) */
+if (orderForm) {
+  const onOrderFormInput = () => TRACK.once('start_form', { product: currentProduct && currentProduct.name });
+  orderForm.addEventListener('input', onOrderFormInput);
+  orderForm.addEventListener('change', onOrderFormInput);
+}
 
 </script>
 </body>
