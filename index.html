@@ -327,14 +327,22 @@ main,.site-footer{position:relative;z-index:1}
   padding:5px 11px;border-radius:999px;margin-bottom:10px;
 }
 .product h3{font-family:var(--font-serif);font-size:24px;line-height:1.32;margin:0 0 8px;color:#fffaf0;letter-spacing:-.015em}
-.p-desc{margin:0 0 12px;color:var(--moon-dim);font-size:16px}
-.p-bullets{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:7px}
-.p-bullets li{position:relative;padding-left:22px;font-size:15.5px;color:var(--moon-dim);line-height:1.55}
-.p-bullets li::before{
-  content:"";position:absolute;left:2px;top:.52em;width:8px;height:8px;border-radius:50%;
-  background:linear-gradient(135deg,var(--gold),var(--coral));
+.p-desc{margin:0 0 14px;color:var(--moon-dim);font-size:16px}
+/* 상품 카드 안 구성 뱃지 칩 + 상세 포함 내용 */
+.p-specs{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 14px}
+.p-specs span,.p-specs strong{
+  display:inline-flex;align-items:center;font-size:14.5px;font-weight:800;line-height:1.25;
+  padding:6px 12px;border-radius:999px;color:#f2eee3;background:rgba(255,255,255,.09);
+  border:1px solid rgba(255,255,255,.12);letter-spacing:-.01em;
 }
-.price-row{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px;margin:auto 0 14px;padding-top:4px}
+.p-specs strong{color:var(--gold-text);background:linear-gradient(135deg,#ffe3a1,#ffc468);border-color:transparent;font-weight:900}
+.p-detail{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:6px;flex:1 1 auto;align-content:start}
+.p-detail li{position:relative;padding-left:21px;font-size:15.5px;color:#f2eee3;line-height:1.55;letter-spacing:-.01em}
+.p-detail li::before{
+  content:"";position:absolute;left:3px;top:.56em;width:7px;height:7px;border-radius:50%;
+  background:var(--gold);
+}
+.price-row{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px;margin:0 0 8px;padding-top:0}
 .price-now{font-family:var(--font-serif);font-size:30px;font-weight:800;color:var(--gold-bright);line-height:1.1}
 .price-now small{font-family:var(--font-sans);font-size:13.5px;font-weight:700;color:var(--muted-2);margin-left:4px}
 .price-meta{font-size:13.5px;color:var(--muted);font-weight:600}
@@ -564,19 +572,7 @@ main,.site-footer{position:relative;z-index:1}
 .review q{display:block;font-size:14.5px;color:var(--moon-dim);line-height:1.62;quotes:none}
 .review-tag{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:800;color:var(--gold);background:rgba(255,210,122,.1);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
 
-.gprods{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.gprod{background:var(--panel);border:1px solid var(--line-soft);border-radius:20px;padding:18px 19px}
-.gprod.is-featured{border-color:var(--line-strong);background:linear-gradient(135deg,rgba(255,210,122,.12),var(--panel))}
-.gprod-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
-.gprod-top h4{font-family:var(--font-serif);font-size:19px;margin:0;color:#fffaf0}
-.gprod-price{font-family:var(--font-serif);font-size:19px;font-weight:800;color:var(--gold-bright);white-space:nowrap}
-.gprod-meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;font-size:12.5px}
-.gprod-meta span,.gprod-meta strong{color:var(--moon-dim);background:rgba(255,255,255,.07);border-radius:999px;padding:3px 10px;font-weight:700}
-.gprod-meta strong{color:var(--gold-text);background:var(--gold)}
-.gprod-list{margin:0;padding-left:19px;display:grid;gap:4px}
-.gprod-list li{font-size:14.5px;color:var(--moon-dim);line-height:1.55}
-.gprod-list li::marker{color:var(--gold)}
-.gprod-note{font-size:13.5px;color:var(--muted-2);margin:14px 0 0;line-height:1.65}
+.gprod-note{font-size:13.5px;color:var(--muted-2);margin:0;line-height:1.65}
 
 .gpdf-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 .gpdf-card{background:var(--panel);border:1px solid var(--line-soft);border-radius:20px;padding:18px 19px}
@@ -870,9 +866,12 @@ main,.site-footer{position:relative;z-index:1}
   .product-grid{grid-template-columns:1fr}
   .product-body{padding:19px 18px 20px}
   .product .buy{min-height:60px;padding:17px 10px;font-size:20px;border-radius:16px}
+  .p-specs{gap:6px;margin-bottom:13px}
+  .p-specs span,.p-specs strong{font-size:14px;padding:6px 11px}
+  .p-detail li{font-size:15px}
   .btn.cta-big{min-height:60px;padding:17px 16px;font-size:20px}
   .hero-cta-note{font-size:14.5px;text-align:center}
-  .gprods,.gpdf-grid{grid-template-columns:1fr}
+  .gpdf-grid{grid-template-columns:1fr}
   .guide-title{font-size:21px}
   .reviews{grid-template-columns:1fr}
   .cmp-wrap{overflow:visible;border-radius:0}
@@ -1009,16 +1008,21 @@ main,.site-footer{position:relative;z-index:1}
           <div class="product-body">
             <span class="char-chip">홍실 아씨</span>
             <h3>그 사람 속마음 · 연락 올까</h3>
-            <p class="p-desc">그 사람 마음속에 내가 몇 칸쯤 있을까? 먼저 연락이 올 타이밍, 내가 건네야 할 한 마디까지.</p>
-            <ul class="p-bullets">
-              <li>그 사람이 나를 보는 진짜 속마음</li>
-              <li>먼저 연락 올 타이밍 · 다가가기 좋은 날</li>
-              <li>썸을 연애로 바꾸는 한 마디</li>
-            </ul>
             <div class="price-row">
               <span class="price-now">1,900원<small>/ 1회</small></span>
-              <span class="price-meta">상대방 정보 선택 입력</span>
+              <span class="price-meta">추가 결제·구독 없음</span>
             </div>
+            <p class="p-desc">그 사람 마음속에 내가 몇 칸쯤 있을까? 먼저 연락이 올 타이밍, 내가 건네야 할 한 마디까지.</p>
+            <div class="p-specs"><span>총 7개 섹션</span><span>4,600자 이상</span><strong>A4 약 8~9페이지</strong><span>상대방 정보 선택</span></div>
+            <ul class="p-detail">
+              <li>두 사람의 사주로 읽는 그 사람의 기본 성향</li>
+              <li>그 사람이 나를 생각하는 지금의 속마음</li>
+              <li>호감 신호 — 이럴 때 마음이 열려요</li>
+              <li>먼저 연락 올 타이밍 · 내가 먼저 건네면 좋은 말</li>
+              <li>썸을 연애로 바꾸는 2027년 흐름</li>
+              <li>조심할 오해와 거리 조절</li>
+              <li>다가가는 나를 위한 한 줄 조언</li>
+            </ul>
             <button class="btn btn-gold buy cta-big" type="button" data-product="그 사람 속마음 · 연락 올까" data-price="1900" data-old="0">1,900원에 확인하기 <span class="cta-arrow" aria-hidden="true">→</span></button>
             <p class="p-foot"><b>결제하면 바로 달빛서당 리포트가 열려요</b><br/>생년월일 8자리면 돼요 · 상대방 정보는 선택</p>
           </div>
@@ -1031,16 +1035,20 @@ main,.site-footer{position:relative;z-index:1}
           <div class="product-body">
             <span class="char-chip">달빛 아씨</span>
             <h3>재회 가능성 · 헤어진 인연</h3>
-            <p class="p-desc">끝난 줄 알았는데 아직 이름만 봐도 심장이 뛴다면. 다시 이어질 인연인지, 정리하는 게 맞는지 솔직하게.</p>
-            <ul class="p-bullets">
-              <li>다시 이어질 인연일지, 마음의 온도</li>
-              <li>먼저 연락해도 되는 시기와 한 마디</li>
-              <li>붙잡을까, 보내줄까 — 갈림길 조언</li>
-            </ul>
             <div class="price-row">
               <span class="price-now">1,900원<small>/ 1회</small></span>
-              <span class="price-meta">상대방 정보 선택 입력</span>
+              <span class="price-meta">추가 결제·구독 없음</span>
             </div>
+            <p class="p-desc">끝난 줄 알았는데 아직 이름만 봐도 심장이 뛴다면. 다시 이어질 인연인지, 정리하는 게 맞는지 솔직하게.</p>
+            <div class="p-specs"><span>총 6개 섹션</span><span>4,200자 이상</span><strong>A4 약 7~8페이지</strong><span>상대방 정보 선택</span></div>
+            <ul class="p-detail">
+              <li>두 사람 인연의 결 — 왜 이어졌다 멀어졌나</li>
+              <li>다시 이어질 인연인지, 정리할 인연인지</li>
+              <li>그 사람의 지금 마음</li>
+              <li>먼저 연락해도 되는 시기와 한 마디</li>
+              <li>재회한다면 반복될 패턴과 조심할 점</li>
+              <li>놓아주는 것도 용기 — 한 줄 조언</li>
+            </ul>
             <button class="btn btn-gold buy cta-big" type="button" data-product="재회 가능성 · 헤어진 인연" data-price="1900" data-old="0">1,900원에 확인하기 <span class="cta-arrow" aria-hidden="true">→</span></button>
             <p class="p-foot"><b>결제하면 바로 달빛서당 리포트가 열려요</b><br/>생년월일 8자리면 돼요 · 상대방 정보는 선택</p>
           </div>
@@ -1053,16 +1061,20 @@ main,.site-footer{position:relative;z-index:1}
           <div class="product-body">
             <span class="char-chip">달빛 신랑 &amp; 아씨</span>
             <h3>내 결혼 상대 · 인연 만날 시기</h3>
-            <p class="p-desc">내 옆자리에 앉을 사람은 누구일까? 인연이 닿는 나이와 계절, 나와 찰떡인 배우자 성향까지.</p>
-            <ul class="p-bullets">
-              <li>몇 살 · 어느 계절에 인연이 닿을까</li>
-              <li>나와 찰떡인 배우자 성향</li>
-              <li>어디서 · 어떻게 만나게 될까</li>
-            </ul>
             <div class="price-row">
               <span class="price-now">1,900원<small>/ 1회</small></span>
               <span class="price-meta">추가 결제·구독 없음</span>
             </div>
+            <p class="p-desc">내 옆자리에 앉을 사람은 누구일까? 인연이 닿는 나이와 계절, 나와 찰떡인 배우자 성향까지.</p>
+            <div class="p-specs"><span>총 6개 섹션</span><span>4,000자 이상</span><strong>A4 약 7~8페이지</strong></div>
+            <ul class="p-detail">
+              <li>내 사주로 보는 결혼 상대의 얼굴과 성향</li>
+              <li>나와 찰떡인 배우자상 — 잘 맞는 기운, 부딪히는 기운</li>
+              <li>인연이 닿는 나이와 계절</li>
+              <li>어디서, 어떻게 만나게 될까</li>
+              <li>결혼 전 알아 두면 좋은 것</li>
+              <li>내 결혼운을 깨우는 한 줄 조언</li>
+            </ul>
             <button class="btn btn-gold buy cta-big" type="button" data-product="내 결혼 상대 · 인연 만날 시기" data-price="1900" data-old="0">1,900원에 확인하기 <span class="cta-arrow" aria-hidden="true">→</span></button>
             <p class="p-foot"><b>결제하면 바로 달빛서당 리포트가 열려요</b><br/>생년월일 8자리면 돼요</p>
           </div>
@@ -1075,16 +1087,21 @@ main,.site-footer{position:relative;z-index:1}
           <div class="product-body">
             <span class="char-chip">달빛 도령 &amp; 홍실 아씨</span>
             <h3>우리 둘 속궁합 · 끌림 분석</h3>
-            <p class="p-desc">왜 이 사람한테 자꾸 눈이 갈까? 두 사람 사이 끌림의 이유와 부딪히는 지점, 오래 가는 연애 공식.</p>
-            <ul class="p-bullets">
-              <li>두 사람이 서로에게 끌리는 이유</li>
-              <li>싸우기 쉬운 포인트 · 조심할 말</li>
-              <li>오래 가는 연애 공식과 시기별 조언</li>
-            </ul>
             <div class="price-row">
               <span class="price-now">1,900원<small>/ 1회</small></span>
-              <span class="price-meta">상대방 정보 필수 입력</span>
+              <span class="price-meta">추가 결제·구독 없음</span>
             </div>
+            <p class="p-desc">왜 이 사람한테 자꾸 눈이 갈까? 두 사람 사이 끌림의 이유와 부딪히는 지점, 오래 가는 연애 공식.</p>
+            <div class="p-specs"><span>총 7개 섹션</span><span>4,500자 이상</span><strong>A4 약 8~9페이지</strong><span>상대방 정보 필수</span></div>
+            <ul class="p-detail">
+              <li>두 사람 명식 소개</li>
+              <li>서로에게 끌리는 이유 — 오행으로 보는 케미</li>
+              <li>두 사람의 성향 차이와 강점</li>
+              <li>싸우기 쉬운 포인트와 조심할 말</li>
+              <li>오래 가는 연애 공식</li>
+              <li>함께할 때의 시기별 조언 (2027~2028)</li>
+              <li>두 사람을 위한 한 줄 주문</li>
+            </ul>
             <button class="btn btn-gold buy cta-big" type="button" data-product="우리 둘 속궁합 · 끌림 분석" data-price="1900" data-old="0">1,900원에 확인하기 <span class="cta-arrow" aria-hidden="true">→</span></button>
             <p class="p-foot"><b>결제하면 바로 달빛서당 리포트가 열려요</b><br/>두 사람의 생년월일이 필요해요</p>
           </div>
@@ -1097,16 +1114,19 @@ main,.site-footer{position:relative;z-index:1}
           <div class="product-body">
             <span class="char-chip">도화 아씨</span>
             <h3>내 도화살 · 숨은 매력 포인트</h3>
-            <p class="p-desc">어쩐지 사람들이 나를 자꾸 쳐다본다면? 타고난 도화살·홍염살, 아직 안 꺼낸 내 매력 포인트.</p>
-            <ul class="p-bullets">
-              <li>이성이 나에게 반하는 진짜 포인트</li>
-              <li>내 사주 속 도화살 · 홍염살 읽기</li>
-              <li>매력을 한 꺼풀 더 살리는 법</li>
-            </ul>
             <div class="price-row">
               <span class="price-now">1,900원<small>/ 1회</small></span>
               <span class="price-meta">추가 결제·구독 없음</span>
             </div>
+            <p class="p-desc">어쩐지 사람들이 나를 자꾸 쳐다본다면? 타고난 도화살·홍염살, 아직 안 꺼낸 내 매력 포인트.</p>
+            <div class="p-specs"><span>총 5개 섹션</span><span>3,600자 이상</span><strong>A4 약 6~7페이지</strong></div>
+            <ul class="p-detail">
+              <li>내 사주 속 도화살 · 홍염살 찾기</li>
+              <li>이성이 나한테 반하는 포인트</li>
+              <li>숨은 매력 — 아직 안 꺼낸 카드</li>
+              <li>매력을 살리는 색 · 향 · 말투</li>
+              <li>도화살 활용법과 조심할 점</li>
+            </ul>
             <button class="btn btn-gold buy cta-big" type="button" data-product="내 도화살 · 숨은 매력 포인트" data-price="1900" data-old="0">1,900원에 확인하기 <span class="cta-arrow" aria-hidden="true">→</span></button>
             <p class="p-foot"><b>결제하면 바로 달빛서당 리포트가 열려요</b><br/>생년월일 8자리면 돼요</p>
           </div>
@@ -1119,16 +1139,20 @@ main,.site-footer{position:relative;z-index:1}
           <div class="product-body">
             <span class="char-chip">소원등 커플</span>
             <h3>2027 내 연애 · 인생 하이라이트</h3>
-            <p class="p-desc">올해, 내 인생의 반짝이는 순간은 언제일까? 월별로 달라지는 연애운과 인생 하이라이트 한눈에.</p>
-            <ul class="p-bullets">
-              <li>2027 월별 연애운 달력</li>
-              <li>기회가 오는 달 · 조심할 달</li>
-              <li>올해의 하이라이트 한 줄 예고</li>
-            </ul>
             <div class="price-row">
               <span class="price-now">1,900원<small>/ 1회</small></span>
               <span class="price-meta">추가 결제·구독 없음</span>
             </div>
+            <p class="p-desc">올해, 내 인생의 반짝이는 순간은 언제일까? 월별로 달라지는 연애운과 인생 하이라이트 한눈에.</p>
+            <div class="p-specs"><span>총 6개 섹션</span><span>4,200자 이상</span><strong>A4 약 7~8페이지</strong></div>
+            <ul class="p-detail">
+              <li>2027 정미년, 내 연애·인생 총론</li>
+              <li>월별 연애운 달력 (1~12월)</li>
+              <li>기회가 오는 달 · 조심할 달</li>
+              <li>인연이 닿는 계절과 장소</li>
+              <li>이별·정리의 신호가 오는 때</li>
+              <li>2027 한 줄 부적</li>
+            </ul>
             <button class="btn btn-gold buy cta-big" type="button" data-product="2027 내 연애 · 인생 하이라이트" data-price="1900" data-old="0">1,900원에 확인하기 <span class="cta-arrow" aria-hidden="true">→</span></button>
             <p class="p-foot"><b>결제하면 바로 달빛서당 리포트가 열려요</b><br/>생년월일 8자리면 돼요</p>
           </div>
@@ -1141,16 +1165,20 @@ main,.site-footer{position:relative;z-index:1}
           <div class="product-body">
             <span class="char-chip">복주머니 아씨</span>
             <h3>내 돈복 · 부자 되는 스타일</h3>
-            <p class="p-desc">나는 돈을 어떻게 모으는 사람일까? 돈이 새는 습관부터 재물운이 확 트이는 시기까지.</p>
-            <ul class="p-bullets">
-              <li>내가 돈을 모으는 타고난 스타일</li>
-              <li>돈이 새기 쉬운 습관 · 조심할 소비</li>
-              <li>재물운이 확 트이는 시기</li>
-            </ul>
             <div class="price-row">
               <span class="price-now">1,900원<small>/ 1회</small></span>
               <span class="price-meta">추가 결제·구독 없음</span>
             </div>
+            <p class="p-desc">나는 돈을 어떻게 모으는 사람일까? 돈이 새는 습관부터 재물운이 확 트이는 시기까지.</p>
+            <div class="p-specs"><span>총 6개 섹션</span><span>4,000자 이상</span><strong>A4 약 7~8페이지</strong></div>
+            <ul class="p-detail">
+              <li>타고난 재물 그릇과 돈복의 결</li>
+              <li>내가 돈을 모으는 스타일</li>
+              <li>돈이 새기 쉬운 습관</li>
+              <li>재물운이 확 트이는 시기</li>
+              <li>2027년 재물 달력 (1~12월)</li>
+              <li>부자 되는 한 줄 습관</li>
+            </ul>
             <button class="btn btn-gold buy cta-big" type="button" data-product="내 돈복 · 부자 되는 스타일" data-price="1900" data-old="0">1,900원에 확인하기 <span class="cta-arrow" aria-hidden="true">→</span></button>
             <p class="p-foot"><b>결제하면 바로 달빛서당 리포트가 열려요</b><br/>생년월일 8자리면 돼요</p>
           </div>
@@ -1327,7 +1355,7 @@ main,.site-footer{position:relative;z-index:1}
       <div class="sec-head reveal">
         <span class="eyebrow">☾ 받는 방법 · 리포트 구성</span>
         <h2 class="sec-title">사주 리포트, 이렇게 받아요</h2>
-        <p class="sec-lead">정통 만세력으로 내 사주 원국을 세우고, 여심 저격 주제별 풀이를 수다 떨듯 담았어요.<br/>받는 순서와 7종 구성, 핸드폰 PDF 저장법까지 아래에 정리했어요.</p>
+        <p class="sec-lead">정통 만세력으로 내 사주 원국을 세우고, 여심 저격 주제별 풀이를 수다 떨듯 담았어요.<br/>받는 순서와 리포트 공통 구성, 핸드폰 PDF 저장법까지 아래에 정리했어요.<br/>7종별 섹션 수·분량은 위 <b>사주 7종 카드</b>에서 바로 볼 수 있어요.</p>
       </div>
 
       <!-- 1. 받는 순서 -->
@@ -1404,106 +1432,13 @@ main,.site-footer{position:relative;z-index:1}
         </div>
       </div>
 
-      <!-- 3. 상품별 구성 -->
+      <!-- 3. 7종 공통 구성 안내 (7종별 상세 구성·분량은 위 #products 카드에 통합) -->
       <div class="guide-block" id="guide-products">
         <div class="guide-head reveal">
           <span class="guide-badge" aria-hidden="true">3</span>
-          <h3 class="guide-title">사주 7종 구성과 예상 PDF 분량</h3>
+          <h3 class="guide-title">7종 모두 공통으로 들어가는 만세력 명식</h3>
         </div>
-        <p class="guide-sub reveal">7종 모두 리포트 앞부분에 <b>만세력 명식(연주·월주·일주·시주, 오행 분포, 십신, 대운, 2027년 세운)</b>이 함께 들어가고, 그 뒤에 주제별 풀이가 이어집니다. 가격은 모두 <b>1,900원</b>이에요.</p>
-        <div class="gprods reveal">
-          <article class="gprod is-featured">
-            <div class="gprod-top"><h4>그 사람 속마음 · 연락 올까</h4><span class="gprod-price">1,900원</span></div>
-            <div class="gprod-meta"><span>총 7개 섹션</span><span>4,600자 이상</span><strong>A4 약 8~9페이지</strong><span>상대방 정보 선택</span></div>
-            <ul class="gprod-list">
-              <li>두 사람의 사주로 읽는 그 사람의 기본 성향</li>
-              <li>그 사람이 나를 생각하는 지금의 속마음</li>
-              <li>호감 신호 — 이럴 때 마음이 열려요</li>
-              <li>먼저 연락 올 타이밍 · 내가 먼저 건네면 좋은 말</li>
-              <li>썸을 연애로 바꾸는 2027년 흐름</li>
-              <li>조심할 오해와 거리 조절</li>
-              <li>다가가는 나를 위한 한 줄 조언</li>
-            </ul>
-          </article>
-
-          <article class="gprod">
-            <div class="gprod-top"><h4>재회 가능성 · 헤어진 인연</h4><span class="gprod-price">1,900원</span></div>
-            <div class="gprod-meta"><span>총 6개 섹션</span><span>4,200자 이상</span><strong>A4 약 7~8페이지</strong><span>상대방 정보 선택</span></div>
-            <ul class="gprod-list">
-              <li>두 사람 인연의 결 — 왜 이어졌다 멀어졌나</li>
-              <li>다시 이어질 인연인지, 정리할 인연인지</li>
-              <li>그 사람의 지금 마음</li>
-              <li>먼저 연락해도 되는 시기와 한 마디</li>
-              <li>재회한다면 반복될 패턴과 조심할 점</li>
-              <li>놓아주는 것도 용기 — 한 줄 조언</li>
-            </ul>
-          </article>
-
-          <article class="gprod">
-            <div class="gprod-top"><h4>내 결혼 상대 · 인연 만날 시기</h4><span class="gprod-price">1,900원</span></div>
-            <div class="gprod-meta"><span>총 6개 섹션</span><span>4,000자 이상</span><strong>A4 약 7~8페이지</strong></div>
-            <ul class="gprod-list">
-              <li>내 사주로 보는 결혼 상대의 얼굴과 성향</li>
-              <li>나와 찰떡인 배우자상 — 잘 맞는 기운, 부딪히는 기운</li>
-              <li>인연이 닿는 나이와 계절</li>
-              <li>어디서, 어떻게 만나게 될까</li>
-              <li>결혼 전 알아 두면 좋은 것</li>
-              <li>내 결혼운을 깨우는 한 줄 조언</li>
-            </ul>
-          </article>
-
-          <article class="gprod">
-            <div class="gprod-top"><h4>우리 둘 속궁합 · 끌림 분석</h4><span class="gprod-price">1,900원</span></div>
-            <div class="gprod-meta"><span>총 7개 섹션</span><span>4,500자 이상</span><strong>A4 약 8~9페이지</strong><span>상대방 정보 필수</span></div>
-            <ul class="gprod-list">
-              <li>두 사람 명식 소개</li>
-              <li>서로에게 끌리는 이유 — 오행으로 보는 케미</li>
-              <li>두 사람의 성향 차이와 강점</li>
-              <li>싸우기 쉬운 포인트와 조심할 말</li>
-              <li>오래 가는 연애 공식</li>
-              <li>함께할 때의 시기별 조언 (2027~2028)</li>
-              <li>두 사람을 위한 한 줄 주문</li>
-            </ul>
-          </article>
-
-          <article class="gprod">
-            <div class="gprod-top"><h4>내 도화살 · 숨은 매력 포인트</h4><span class="gprod-price">1,900원</span></div>
-            <div class="gprod-meta"><span>총 5개 섹션</span><span>3,600자 이상</span><strong>A4 약 6~7페이지</strong></div>
-            <ul class="gprod-list">
-              <li>내 사주 속 도화살 · 홍염살 찾기</li>
-              <li>이성이 나한테 반하는 포인트</li>
-              <li>숨은 매력 — 아직 안 꺼낸 카드</li>
-              <li>매력을 살리는 색 · 향 · 말투</li>
-              <li>도화살 활용법과 조심할 점</li>
-            </ul>
-          </article>
-
-          <article class="gprod">
-            <div class="gprod-top"><h4>2027 내 연애 · 인생 하이라이트</h4><span class="gprod-price">1,900원</span></div>
-            <div class="gprod-meta"><span>총 6개 섹션</span><span>4,200자 이상</span><strong>A4 약 7~8페이지</strong></div>
-            <ul class="gprod-list">
-              <li>2027 정미년, 내 연애·인생 총론</li>
-              <li>월별 연애운 달력 (1~12월)</li>
-              <li>기회가 오는 달 · 조심할 달</li>
-              <li>인연이 닿는 계절과 장소</li>
-              <li>이별·정리의 신호가 오는 때</li>
-              <li>2027 한 줄 부적</li>
-            </ul>
-          </article>
-
-          <article class="gprod">
-            <div class="gprod-top"><h4>내 돈복 · 부자 되는 스타일</h4><span class="gprod-price">1,900원</span></div>
-            <div class="gprod-meta"><span>총 6개 섹션</span><span>4,000자 이상</span><strong>A4 약 7~8페이지</strong></div>
-            <ul class="gprod-list">
-              <li>타고난 재물 그릇과 돈복의 결</li>
-              <li>내가 돈을 모으는 스타일</li>
-              <li>돈이 새기 쉬운 습관</li>
-              <li>재물운이 확 트이는 시기</li>
-              <li>2027년 재물 달력 (1~12월)</li>
-              <li>부자 되는 한 줄 습관</li>
-            </ul>
-          </article>
-        </div>
+        <p class="guide-sub reveal">7종 모두 리포트 앞부분에 <b>만세력 명식(연주·월주·일주·시주, 오행 분포, 십신, 대운, 2027년 세운)</b>이 함께 들어가고, 그 뒤에 주제별 풀이가 이어집니다.<br/>상품별 <b>섹션 수·글자 수·예상 페이지·상대방 정보 입력 여부</b>는 위 <a href="#products" style="color:var(--gold-bright);font-weight:800;text-decoration:underline;text-underline-offset:2px">사주 7종 카드</a>에 붙여 두었어요. 가격은 모두 <b>1,900원</b>이에요.</p>
         <p class="gprod-note reveal">※ 페이지 수는 A4 세로 인쇄 기준 예상치이며, 실제 생성 결과에 따라 1~2페이지 차이 날 수 있습니다. 모든 리포트는 실제 만세력 명식을 근거로 하며, 풀이는 전통 명리학 이론을 바탕으로 한 참고용 오락 콘텐츠입니다.</p>
       </div>
 
