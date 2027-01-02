@@ -306,7 +306,8 @@ main,.site-footer{position:relative;z-index:1}
   scroll-margin-top:132px;
 }
 .product:hover{transform:translateY(-4px);border-color:var(--line-strong);box-shadow:var(--shadow-2)}
-.product.is-featured{grid-column:1 / -1;flex-direction:row;align-items:stretch}
+.product.is-featured{grid-column:1 / -1;flex-direction:row;align-items:stretch;border-color:var(--line-strong);box-shadow:0 22px 54px rgba(2,4,20,.55),0 0 0 1.5px rgba(255,210,122,.34)}
+@media (min-width:981px){.product.is-featured .buy{min-height:70px;font-size:24px}}
 .product-media{position:relative;overflow:hidden;background:#0c1238}
 .product-img{width:100%;height:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 30%;transition:transform .6s var(--ease)}
 .product:hover .product-img{transform:scale(1.035)}
@@ -337,8 +338,37 @@ main,.site-footer{position:relative;z-index:1}
 .price-now{font-family:var(--font-serif);font-size:30px;font-weight:800;color:var(--gold-bright);line-height:1.1}
 .price-now small{font-family:var(--font-sans);font-size:13.5px;font-weight:700;color:var(--muted-2);margin-left:4px}
 .price-meta{font-size:13.5px;color:var(--muted);font-weight:600}
+/* ---------- 대표 CTA : 1,900원에 확인하기 ---------- */
+.btn.cta-big,.product .buy{
+  position:relative;min-height:62px;padding:18px 20px;border-radius:18px;
+  font-family:var(--font-sans);font-size:21px;font-weight:900;letter-spacing:-.02em;line-height:1.2;
+  color:#2a1606;background:linear-gradient(135deg,#fff3cf 0%,#ffd978 38%,#ffb84f 100%);
+  border:2px solid #fff6dc;overflow:hidden;
+  box-shadow:0 16px 34px rgba(255,176,64,.42),0 0 0 5px rgba(255,210,122,.14),inset 0 1px 0 rgba(255,255,255,.75);
+  animation:ctaGlow 2.6s ease-in-out infinite;
+}
+.btn.cta-big{width:auto;font-size:22px;padding:18px 30px}
 .product .buy{width:100%}
-.p-foot{margin:10px 0 0;font-size:13px;color:var(--muted-2);text-align:center}
+.btn.cta-big::before,.product .buy::before{
+  content:"";position:absolute;top:-30%;bottom:-30%;left:-45%;width:38%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);
+  transform:skewX(-18deg);animation:ctaSheen 3.6s ease-in-out infinite;
+}
+.cta-arrow{display:inline-block;transition:transform .2s var(--ease)}
+.btn:hover .cta-arrow{transform:translateX(4px)}
+@keyframes ctaGlow{
+  0%,100%{box-shadow:0 16px 34px rgba(255,176,64,.4),0 0 0 4px rgba(255,210,122,.12),inset 0 1px 0 rgba(255,255,255,.75)}
+  50%{box-shadow:0 18px 42px rgba(255,176,64,.62),0 0 0 9px rgba(255,210,122,.24),inset 0 1px 0 rgba(255,255,255,.75)}
+}
+@keyframes ctaSheen{0%,60%{left:-45%}88%,100%{left:130%}}
+@media (prefers-reduced-motion:reduce){
+  .btn.cta-big,.product .buy{animation:none}
+  .btn.cta-big::before,.product .buy::before{display:none}
+}
+.p-foot{margin:10px 0 0;font-size:13.5px;color:var(--muted-2);text-align:center}
+.p-foot b{color:var(--gold-bright);font-weight:800}
+.hero-cta-note{margin:0 0 10px;font-size:15px;font-weight:800;color:var(--gold-bright)}
+.hero-cta-note b{color:#fffaf0}
 .products-note{
   text-align:center;margin:18px 0 0;font-size:14.5px;color:var(--moon-dim);
   background:rgba(255,210,122,.08);border:1px dashed var(--line-strong);border-radius:16px;padding:13px 16px;
@@ -839,6 +869,9 @@ main,.site-footer{position:relative;z-index:1}
   .upsell-grid{grid-template-columns:1fr}
   .product-grid{grid-template-columns:1fr}
   .product-body{padding:19px 18px 20px}
+  .product .buy{min-height:60px;padding:17px 10px;font-size:20px;border-radius:16px}
+  .btn.cta-big{min-height:60px;padding:17px 16px;font-size:20px}
+  .hero-cta-note{font-size:14.5px;text-align:center}
   .gprods,.gpdf-grid{grid-template-columns:1fr}
   .guide-title{font-size:21px}
   .reviews{grid-template-columns:1fr}
@@ -892,8 +925,8 @@ main,.site-footer{position:relative;z-index:1}
       <span><b>달빛서당</b><small>전통 만세력 · 달빛 사주</small></span>
     </a>
     <nav class="nav-links" id="navLinks" aria-label="주요 메뉴">
+      <a href="#products">사주 7종 · 1,900원</a>
       <a href="#why">왜 달빛서당</a>
-      <a href="#products">사주 7종</a>
       <a href="#reading">오늘의 운세</a>
       <a href="#guide">받는 방법</a>
       <a href="#faq">자주 묻는 질문</a>
@@ -906,8 +939,8 @@ main,.site-footer{position:relative;z-index:1}
   </div>
   <nav class="cat-nav" id="catNav" aria-label="카테고리 메뉴">
     <div class="container cat-nav-inner" id="catNavInner">
-      <a class="cat-pill" href="#why">왜 달빛서당</a>
       <a class="cat-pill" href="#products">사주 7종 · 1,900원</a>
+      <a class="cat-pill" href="#why">왜 달빛서당</a>
       <a class="cat-pill" href="#reading">무료 오늘의 운세</a>
       <a class="cat-pill" href="#guide">받는 방법 · 구성</a>
       <a class="cat-pill" href="#faq">자주 묻는 질문</a>
@@ -929,9 +962,10 @@ main,.site-footer{position:relative;z-index:1}
           오늘의 운세는 <b>무료</b>로 가볍게, 사주 리포트 7종은 <b>모두 1,900원</b>.
         </p>
         <div class="hero-cta">
-          <a class="btn btn-gold" href="#reading">무료 오늘의 운세 보기 ☾</a>
-          <a class="btn btn-ghost" href="#products">1,900원 사주 7종 보기</a>
+          <button class="btn btn-gold cta-big" type="button" data-product="그 사람 속마음 · 연락 올까" data-price="1900" data-old="0">1,900원에 확인하기 <span class="cta-arrow" aria-hidden="true">→</span></button>
+          <a class="btn btn-ghost" href="#reading">무료 오늘의 운세 보기 ☾</a>
         </div>
+        <p class="hero-cta-note">☾ 대표 상품 <b>그 사람 속마음 · 연락 올까</b> — 결제하면 바로 리포트가 열려요</p>
         <p class="hero-note"><span class="lock-ico" aria-hidden="true"></span>회원가입·앱 설치 없이 웹에서 바로 · 입력 정보는 이 기기에만 저장</p>
         <ul class="trust-pills">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>정통 만세력 계산 기반</li>
@@ -956,6 +990,178 @@ main,.site-footer{position:relative;z-index:1}
       <div class="stat"><b>2027</b><span>연애·인생 하이라이트까지</span></div>
     </div>
   </div>
+
+  <!-- ================= 사주 7종 ================= -->
+  <section class="section" id="products">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="eyebrow">☾ 달빛서당 사주 7종</span>
+        <h2 class="sec-title">궁금한 것 하나만 골라서<br/>딱 1,900원</h2>
+        <p class="sec-lead">썸·재회·결혼·도화살부터 2027 연애 하이라이트, 돈복까지 —<br/>여자가 진짜 궁금한 일곱 가지, 모두 <b>1,900원 균일가 · 1회 결제 · 추가 결제 없음</b>.</p>
+      </div>
+
+      <div class="product-grid">
+        <article class="product is-featured reveal" id="prod-secret">
+          <div class="product-media">
+            <div class="product-badges"><span class="badge badge-gold">대표 상품</span></div>
+            <img class="product-img" src="./assets/v3/prod-secret.jpg" width="1024" height="1024" alt="달빛 한옥 마루에서 등불 옆에 앉아 붉은 매듭을 만지며 보름달을 올려다보는 분홍 한복 아씨" loading="lazy"/>
+          </div>
+          <div class="product-body">
+            <span class="char-chip">홍실 아씨</span>
+            <h3>그 사람 속마음 · 연락 올까</h3>
+            <p class="p-desc">그 사람 마음속에 내가 몇 칸쯤 있을까? 먼저 연락이 올 타이밍, 내가 건네야 할 한 마디까지.</p>
+            <ul class="p-bullets">
+              <li>그 사람이 나를 보는 진짜 속마음</li>
+              <li>먼저 연락 올 타이밍 · 다가가기 좋은 날</li>
+              <li>썸을 연애로 바꾸는 한 마디</li>
+            </ul>
+            <div class="price-row">
+              <span class="price-now">1,900원<small>/ 1회</small></span>
+              <span class="price-meta">상대방 정보 선택 입력</span>
+            </div>
+            <button class="btn btn-gold buy cta-big" type="button" data-product="그 사람 속마음 · 연락 올까" data-price="1900" data-old="0">1,900원에 확인하기 <span class="cta-arrow" aria-hidden="true">→</span></button>
+            <p class="p-foot"><b>결제하면 바로 달빛서당 리포트가 열려요</b><br/>생년월일 8자리면 돼요 · 상대방 정보는 선택</p>
+          </div>
+        </article>
+
+        <article class="product reveal" id="prod-reunion">
+          <div class="product-media">
+            <img class="product-img" src="./assets/v3/prod-reunion.jpg" width="1024" height="1024" alt="달빛 아래 한옥 대문 앞에서 뒤돌아보는 연보라 한복 아씨와 붉은 실로 이어진 저편의 푸른 한복 도령" loading="lazy"/>
+          </div>
+          <div class="product-body">
+            <span class="char-chip">달빛 아씨</span>
+            <h3>재회 가능성 · 헤어진 인연</h3>
+            <p class="p-desc">끝난 줄 알았는데 아직 이름만 봐도 심장이 뛴다면. 다시 이어질 인연인지, 정리하는 게 맞는지 솔직하게.</p>
+            <ul class="p-bullets">
+              <li>다시 이어질 인연일지, 마음의 온도</li>
+              <li>먼저 연락해도 되는 시기와 한 마디</li>
+              <li>붙잡을까, 보내줄까 — 갈림길 조언</li>
+            </ul>
+            <div class="price-row">
+              <span class="price-now">1,900원<small>/ 1회</small></span>
+              <span class="price-meta">상대방 정보 선택 입력</span>
+            </div>
+            <button class="btn btn-gold buy cta-big" type="button" data-product="재회 가능성 · 헤어진 인연" data-price="1900" data-old="0">1,900원에 확인하기 <span class="cta-arrow" aria-hidden="true">→</span></button>
+            <p class="p-foot"><b>결제하면 바로 달빛서당 리포트가 열려요</b><br/>생년월일 8자리면 돼요 · 상대방 정보는 선택</p>
+          </div>
+        </article>
+
+        <article class="product reveal" id="prod-marriage">
+          <div class="product-media">
+            <img class="product-img" src="./assets/v3/prod-marriage.jpg" width="1024" height="1024" alt="벚꽃 핀 달빛 한옥 길을 붉은 혼례 실로 손을 잡고 걸어가는 분홍 한복 아씨와 남청색 한복 도령" loading="lazy"/>
+          </div>
+          <div class="product-body">
+            <span class="char-chip">달빛 신랑 &amp; 아씨</span>
+            <h3>내 결혼 상대 · 인연 만날 시기</h3>
+            <p class="p-desc">내 옆자리에 앉을 사람은 누구일까? 인연이 닿는 나이와 계절, 나와 찰떡인 배우자 성향까지.</p>
+            <ul class="p-bullets">
+              <li>몇 살 · 어느 계절에 인연이 닿을까</li>
+              <li>나와 찰떡인 배우자 성향</li>
+              <li>어디서 · 어떻게 만나게 될까</li>
+            </ul>
+            <div class="price-row">
+              <span class="price-now">1,900원<small>/ 1회</small></span>
+              <span class="price-meta">추가 결제·구독 없음</span>
+            </div>
+            <button class="btn btn-gold buy cta-big" type="button" data-product="내 결혼 상대 · 인연 만날 시기" data-price="1900" data-old="0">1,900원에 확인하기 <span class="cta-arrow" aria-hidden="true">→</span></button>
+            <p class="p-foot"><b>결제하면 바로 달빛서당 리포트가 열려요</b><br/>생년월일 8자리면 돼요</p>
+          </div>
+        </article>
+
+        <article class="product reveal" id="prod-chemistry">
+          <div class="product-media">
+            <img class="product-img" src="./assets/v3/prod-chemistry.jpg" width="1024" height="1024" alt="달빛 한옥 마루에서 이마를 맞댈 듯 마주 보며 손끝에 붉은 실이 감긴 분홍 한복 아씨와 남청색 한복 도령" loading="lazy"/>
+          </div>
+          <div class="product-body">
+            <span class="char-chip">달빛 도령 &amp; 홍실 아씨</span>
+            <h3>우리 둘 속궁합 · 끌림 분석</h3>
+            <p class="p-desc">왜 이 사람한테 자꾸 눈이 갈까? 두 사람 사이 끌림의 이유와 부딪히는 지점, 오래 가는 연애 공식.</p>
+            <ul class="p-bullets">
+              <li>두 사람이 서로에게 끌리는 이유</li>
+              <li>싸우기 쉬운 포인트 · 조심할 말</li>
+              <li>오래 가는 연애 공식과 시기별 조언</li>
+            </ul>
+            <div class="price-row">
+              <span class="price-now">1,900원<small>/ 1회</small></span>
+              <span class="price-meta">상대방 정보 필수 입력</span>
+            </div>
+            <button class="btn btn-gold buy cta-big" type="button" data-product="우리 둘 속궁합 · 끌림 분석" data-price="1900" data-old="0">1,900원에 확인하기 <span class="cta-arrow" aria-hidden="true">→</span></button>
+            <p class="p-foot"><b>결제하면 바로 달빛서당 리포트가 열려요</b><br/>두 사람의 생년월일이 필요해요</p>
+          </div>
+        </article>
+
+        <article class="product reveal" id="prod-charm">
+          <div class="product-media">
+            <img class="product-img" src="./assets/v3/prod-charm.jpg" width="1024" height="1024" alt="보름달과 모란·복숭아꽃 사이에서 윙크하듯 웃는 붉은 한복 아씨" loading="lazy"/>
+          </div>
+          <div class="product-body">
+            <span class="char-chip">도화 아씨</span>
+            <h3>내 도화살 · 숨은 매력 포인트</h3>
+            <p class="p-desc">어쩐지 사람들이 나를 자꾸 쳐다본다면? 타고난 도화살·홍염살, 아직 안 꺼낸 내 매력 포인트.</p>
+            <ul class="p-bullets">
+              <li>이성이 나에게 반하는 진짜 포인트</li>
+              <li>내 사주 속 도화살 · 홍염살 읽기</li>
+              <li>매력을 한 꺼풀 더 살리는 법</li>
+            </ul>
+            <div class="price-row">
+              <span class="price-now">1,900원<small>/ 1회</small></span>
+              <span class="price-meta">추가 결제·구독 없음</span>
+            </div>
+            <button class="btn btn-gold buy cta-big" type="button" data-product="내 도화살 · 숨은 매력 포인트" data-price="1900" data-old="0">1,900원에 확인하기 <span class="cta-arrow" aria-hidden="true">→</span></button>
+            <p class="p-foot"><b>결제하면 바로 달빛서당 리포트가 열려요</b><br/>생년월일 8자리면 돼요</p>
+          </div>
+        </article>
+
+        <article class="product reveal" id="prod-highlight">
+          <div class="product-media">
+            <img class="product-img" src="./assets/v3/prod-highlight.jpg" width="1024" height="1024" alt="달빛 아래 한옥 돌다리에서 소원등을 함께 띄우며 환하게 웃는 분홍 한복 아씨와 남청색 한복 도령" loading="lazy"/>
+          </div>
+          <div class="product-body">
+            <span class="char-chip">소원등 커플</span>
+            <h3>2027 내 연애 · 인생 하이라이트</h3>
+            <p class="p-desc">올해, 내 인생의 반짝이는 순간은 언제일까? 월별로 달라지는 연애운과 인생 하이라이트 한눈에.</p>
+            <ul class="p-bullets">
+              <li>2027 월별 연애운 달력</li>
+              <li>기회가 오는 달 · 조심할 달</li>
+              <li>올해의 하이라이트 한 줄 예고</li>
+            </ul>
+            <div class="price-row">
+              <span class="price-now">1,900원<small>/ 1회</small></span>
+              <span class="price-meta">추가 결제·구독 없음</span>
+            </div>
+            <button class="btn btn-gold buy cta-big" type="button" data-product="2027 내 연애 · 인생 하이라이트" data-price="1900" data-old="0">1,900원에 확인하기 <span class="cta-arrow" aria-hidden="true">→</span></button>
+            <p class="p-foot"><b>결제하면 바로 달빛서당 리포트가 열려요</b><br/>생년월일 8자리면 돼요</p>
+          </div>
+        </article>
+
+        <article class="product reveal" id="prod-money">
+          <div class="product-media">
+            <img class="product-img" src="./assets/v3/prod-money.jpg" width="1024" height="1024" alt="달빛 아래 감나무 옆에서 금화가 넘치는 붉은 복주머니를 안고 환하게 웃는 노란 한복 아씨" loading="lazy"/>
+          </div>
+          <div class="product-body">
+            <span class="char-chip">복주머니 아씨</span>
+            <h3>내 돈복 · 부자 되는 스타일</h3>
+            <p class="p-desc">나는 돈을 어떻게 모으는 사람일까? 돈이 새는 습관부터 재물운이 확 트이는 시기까지.</p>
+            <ul class="p-bullets">
+              <li>내가 돈을 모으는 타고난 스타일</li>
+              <li>돈이 새기 쉬운 습관 · 조심할 소비</li>
+              <li>재물운이 확 트이는 시기</li>
+            </ul>
+            <div class="price-row">
+              <span class="price-now">1,900원<small>/ 1회</small></span>
+              <span class="price-meta">추가 결제·구독 없음</span>
+            </div>
+            <button class="btn btn-gold buy cta-big" type="button" data-product="내 돈복 · 부자 되는 스타일" data-price="1900" data-old="0">1,900원에 확인하기 <span class="cta-arrow" aria-hidden="true">→</span></button>
+            <p class="p-foot"><b>결제하면 바로 달빛서당 리포트가 열려요</b><br/>생년월일 8자리면 돼요</p>
+          </div>
+        </article>
+      </div>
+
+      <p class="products-note reveal">
+        ☾ 사주 7종 전부 <b>1,900원 균일가</b>. 궁금한 사주 카드의 <b>1,900원에 확인하기</b> 버튼을 누르면 <b>바로 신청·결제</b>하고 리포트를 받아 볼 수 있어요. 무료 오늘의 운세도 바로 볼 수 있어요.
+      </p>
+    </div>
+  </section>
 
   <!-- ================= 왜 달빛서당 (비교) ================= -->
   <section class="section" id="why">
@@ -998,178 +1204,6 @@ main,.site-footer{position:relative;z-index:1}
           </tbody>
         </table>
       </div>
-    </div>
-  </section>
-
-  <!-- ================= 사주 7종 ================= -->
-  <section class="section" id="products">
-    <div class="container">
-      <div class="sec-head reveal">
-        <span class="eyebrow">☾ 달빛서당 사주 7종</span>
-        <h2 class="sec-title">어라, 이거 내 얘기네?<br/>궁금한 것 하나만, 딱 1,900원</h2>
-        <p class="sec-lead">썸·재회·결혼·도화살부터 2027 연애 하이라이트, 돈복까지 —<br/>여자가 진짜 궁금한 일곱 가지, 모두 <b>1,900원 균일가 · 1회 결제 · 추가 결제 없음</b>.</p>
-      </div>
-
-      <div class="product-grid">
-        <article class="product is-featured reveal" id="prod-secret">
-          <div class="product-media">
-            <div class="product-badges"><span class="badge badge-gold">대표 상품</span></div>
-            <img class="product-img" src="./assets/v3/prod-secret.jpg" width="1024" height="1024" alt="달빛 한옥 마루에서 등불 옆에 앉아 붉은 매듭을 만지며 보름달을 올려다보는 분홍 한복 아씨" loading="lazy"/>
-          </div>
-          <div class="product-body">
-            <span class="char-chip">홍실 아씨</span>
-            <h3>그 사람 속마음 · 연락 올까</h3>
-            <p class="p-desc">그 사람 마음속에 내가 몇 칸쯤 있을까? 먼저 연락이 올 타이밍, 내가 건네야 할 한 마디까지.</p>
-            <ul class="p-bullets">
-              <li>그 사람이 나를 보는 진짜 속마음</li>
-              <li>먼저 연락 올 타이밍 · 다가가기 좋은 날</li>
-              <li>썸을 연애로 바꾸는 한 마디</li>
-            </ul>
-            <div class="price-row">
-              <span class="price-now">1,900원<small>/ 1회</small></span>
-              <span class="price-meta">상대방 정보 선택 입력</span>
-            </div>
-            <button class="btn btn-gold buy" type="button" data-product="그 사람 속마음 · 연락 올까" data-price="1900" data-old="0">1,900원으로 속마음 보기 ☾</button>
-            <p class="p-foot">생년월일 8자리면 돼요 · 상대방 정보는 선택 · 결제 후 바로 열려요</p>
-          </div>
-        </article>
-
-        <article class="product reveal" id="prod-reunion">
-          <div class="product-media">
-            <img class="product-img" src="./assets/v3/prod-reunion.jpg" width="1024" height="1024" alt="달빛 아래 한옥 대문 앞에서 뒤돌아보는 연보라 한복 아씨와 붉은 실로 이어진 저편의 푸른 한복 도령" loading="lazy"/>
-          </div>
-          <div class="product-body">
-            <span class="char-chip">달빛 아씨</span>
-            <h3>재회 가능성 · 헤어진 인연</h3>
-            <p class="p-desc">끝난 줄 알았는데 아직 이름만 봐도 심장이 뛴다면. 다시 이어질 인연인지, 정리하는 게 맞는지 솔직하게.</p>
-            <ul class="p-bullets">
-              <li>다시 이어질 인연일지, 마음의 온도</li>
-              <li>먼저 연락해도 되는 시기와 한 마디</li>
-              <li>붙잡을까, 보내줄까 — 갈림길 조언</li>
-            </ul>
-            <div class="price-row">
-              <span class="price-now">1,900원<small>/ 1회</small></span>
-              <span class="price-meta">상대방 정보 선택 입력</span>
-            </div>
-            <button class="btn btn-gold buy" type="button" data-product="재회 가능성 · 헤어진 인연" data-price="1900" data-old="0">1,900원으로 재회운 보기 ☾</button>
-            <p class="p-foot">생년월일 8자리면 돼요 · 상대방 정보는 선택 · 결제 후 바로 열려요</p>
-          </div>
-        </article>
-
-        <article class="product reveal" id="prod-marriage">
-          <div class="product-media">
-            <img class="product-img" src="./assets/v3/prod-marriage.jpg" width="1024" height="1024" alt="벚꽃 핀 달빛 한옥 길을 붉은 혼례 실로 손을 잡고 걸어가는 분홍 한복 아씨와 남청색 한복 도령" loading="lazy"/>
-          </div>
-          <div class="product-body">
-            <span class="char-chip">달빛 신랑 &amp; 아씨</span>
-            <h3>내 결혼 상대 · 인연 만날 시기</h3>
-            <p class="p-desc">내 옆자리에 앉을 사람은 누구일까? 인연이 닿는 나이와 계절, 나와 찰떡인 배우자 성향까지.</p>
-            <ul class="p-bullets">
-              <li>몇 살 · 어느 계절에 인연이 닿을까</li>
-              <li>나와 찰떡인 배우자 성향</li>
-              <li>어디서 · 어떻게 만나게 될까</li>
-            </ul>
-            <div class="price-row">
-              <span class="price-now">1,900원<small>/ 1회</small></span>
-              <span class="price-meta">추가 결제·구독 없음</span>
-            </div>
-            <button class="btn btn-gold buy" type="button" data-product="내 결혼 상대 · 인연 만날 시기" data-price="1900" data-old="0">1,900원으로 결혼운 보기 ☾</button>
-            <p class="p-foot">생년월일 8자리면 돼요 · 결제 후 바로 열려요</p>
-          </div>
-        </article>
-
-        <article class="product reveal" id="prod-chemistry">
-          <div class="product-media">
-            <img class="product-img" src="./assets/v3/prod-chemistry.jpg" width="1024" height="1024" alt="달빛 한옥 마루에서 이마를 맞댈 듯 마주 보며 손끝에 붉은 실이 감긴 분홍 한복 아씨와 남청색 한복 도령" loading="lazy"/>
-          </div>
-          <div class="product-body">
-            <span class="char-chip">달빛 도령 &amp; 홍실 아씨</span>
-            <h3>우리 둘 속궁합 · 끌림 분석</h3>
-            <p class="p-desc">왜 이 사람한테 자꾸 눈이 갈까? 두 사람 사이 끌림의 이유와 부딪히는 지점, 오래 가는 연애 공식.</p>
-            <ul class="p-bullets">
-              <li>두 사람이 서로에게 끌리는 이유</li>
-              <li>싸우기 쉬운 포인트 · 조심할 말</li>
-              <li>오래 가는 연애 공식과 시기별 조언</li>
-            </ul>
-            <div class="price-row">
-              <span class="price-now">1,900원<small>/ 1회</small></span>
-              <span class="price-meta">상대방 정보 필수 입력</span>
-            </div>
-            <button class="btn btn-gold buy" type="button" data-product="우리 둘 속궁합 · 끌림 분석" data-price="1900" data-old="0">1,900원으로 속궁합 보기 ☾</button>
-            <p class="p-foot">두 사람의 생년월일이 필요해요 · 결제 후 바로 열려요</p>
-          </div>
-        </article>
-
-        <article class="product reveal" id="prod-charm">
-          <div class="product-media">
-            <img class="product-img" src="./assets/v3/prod-charm.jpg" width="1024" height="1024" alt="보름달과 모란·복숭아꽃 사이에서 윙크하듯 웃는 붉은 한복 아씨" loading="lazy"/>
-          </div>
-          <div class="product-body">
-            <span class="char-chip">도화 아씨</span>
-            <h3>내 도화살 · 숨은 매력 포인트</h3>
-            <p class="p-desc">어쩐지 사람들이 나를 자꾸 쳐다본다면? 타고난 도화살·홍염살, 아직 안 꺼낸 내 매력 포인트.</p>
-            <ul class="p-bullets">
-              <li>이성이 나에게 반하는 진짜 포인트</li>
-              <li>내 사주 속 도화살 · 홍염살 읽기</li>
-              <li>매력을 한 꺼풀 더 살리는 법</li>
-            </ul>
-            <div class="price-row">
-              <span class="price-now">1,900원<small>/ 1회</small></span>
-              <span class="price-meta">추가 결제·구독 없음</span>
-            </div>
-            <button class="btn btn-gold buy" type="button" data-product="내 도화살 · 숨은 매력 포인트" data-price="1900" data-old="0">1,900원으로 도화살 보기 ☾</button>
-            <p class="p-foot">생년월일 8자리면 돼요 · 결제 후 바로 열려요</p>
-          </div>
-        </article>
-
-        <article class="product reveal" id="prod-highlight">
-          <div class="product-media">
-            <img class="product-img" src="./assets/v3/prod-highlight.jpg" width="1024" height="1024" alt="달빛 아래 한옥 돌다리에서 소원등을 함께 띄우며 환하게 웃는 분홍 한복 아씨와 남청색 한복 도령" loading="lazy"/>
-          </div>
-          <div class="product-body">
-            <span class="char-chip">소원등 커플</span>
-            <h3>2027 내 연애 · 인생 하이라이트</h3>
-            <p class="p-desc">올해, 내 인생의 반짝이는 순간은 언제일까? 월별로 달라지는 연애운과 인생 하이라이트 한눈에.</p>
-            <ul class="p-bullets">
-              <li>2027 월별 연애운 달력</li>
-              <li>기회가 오는 달 · 조심할 달</li>
-              <li>올해의 하이라이트 한 줄 예고</li>
-            </ul>
-            <div class="price-row">
-              <span class="price-now">1,900원<small>/ 1회</small></span>
-              <span class="price-meta">추가 결제·구독 없음</span>
-            </div>
-            <button class="btn btn-gold buy" type="button" data-product="2027 내 연애 · 인생 하이라이트" data-price="1900" data-old="0">1,900원으로 2027 흐름 보기 ☾</button>
-            <p class="p-foot">생년월일 8자리면 돼요 · 결제 후 바로 열려요</p>
-          </div>
-        </article>
-
-        <article class="product reveal" id="prod-money">
-          <div class="product-media">
-            <img class="product-img" src="./assets/v3/prod-money.jpg" width="1024" height="1024" alt="달빛 아래 감나무 옆에서 금화가 넘치는 붉은 복주머니를 안고 환하게 웃는 노란 한복 아씨" loading="lazy"/>
-          </div>
-          <div class="product-body">
-            <span class="char-chip">복주머니 아씨</span>
-            <h3>내 돈복 · 부자 되는 스타일</h3>
-            <p class="p-desc">나는 돈을 어떻게 모으는 사람일까? 돈이 새는 습관부터 재물운이 확 트이는 시기까지.</p>
-            <ul class="p-bullets">
-              <li>내가 돈을 모으는 타고난 스타일</li>
-              <li>돈이 새기 쉬운 습관 · 조심할 소비</li>
-              <li>재물운이 확 트이는 시기</li>
-            </ul>
-            <div class="price-row">
-              <span class="price-now">1,900원<small>/ 1회</small></span>
-              <span class="price-meta">추가 결제·구독 없음</span>
-            </div>
-            <button class="btn btn-gold buy" type="button" data-product="내 돈복 · 부자 되는 스타일" data-price="1900" data-old="0">1,900원으로 돈복 보기 ☾</button>
-            <p class="p-foot">생년월일 8자리면 돼요 · 결제 후 바로 열려요</p>
-          </div>
-        </article>
-      </div>
-
-      <p class="products-note reveal">
-        ☾ 사주 7종 전부 <b>1,900원 균일가</b>. 궁금한 사주를 누르면 <b>바로 신청·결제</b>하고 리포트를 받아 볼 수 있어요. 무료 오늘의 운세도 바로 볼 수 있어요.
-      </p>
     </div>
   </section>
 
@@ -1307,7 +1341,7 @@ main,.site-footer{position:relative;z-index:1}
           <div class="gstep">
             <span class="gstep-num">01</span>
             <h4>신청서 작성</h4>
-            <p>상품의 <b>보기</b> 버튼을 누르고 이름·성별·생년월일·태어난 시간·휴대폰 번호를 적어요. 속마음·재회·속궁합은 그 사람 생일을 함께 넣으면 두 사람의 기운을 같이 봐요(속마음·재회는 선택, 속궁합은 필수). 궁금한 점을 메모하면 리포트 마지막 조언이 더 구체적으로 맞춰져요.</p>
+            <p>상품의 <b>1,900원에 확인하기</b> 버튼을 누르고 이름·성별·생년월일·태어난 시간·휴대폰 번호를 적어요. 속마음·재회·속궁합은 그 사람 생일을 함께 넣으면 두 사람의 기운을 같이 봐요(속마음·재회는 선택, 속궁합은 필수). 궁금한 점을 메모하면 리포트 마지막 조언이 더 구체적으로 맞춰져요.</p>
           </div>
           <div class="gstep">
             <span class="gstep-num">02</span>
@@ -1322,7 +1356,7 @@ main,.site-footer{position:relative;z-index:1}
         </div>
         <div class="guide-notice reveal">
           <b>☾ 원하는 사주를 골라 1,900원으로 바로 받아보세요</b>
-          <p>무료 오늘의 운세는 바로 이용할 수 있어요. 유료 사주는 원하는 상품의 <b>보기</b> 버튼을 눌러 신청서를 쓰고, 페이앱에서 <b>카드·간편결제</b>로 1,900원을 결제하면 리포트가 바로 열려요.</p>
+          <p>무료 오늘의 운세는 바로 이용할 수 있어요. 유료 사주는 원하는 상품의 <b>1,900원에 확인하기</b> 버튼을 눌러 신청서를 쓰고, 페이앱에서 <b>카드·간편결제</b>로 1,900원을 결제하면 리포트가 바로 열려요.</p>
           <p>이미 결제하신 리포트의 창을 닫았다면 <a href="#lookup" data-lookup-open="1"><b>내 리포트 다시 찾기</b></a>에서 결제하실 때 적은 <b>이름·휴대폰 번호</b>로 바로 다시 열 수 있어요.</p>
           <p style="margin-top:12px"><button type="button" class="btn btn-ghost btn-sm lookup-open-btn" data-lookup-open="1">내 리포트 다시 찾기</button></p>
         </div>
@@ -1527,11 +1561,11 @@ main,.site-footer{position:relative;z-index:1}
       <div class="faq reveal">
         <details open>
           <summary><span class="q-mark" aria-hidden="true">Q</span>유료 사주는 정말 전부 1,900원인가요?</summary>
-          <div class="a">네, <b>7종 모두 1회 1,900원 균일가</b>예요. 상품마다 가격이 다르거나 구독·추가 결제를 요구하지 않아요. 원하는 상품의 <b>보기</b> 버튼을 누르면 이 페이지에서 바로 결제할 수 있어요.</div>
+          <div class="a">네, <b>7종 모두 1회 1,900원 균일가</b>예요. 상품마다 가격이 다르거나 구독·추가 결제를 요구하지 않아요. 원하는 상품의 <b>1,900원에 확인하기</b> 버튼을 누르면 이 페이지에서 바로 결제할 수 있어요.</div>
         </details>
         <details>
           <summary><span class="q-mark" aria-hidden="true">Q</span>결제는 어떻게 신청하나요?</summary>
-          <div class="a">궁금한 사주의 <b>보기</b> 버튼을 눌러 나오는 신청서에 이름·생년월일 등을 적고 <b>신청서 작성하고 결제하기</b>를 누르면, 페이앱 결제창에서 <b>카드·간편결제</b>로 1,900원을 결제할 수 있어요. 결제 직후 리포트가 바로 열립니다. <b>무료 오늘의 운세</b>는 지금도 바로 볼 수 있어요.</div>
+          <div class="a">궁금한 사주의 <b>1,900원에 확인하기</b> 버튼을 눌러 나오는 신청서에 이름·생년월일 등을 적고 <b>신청서 작성하고 결제하기</b>를 누르면, 페이앱 결제창에서 <b>카드·간편결제</b>로 1,900원을 결제할 수 있어요. 결제 직후 리포트가 바로 열립니다. <b>무료 오늘의 운세</b>는 지금도 바로 볼 수 있어요.</div>
         </details>
         <details>
           <summary><span class="q-mark" aria-hidden="true">Q</span>태어난 시간을 모르면 풀이가 안 되나요?</summary>
